@@ -1,0 +1,198 @@
+[
+  {
+    "objectID": "terms.html",
+    "href": "terms.html",
+    "title": "Intenția de vot din 2016 până azi",
+    "section": "",
+    "text": "import {trendChart, pct, date as fdate, label, color} from \"./_shared/ropi.js\"\nL = \"ro\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\ntrends = FileAttachment(\"_shared/data/trends.csv\").csv({typed: true})\npolls = FileAttachment(\"_shared/data/polls.csv\").csv({typed: true})\nterms = meta.terms\nelections = terms.map(t =&gt; ({date: d3.min(trends.filter(d =&gt; d.term === t.term), d =&gt; d.date), label: `Alegeri ${t.label.slice(0, 4)}`}))\nnr = (n, s) =&gt; `${n}${(n % 100 === 0 && n &gt; 0) || n % 100 &gt;= 20 ? \" de\" : \"\"} ${s}`\ndash = s =&gt; s.replace(\"-\", \"–\")\nviewof term = Inputs.radio([\"all\", ...terms.map(t =&gt; t.term)], {value: \"all\", format: t =&gt; t === \"all\" ? \"Toate (2016–2026)\" : dash(terms.find(x =&gt; x.term === t).label)})\nsel = term === \"all\" ? null : terms.find(t =&gt; t.term === term)\ntData = term === \"all\" ? trends : trends.filter(d =&gt; d.term === term)\npData = term === \"all\" ? polls : polls.filter(d =&gt; d.term === term)\npartyList = [...new Set(tData.map(d =&gt; d.party))].sort((a, b) =&gt; a === \"OTHER\" ? 1 : b === \"OTHER\" ? -1 : d3.max(tData, d =&gt; d.party === b ? d.median : 0) - d3.max(tData, d =&gt; d.party === a ? d.median : 0))\nsel\n  ? html`&lt;div class=\"meta-row\"&gt;&lt;span&gt;&lt;b&gt;${nr(sel.polls, \"sondaje\")}&lt;/b&gt; în model&lt;/span&gt;&lt;span&gt;Primul sondaj: &lt;b&gt;${fdate(sel.first_poll, L)}&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Ultimul sondaj: &lt;b&gt;${fdate(sel.last_poll, L)}&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`\n  : html`&lt;div class=\"meta-row\"&gt;&lt;span&gt;&lt;b&gt;${nr(d3.sum(terms, t =&gt; t.polls), \"sondaje\")}&lt;/b&gt; în model, în ${terms.length} mandate&lt;/span&gt;&lt;span&gt;Ultimul sondaj: &lt;b&gt;${fdate(terms.at(-1).last_poll, L)}&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`"
+  },
+  {
+    "objectID": "terms.html#ce-se-schimbă-de-la-un-mandat-la-altul",
+    "href": "terms.html#ce-se-schimbă-de-la-un-mandat-la-altul",
+    "title": "Intenția de vot din 2016 până azi",
+    "section": "Ce se schimbă de la un mandat la altul",
+    "text": "Ce se schimbă de la un mandat la altul\nPartidele urmărite sunt cele care au avut o serie proprie de sondaje în mandatul respectiv; celelalte intră la „Alții”. Unele partide apar sau dispar între mandate (de exemplu AUR, intrat în Parlament în 2020, sau POT, în 2024). Numele din grafic sunt cele folosite în model; o alianță electorală e tratată ca partidul principal din ea."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Intenția de vot în România, din sondajele publicate",
+    "section": "",
+    "text": "import {estimatesChart, trendChart, pct, signed, date as fdate, label, fullName, color} from \"./_shared/ropi.js\"\nL = \"ro\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\ntrends = FileAttachment(\"_shared/data/trends.csv\").csv({typed: true})\npolls = FileAttachment(\"_shared/data/polls.csv\").csv({typed: true})\ncur = meta.current\ntermInfo = meta.terms.find(t =&gt; t.term === cur.term)\ncurTrends = trends.filter(d =&gt; d.term === cur.term)\ncurPolls = polls.filter(d =&gt; d.term === cur.term)\norder = cur.estimates.map(d =&gt; d.party)\n// „46 de sondaje”: „de” după numerele care se termină în 00 sau 20–99\nnr = (n, s) =&gt; `${n}${(n % 100 === 0 && n &gt; 0) || n % 100 &gt;= 20 ? \" de\" : \"\"} ${s}`"
+  },
+  {
+    "objectID": "index.html#intenția-de-vot-acum",
+    "href": "index.html#intenția-de-vot-acum",
+    "title": "Intenția de vot în România, din sondajele publicate",
+    "section": "Intenția de vot acum",
+    "text": "Intenția de vot acum\n\nPunctul arată valoarea cea mai probabilă, iar bara, intervalul de %. Linia verticală marchează rezultatul fiecărui partid la alegerile din decembrie 2024, de la care pornește modelul.\n\n\n\nhtml`&lt;div class=\"chart-legend\"&gt;\n&lt;span&gt;&lt;span class=\"sw sw-dot\"&gt;&lt;/span&gt;estimare&lt;/span&gt;\n&lt;span&gt;&lt;span class=\"sw sw-bar\"&gt;&lt;/span&gt;interval de ${meta.interval}%&lt;/span&gt;\n&lt;span&gt;&lt;span class=\"sw sw-tick\"&gt;&lt;/span&gt;alegerile din 2024&lt;/span&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\nestimatesChart(Plot, cur.estimates, {lang: L, width: Math.min(width, 900) - 24})\n\n\n\n\n\n\n\nSursa: ROPI, estimarea din . „Alții” cuprinde toate celelalte partide.\n\n\n\nhtml`&lt;div class=\"table-wrap\"&gt;&lt;table class=\"table table-sm ropi-table\"&gt;\n&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Partid&lt;/th&gt;&lt;th class=\"num\"&gt;Estimare&lt;/th&gt;&lt;th class=\"num\"&gt;Interval de ${meta.interval}%&lt;/th&gt;&lt;th class=\"num\"&gt;Alegeri 2024&lt;/th&gt;&lt;th class=\"num\"&gt;Diferență&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;\n&lt;tbody&gt;${cur.estimates.map(d =&gt; html`&lt;tr&gt;\n&lt;td&gt;&lt;span class=\"sw sw-dot\" style=\"background:${color(d.party)}\"&gt;&lt;/span&gt;&lt;b&gt;${label(d.party, L)}&lt;/b&gt; &lt;span class=\"pname\"&gt;${d.party === \"OTHER\" ? \"\" : fullName(d.party, L)}&lt;/span&gt;&lt;/td&gt;\n&lt;td class=\"num\"&gt;&lt;b&gt;${pct(d.median, L)}&lt;/b&gt;&lt;/td&gt;\n&lt;td class=\"num\"&gt;${pct(d.lo, L)}–${pct(d.hi, L)}&lt;/td&gt;\n&lt;td class=\"num\"&gt;${pct(d.election, L)}&lt;/td&gt;\n&lt;td class=\"num\"&gt;${signed(d.median - d.election, L)}&lt;/td&gt;&lt;/tr&gt;`)}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;`"
+  },
+  {
+    "objectID": "index.html#evoluția-din-decembrie-2024",
+    "href": "index.html#evoluția-din-decembrie-2024",
+    "title": "Intenția de vot în România, din sondajele publicate",
+    "section": "Evoluția din decembrie 2024",
+    "text": "Evoluția din decembrie 2024\n\nLinia e estimarea săptămânală, banda din jur e intervalul de %, iar punctele sunt sondajele publicate, așa cum au apărut. Treceți cu mouse-ul peste grafic pentru valorile din fiecare săptămână.\n\n\n\n\nviewof shown = Inputs.checkbox(order, {value: order.filter(p =&gt; p !== \"OTHER\"), format: p =&gt; html`&lt;span style=\"color:${color(p)};font-weight:600\"&gt;${label(p, L)}&lt;/span&gt;`})\n\n\n\n\n\n\n\nviewof showPolls = Inputs.toggle({label: \"Sondajele\", value: true})\n\n\n\n\n\n\n\n\ntrendChart(Plot, d3, curTrends, curPolls, {lang: L, width: width - 24, parties: shown, showPolls})\n\n\n\n\n\n\n\nSursa: ROPI; sondajele din registrul proiectului, actualizat la ."
+  },
+  {
+    "objectID": "index.html#cum-se-citesc-estimările",
+    "href": "index.html#cum-se-citesc-estimările",
+    "title": "Intenția de vot în România, din sondajele publicate",
+    "section": "Cum se citesc estimările",
+    "text": "Cum se citesc estimările\n\n\nUn rezumat al sondajelor\nModelul presupune că opțiunile de vot se schimbă treptat de la o săptămână la alta. De aceea, un singur sondaj neobișnuit mută puțin linia, iar mai multe sondaje care arată aceeași schimbare o mută mult.\n\n\nDiferențele dintre institute\nUnele institute dau constant mai mult sau mai puțin unui partid. Modelul estimează aceste diferențe și le scoate din estimare. Nivelul de pornire e rezultatul alegerilor din decembrie 2024.\n\n\nNu este o prognoză\nIntervalul arată cât de sigur e modelul despre ce spun sondajele, nu cât de departe pot fi sondajele de vot. La alegerile din 2020 și 2024, intervalele au cuprins rezultatul pentru mult mai puține partide decât ar sugera un interval de %."
+  },
+  {
+    "objectID": "evaluation.html",
+    "href": "evaluation.html",
+    "title": "Cât de bine a mers trackerul",
+    "section": "",
+    "text": "import {estimatesChart, pct, label} from \"./_shared/ropi.js\"\nimport {maeChart, diffChart, method} from \"./_shared/ropi-eval.js\"\nL = \"ro\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\nevE = FileAttachment(\"_shared/data/eval_election.csv\").csv({typed: true})\nevP = FileAttachment(\"_shared/data/eval_party.csv\").csv({typed: true})\nvMae = FileAttachment(\"_shared/data/validation_mae.csv\").csv({typed: true})\nvDiff = FileAttachment(\"_shared/data/validation_diff.csv\").csv({typed: true})\nV = meta.validation\nnr = (n, s) =&gt; `${n}${(n % 100 === 0 && n &gt; 0) || n % 100 &gt;= 20 ? \" de\" : \"\"} ${s}`"
+  },
+  {
+    "objectID": "evaluation.html#față-de-rezultatul-alegerilor",
+    "href": "evaluation.html#față-de-rezultatul-alegerilor",
+    "title": "Cât de bine a mers trackerul",
+    "section": "Față de rezultatul alegerilor",
+    "text": "Față de rezultatul alegerilor\nPentru fiecare alegere, am luat estimarea din ultima zi cu sondaje dinaintea votului și am comparat-o cu votul din țară (media dintre Senat și Camera Deputaților). Aceeași comparație am făcut-o pentru mediile simple ale sondajelor.\n\nviewof el = Inputs.radio([2020, 2024], {value: 2024, format: y =&gt; `Alegerile din ${y}`})\n\n\n\n\n\n\n\nrowsE = evE.filter(d =&gt; d.election === el)\nrowsP = evP.filter(d =&gt; d.election === el)\nown = rowsE.find(d =&gt; d.estimator === \"model\")\nrank = rowsE.filter(d =&gt; d.mae &lt; own.mae).length + 1\nbest = rowsE.reduce((a, b) =&gt; a.mae &lt; b.mae ? a : b)\ncov = rowsP.filter(d =&gt; String(d.covered).toUpperCase() === \"TRUE\").length\nhtml`&lt;div class=\"cards\"&gt;\n  &lt;div class=\"card-x\"&gt;&lt;h3&gt;Eroarea medie&lt;/h3&gt;&lt;p&gt;&lt;b&gt;${pct(own.mae, L, 2)} puncte&lt;/b&gt; pe partid, locul ${rank} din ${rowsE.length} metode. Cea mai mică eroare: ${method(best.estimator, L).toLowerCase()}, ${pct(best.mae, L, 2)}.&lt;/p&gt;&lt;/div&gt;\n  &lt;div class=\"card-x\"&gt;&lt;h3&gt;Intervalele&lt;/h3&gt;&lt;p&gt;Intervalul de 90% a cuprins rezultatul pentru &lt;b&gt;${cov} din ${rowsP.length}&lt;/b&gt; partide. Intervalele sunt prea înguste față de vot.&lt;/p&gt;&lt;/div&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nmaeChart(Plot, rowsE, {lang: L, width: Math.min(width, 900) - 24})\n\n\n\n\n\n\n\nEroarea absolută medie pe partid, în puncte procentuale. Cu roșu, trackerul ROPI. Sursa: ROPI.\n\n\n\n\nestimatesChart(Plot, rowsP.map(d =&gt; ({party: d.party, median: d.est, lo: d.lo, hi: d.hi, election: d.result})).sort((a, b) =&gt; a.party === \"OTHER\" ? 1 : b.party === \"OTHER\" ? -1 : b.election - a.election), {lang: L, width: Math.min(width, 900) - 24, tickLabel: \"Rezultatul\"})\n\n\n\n\n\n\n\nhtml`&lt;p class=\"chart-source\"&gt;Estimarea ROPI dinaintea alegerilor din ${el} (punctul și intervalul de 90%) și rezultatul (linia neagră), pe partide.&lt;/p&gt;`\n\n\n\n\n\n\n\nDouă alegeri sunt puține, iar la o alegere erorile partidelor nu sunt independente: dacă sondajele subestimează un partid, trackerul îl subestimează și el. De aceea, comparația cu votul e descriptivă. Nu arată că trackerul e mai precis decât mediile simple."
+  },
+  {
+    "objectID": "evaluation.html#față-de-sondajele-publicate-ulterior",
+    "href": "evaluation.html#față-de-sondajele-publicate-ulterior",
+    "title": "Cât de bine a mers trackerul",
+    "section": "Față de sondajele publicate ulterior",
+    "text": "Față de sondajele publicate ulterior\n\nhtml`&lt;p&gt;Al doilea test folosește sondajele, nu votul. Am oprit datele la ${V.n_origins} de momente din trecut. Pentru fiecare moment, fiecare metodă a folosit doar sondajele publicate până atunci. Apoi am comparat estimările cu cele ${V.n_polls} de sondaje publicate în următoarele ${V.window} de zile. Diferența dintre metode are un interval de 90% obținut prin bootstrap.&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof vm = Inputs.radio([\"model_house_avail\", \"model\"], {value: \"model_house_avail\", format: m =&gt; method(m, L)})\n\n\n\n\n\n\n\n\nrowsD = vDiff.filter(d =&gt; d.method === vm)\ndiffChart(Plot, rowsD, {lang: L, width: Math.min(width, 900) - 24})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const b = rowsD.filter(d =&gt; d.hi &lt; 0).map(d =&gt; method(d.benchmark, L).toLowerCase());\n  const w = rowsD.filter(d =&gt; d.lo &gt; 0).map(d =&gt; method(d.benchmark, L).toLowerCase());\n  const s = rowsD.length - b.length - w.length;\n  const list = a =&gt; a.length &gt; 1 ? a.slice(0, -1).join(\", \") + \" și \" + a.at(-1) : a[0];\n  return html`&lt;p class=\"chart-source\"&gt;Diferența de eroare dintre ${method(vm, L)} și fiecare metodă simplă (puncte procentuale; punctul e media, bara, intervalul de 90%). ${b.length ? `Mai bun decât: ${list(b)}. ` : \"\"}${w.length ? `Mai slab decât: ${list(w)}. ` : \"\"}${s ? `Față de ${s === 1 ? \"o metodă\" : `${s} metode`}, diferența nu se distinge de zero.` : \"\"}&lt;/p&gt;`\n}\n\n\n\n\n\n\n\n\nhtml`&lt;p&gt;Varianta cu efectul de casă compară fiecare sondaj nou cu estimarea ajustată pentru institutul care l-a făcut. Intervalele ei de predicție au cuprins ${pct(100 * V.coverage_target, L, 0)}% dintre sondajele ulterioare, aproape de ținta de 90%.&lt;/p&gt;`"
+  },
+  {
+    "objectID": "evaluation.html#ce-nu-arată-evaluarea",
+    "href": "evaluation.html#ce-nu-arată-evaluarea",
+    "title": "Cât de bine a mers trackerul",
+    "section": "Ce nu arată evaluarea",
+    "text": "Ce nu arată evaluarea\nValidarea pe sondaje măsoară cât de bine urmărește trackerul sondajele, nu cât de aproape e de vot. Dacă toate institutele greșesc în aceeași direcție, trackerul greșește la fel. Trackerul nu e o prognoză: arată ce spun sondajele publicate, cu incertitudinea lor, nu cum se vor schimba opțiunile până la alegeri. Detaliile sunt în articolul aflat în evaluare la o revistă și pe pagina Metodă."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "ROPI",
+    "section": "",
+    "text": "import {date as fdate} from \"./_shared/ropi.js\"\nL = \"ro\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\nnr = (n, s) =&gt; `${n}${(n % 100 === 0 && n &gt; 0) || n % 100 &gt;= 20 ? \" de\" : \"\"} ${s}`\n{\n  const polls = meta.terms.reduce((s, t) =&gt; s + t.polls, 0);\n  return html`&lt;p&gt;Site-ul acoperă ${meta.terms.length} mandate parlamentare, din ${meta.terms[0].label.slice(0, 4)} până azi, cu ${nr(polls, \"sondaje\")}. Datele merg până la ${fdate(meta.data_day, L)}.&lt;/p&gt;`\n}\nROPI pornește de la Irish Polling Indicator, dezvoltat de Tom Louwerse (Universitatea din Leiden) și continuat de Stefan Müller (University College Dublin). Modelul e adaptat la un sistem de partide care se schimbă repede, cu partide noi apărute în timpul mandatului și cu mai puține sondaje decât în alte țări. Modelul și evaluarea sunt descrise pe paginile Metodă și Evaluare și într-un articol aflat în evaluare la o revistă."
+  },
+  {
+    "objectID": "about.html#autor",
+    "href": "about.html#autor",
+    "title": "ROPI",
+    "section": "Autor",
+    "text": "Autor\nMircea Comșa, Departamentul de Sociologie, Universitatea Babeș-Bolyai, Cluj-Napoca.\nE-mail: mircea.comsa@ubbcluj.ro"
+  },
+  {
+    "objectID": "about.html#sondaje-și-corecturi",
+    "href": "about.html#sondaje-și-corecturi",
+    "title": "ROPI",
+    "section": "Sondaje și corecturi",
+    "text": "Sondaje și corecturi\nDacă lipsește un sondaj, dacă o cifră e greșită sau dacă un institut vrea să trimită sondaje, inclusiv mai vechi, scrieți-mi la adresa de mai sus. O bază de sondaje mai completă face estimările mai bune pentru toți."
+  },
+  {
+    "objectID": "about.html#detalii-tehnice",
+    "href": "about.html#detalii-tehnice",
+    "title": "ROPI",
+    "section": "Detalii tehnice",
+    "text": "Detalii tehnice\nModelul e scris în Stan și estimat din R. Site-ul e construit cu Quarto și Observable Plot; graficele se calculează în browser din fișierele de date.\n\nhtml`&lt;p class=\"chart-source\"&gt;Site generat la ${fdate(meta.built, L)}. Estimările provin din ${meta.source === \"article\" ? \"rulările folosite în articol\" : \"actualizarea automată\"}.&lt;/p&gt;`"
+  },
+  {
+    "objectID": "about.html#mulțumiri",
+    "href": "about.html#mulțumiri",
+    "title": "ROPI",
+    "section": "Mulțumiri",
+    "text": "Mulțumiri\nProiectul se bazează pe munca lui Tom Louwerse și Stefan Müller, care au publicat codul și datele Irish Polling Indicator."
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Datele din spatele graficelor",
+    "section": "",
+    "text": "import {date as fdate} from \"./_shared/ropi.js\"\nL = \"ro\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\nhtml`&lt;div class=\"meta-row\"&gt;&lt;span&gt;Date până la: &lt;b&gt;${fdate(meta.data_day, L)}&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Ultima estimare: &lt;b&gt;${fdate(meta.current.date, L)}&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Site generat: &lt;b&gt;${fdate(meta.built, L)}&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`"
+  },
+  {
+    "objectID": "data.html#fișiere",
+    "href": "data.html#fișiere",
+    "title": "Datele din spatele graficelor",
+    "section": "Fișiere",
+    "text": "Fișiere\n\n\ntrends.csv Estimările trackerului, o dată pe săptămână, pentru fiecare mandat și partid. Coloane: term (anul alegerilor care deschid mandatul), date, party, median, lo și hi (limitele intervalului de 90%). Primul rând al fiecărui mandat e rezultatul alegerilor.\npolls.csv Sondajele folosite de model. Coloane: term, date (mijlocul perioadei de culegere), company, party, share (procentul publicat, din răspunsurile valide).\nhouse_effects.csv Efectele de casă, pe mandat, institut și partid. Coloane: term, company („Other” grupează institutele cu puține sondaje), party, polls (numărul de sondaje), median, lo, hi.\neval_election.csv Comparația cu rezultatul alegerilor din 2020 și 2024. Coloane: election, estimator (metoda), n_parties, mae (eroarea absolută medie), coverage90 (proporția partidelor cu rezultatul în intervalul de 90%; doar pentru tracker).\neval_party.csv Aceeași comparație, pe partide. Coloane: election, party, est, lo, hi, result, err (estimarea minus rezultatul), covered.\nvalidation_mae.csv și validation_diff.csv Validarea pe sondajele publicate ulterior (fereastră de 30 de zile). Eroarea medie a fiecărei metode și diferența față de tracker: mean_diff, lo, hi (interval bootstrap de 90%), share_better (proporția sondajelor la care trackerul e mai aproape).\nmeta.json Datele de generare, numărul de sondaje și de institute pe mandat, ultima estimare.\n\n\nCodurile partidelor: AUR, PSD, PNL, USR, UDMR, SOSRO (S.O.S. România), POT (Partidul Oamenilor Tineri), PMP, PRORO (PRO România); OTHER grupează celelalte partide. Lista partidelor urmărite diferă de la un mandat la altul."
+  },
+  {
+    "objectID": "data.html#cum-se-citează",
+    "href": "data.html#cum-se-citează",
+    "title": "Datele din spatele graficelor",
+    "section": "Cum se citează",
+    "text": "Cum se citează\n\nhtml`&lt;div class=\"cite\"&gt;Comșa, M. (${meta.built.slice(0, 4)}). &lt;i&gt;ROPI: intențiile de vot pentru alegerile parlamentare din România&lt;/i&gt; [set de date și site]. Date până la ${fdate(meta.data_day, L)}.&lt;/div&gt;`\n\n\n\n\n\n\nArticolul care descrie modelul și evaluarea e în evaluare la o revistă; referința se adaugă aici după publicare. Modelul pornește de la Irish Polling Indicator: Louwerse, T. (2016). Improving opinion poll reporting: the Irish Polling Indicator. Irish Political Studies, 31(4), 541–566. doi:10.1080/07907184.2016.1213719"
+  },
+  {
+    "objectID": "data.html#licență",
+    "href": "data.html#licență",
+    "title": "Datele din spatele graficelor",
+    "section": "Licență",
+    "text": "Licență\nDatele de pe acest site (estimările, efectele de casă, sondajele și tabelele de evaluare) sunt publicate sub licența Creative Commons Atribuire 4.0 Internațional (CC BY 4.0). Le puteți folosi, inclusiv în scop comercial, cu condiția să citați sursa ca mai sus."
+  },
+  {
+    "objectID": "house-effects.html",
+    "href": "house-effects.html",
+    "title": "Cât de diferit măsoară institutele",
+    "section": "",
+    "text": "import {label, fullName, color, pct, signed} from \"./_shared/ropi.js\"\nimport {houseChart} from \"./_shared/ropi-eval.js\"\nL = \"ro\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\nhe = FileAttachment(\"_shared/data/house_effects.csv\").csv({typed: true})\nterms = meta.terms\ndash = s =&gt; s.replace(\"-\", \"–\")"
+  },
+  {
+    "objectID": "house-effects.html#cum-se-citesc",
+    "href": "house-effects.html#cum-se-citesc",
+    "title": "Cât de diferit măsoară institutele",
+    "section": "Cum se citesc",
+    "text": "Cum se citesc\nUn efect de +2 înseamnă că institutul dă de obicei partidului cu 2 puncte procentuale mai mult decât media institutelor, în același moment. Media e ponderată cu numărul de sondaje al fiecărui institut, deci institutele cu multe sondaje contează mai mult. Efectele sunt constante într-un mandat.\nUn efect de casă nu spune care institut are dreptate. Reperul e media institutelor, nu votul: dacă toate institutele greșesc în aceeași direcție, modelul nu poate corecta. Comparația cu rezultatele alegerilor e pe pagina Evaluare.\nEstimarea de pe prima pagină nu conține efectul de casă al niciunui institut. Când un institut publică un sondaj nou, valoarea pe care modelul o așteaptă de la el e estimarea ajustată cu efectul lui de casă."
+  },
+  {
+    "objectID": "method.html",
+    "href": "method.html",
+    "title": "Cum transformă ROPI sondajele publicate într-o singură serie",
+    "section": "",
+    "text": "Metoda\n\n\n\nROPI combină sondajele publicate despre intenția de vot la alegerile parlamentare din România într-o singură estimare pentru fiecare partid. Pagina explică ce sondaje intră, cum le citește modelul și ce pot și ce nu pot spune rezultatele."
+  },
+  {
+    "objectID": "method.html#ce-intră-în-model",
+    "href": "method.html#ce-intră-în-model",
+    "title": "Cum transformă ROPI sondajele publicate într-o singură serie",
+    "section": "Ce intră în model",
+    "text": "Ce intră în model\nROPI folosește sondajele naționale despre intenția de vot la alegerile parlamentare, adunate din comunicatele institutelor și din presă. Fiecare sondaj e datat la mijlocul perioadei de culegere.\nPatru reguli filtrează sondajele. Sondajele făcute în ziua alegerilor nu intră. Când un institut publică două seturi de procente din același sondaj, unul pentru toți respondenții cu intenție de vot și unul doar pentru cei siguri că vor vota, se păstrează primul. Sondajele cu un eșantion publicat foarte mare nu intră, pentru că unul singur ar cântări cât zeci de sondaje obișnuite. Fiecare sondaj trebuie să aibă o sursă primară verificabilă: institutul, clientul sau publicația care l-a făcut public.\nInstitutele din România calculează procentele partidelor doar din respondenții care declară o intenție de vot. Precizia unui sondaj depinde deci de numărul de răspunsuri valide, nu de eșantionul publicat, iar ROPI folosește răspunsurile valide. Când institutul nu publică ponderea lor, ea se estimează după institut, modul de culegere, legislatură și data culegerii, folosind doar sondajele disponibile la acea dată.\nFiecare legislatură are propria listă de partide. Restul intră în categoria „Alții” (OTHER), calculat în fiecare sondaj ca 100 minus partidele numite, așa că grupează partide mici diferite în sondaje diferite. Un partid care nu mai apare în sondajele recente trece la „Alții”."
+  },
+  {
+    "objectID": "method.html#modelul",
+    "href": "method.html#modelul",
+    "title": "Cum transformă ROPI sondajele publicate într-o singură serie",
+    "section": "Modelul",
+    "text": "Modelul\nROPI tratează fiecare procent publicat ca pe o măsurare cu zgomot a susținerii din ziua sondajului. Susținerea fiecărui partid se schimbă treptat, de la o zi la alta. Între sondaje, incertitudinea crește cu lungimea pauzei. Procentele tuturor partidelor, inclusiv „Alții”, sunt mereu pozitive și însumează 100%.\nFiecare legislatură e modelată separat: 2016–2020, 2020–2024 și 2024–2028. Punctul de plecare e rezultatul alegerilor care deschid legislatura, calculat din voturile exprimate în țară. Această ancoră contează mai ales la începutul legislaturii, când sondajele sunt puține, iar greutatea ei scade pe măsură ce se adună sondaje. ROPI nu e deci o simplă medie a sondajelor. Un partid care apare în timpul legislaturii nu are un rezultat anterior, așa că primele lui sondaje îi fixează nivelul.\nInstitutele diferă sistematic între ele. Modelul estimează un efect de casă (house effect) pentru fiecare institut și partid, constant în cadrul unei legislaturi. Efectul de casă se măsoară față de institutul mediu, iar un institut cu mai multe sondaje cântărește mai mult în această medie. O eroare comună tuturor institutelor nu e deci corectată, pentru că referința e media institutelor, nu electoratul. Institutele mici sunt grupate într-o singură categorie „Alte institute”, cu un singur efect de casă pentru tot grupul.\nSondajele se împrăștie în jurul seriei mai mult decât explică eroarea de eșantionare. Modelul estimează, pentru fiecare legislatură, un factor care lărgește în aceeași măsură eroarea de eșantionare a fiecărui sondaj."
+  },
+  {
+    "objectID": "method.html#ce-arată-site-ul",
+    "href": "method.html#ce-arată-site-ul",
+    "title": "Cum transformă ROPI sondajele publicate într-o singură serie",
+    "section": "Ce arată site-ul",
+    "text": "Ce arată site-ul\nPentru fiecare partid, site-ul arată mediana a posteriori, mijlocul estimării, și un interval de 90%, o dată pe săptămână (modelul estimează fiecare zi; site-ul arată fiecare a șaptea zi și ultima zi cu date). Intervalul descrie incertitudinea despre media sondajelor. Nu e un interval pentru rezultatul alegerilor."
+  },
+  {
+    "objectID": "method.html#cum-a-fost-evaluat",
+    "href": "method.html#cum-a-fost-evaluat",
+    "title": "Cum transformă ROPI sondajele publicate într-o singură serie",
+    "section": "Cum a fost evaluat",
+    "text": "Cum a fost evaluat\nEvaluarea urmează un protocol fixat înainte de rulările finale. Modelul a fost comparat cu rezultatele alegerilor din 2020 și 2024, care închid primele două legislaturi. Rezultatul de la sfârșitul unei legislaturi nu e folosit niciodată în estimare. Estimarea principală e cea din ultima zi cu sondaje dinaintea alegerilor. Ea e comparată cu repere simple, construite din aceleași sondaje: ultimul sondaj, media ultimelor trei sondaje, mediile din ultimele 30 și 60 de zile, ultimul sondaj al fiecărui institut și o linie de tendință netezită. Comparația se repetă folosind doar sondajele încheiate cu un număr fix de zile înainte de alegeri. Verificăm și cât de des intervalul de 90% conține rezultatul și cât contează alegerile făcute în model, de pildă corecția pentru efectul de casă.\nCa analiză suplimentară, sondajele ulterioare servesc drept țintă, în toate cele trei legislaturi. La începutul fiecărui trimestru, modelul e reestimat pe sondajele disponibile până în acea zi, iar modelul și reperele sunt comparate cu sondajele din următoarele 30 de zile. Analiza arată cât de bine rezumă fiecare metodă sondajele, nu cât de aproape e de vot. Rezultatele sunt pe pagina Evaluare."
+  },
+  {
+    "objectID": "method.html#limite",
+    "href": "method.html#limite",
+    "title": "Cum transformă ROPI sondajele publicate într-o singură serie",
+    "section": "Limite",
+    "text": "Limite\n\nPuține sondaje. În România se fac puține sondaje, concentrate înainte de alegeri, și puține institute sondează constant.\nPartide volatile. Un partid nou care apare în foarte puține sondaje nu poate fi urmărit. Rămâne la „Alții”, iar modelul îl ratează.\nRăspunsuri valide estimate. Acolo unde ponderea răspunsurilor valide e estimată, incertitudinea ei nu intră în model.\nIntervalele și votul. Modelul nu are un termen pentru eroarea comună tuturor sondajelor la alegeri, așa că intervalele lui conțin rezultatul pentru mult mai puțin de 90% dintre partide.\nRegulile despre date. Ce sondaje se păstrează și când intră sau iese un partid din model influențează rezultatele.\nNu e o prognoză. ROPI e un rezumat documentat al sondajelor. Nu prezice rezultatul alegerilor."
+  },
+  {
+    "objectID": "method.html#mai-multe-detalii",
+    "href": "method.html#mai-multe-detalii",
+    "title": "Cum transformă ROPI sondajele publicate într-o singură serie",
+    "section": "Mai multe detalii",
+    "text": "Mai multe detalii\nDescrierea completă a datelor, a modelului și a evaluării se află în articolul care prezintă ROPI, aflat în evaluare la o revistă, și în suplimentul lui."
+  }
+]

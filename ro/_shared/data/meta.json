@@ -1,0 +1,105 @@
+{
+  "validation": {
+    "window": 30,
+    "n_origins": 28,
+    "n_polls": 85,
+    "coverage_target": 0.923,
+    "coverage_origin": 0.887
+  },
+  "built": "2026-11-19",
+  "data_day": "2026-11-15",
+  "source": "article",
+  "interval": 90,
+  "current": {
+    "term": 2024,
+    "date": "2026-10-27",
+    "election_date": "2024-12-02",
+    "estimates": [
+      {
+        "party": "AUR",
+        "median": 35.83,
+        "lo": 32.63,
+        "hi": 38.92,
+        "election": 17.45
+      },
+      {
+        "party": "PSD",
+        "median": 23.03,
+        "lo": 20.77,
+        "hi": 25.19,
+        "election": 23.8
+      },
+      {
+        "party": "PNL",
+        "median": 16.61,
+        "lo": 14.5,
+        "hi": 18.71,
+        "election": 14.65
+      },
+      {
+        "party": "USR",
+        "median": 9.55,
+        "lo": 8.05,
+        "hi": 10.97,
+        "election": 11.35
+      },
+      {
+        "party": "OTHER",
+        "median": 5.45,
+        "lo": 1.3,
+        "hi": 12.2,
+        "election": 13.4
+      },
+      {
+        "party": "UDMR",
+        "median": 4.9,
+        "lo": 3.97,
+        "hi": 5.87,
+        "election": 6.8
+      },
+      {
+        "party": "SOSRO",
+        "median": 1.89,
+        "lo": 1.33,
+        "hi": 2.55,
+        "election": 6.8
+      },
+      {
+        "party": "POT",
+        "median": 1.86,
+        "lo": 0.68,
+        "hi": 5.1,
+        "election": 5.75
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": 2016,
+      "label": "2016-2020",
+      "polls": 131,
+      "firms": ["Avangarde", "CURS", "IMAS", "Inscop", "Other", "Sociopol"],
+      "first_poll": "2017-01-20",
+      "last_poll": "2020-12-03",
+      "parties": ["PSD", "PNL", "USR", "UDMR", "PMP", "PRORO"]
+    },
+    {
+      "term": 2020,
+      "label": "2020-2024",
+      "polls": 146,
+      "firms": ["Avangarde", "CURS", "Inscop", "Other", "Sociopol"],
+      "first_poll": "2020-12-20",
+      "last_poll": "2024-11-28",
+      "parties": ["PSD", "PNL", "USR", "AUR", "UDMR", "PMP", "PRORO", "SOSRO"]
+    },
+    {
+      "term": 2024,
+      "label": "2024-2028",
+      "polls": 46,
+      "firms": ["Avangarde", "CURS", "Inscop", "Other", "Sociopol"],
+      "first_poll": "2025-01-16",
+      "last_poll": "2026-10-27",
+      "parties": ["PSD", "PNL", "USR", "AUR", "UDMR", "SOSRO", "POT"]
+    }
+  ]
+}

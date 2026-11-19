@@ -1,0 +1,198 @@
+[
+  {
+    "objectID": "terms.html",
+    "href": "terms.html",
+    "title": "Vote intention from 2016 to today",
+    "section": "",
+    "text": "import {trendChart, pct, date as fdate, label, color} from \"./_shared/ropi.js\"\nL = \"en\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\ntrends = FileAttachment(\"_shared/data/trends.csv\").csv({typed: true})\npolls = FileAttachment(\"_shared/data/polls.csv\").csv({typed: true})\nterms = meta.terms\nelections = terms.map(t =&gt; ({date: d3.min(trends.filter(d =&gt; d.term === t.term), d =&gt; d.date), label: `${t.label.slice(0, 4)} election`}))\ndash = s =&gt; s.replace(\"-\", \"–\")\nviewof term = Inputs.radio([\"all\", ...terms.map(t =&gt; t.term)], {value: \"all\", format: t =&gt; t === \"all\" ? \"All (2016–2026)\" : dash(terms.find(x =&gt; x.term === t).label)})\nsel = term === \"all\" ? null : terms.find(t =&gt; t.term === term)\ntData = term === \"all\" ? trends : trends.filter(d =&gt; d.term === term)\npData = term === \"all\" ? polls : polls.filter(d =&gt; d.term === term)\npartyList = [...new Set(tData.map(d =&gt; d.party))].sort((a, b) =&gt; a === \"OTHER\" ? 1 : b === \"OTHER\" ? -1 : d3.max(tData, d =&gt; d.party === b ? d.median : 0) - d3.max(tData, d =&gt; d.party === a ? d.median : 0))\nsel\n  ? html`&lt;div class=\"meta-row\"&gt;&lt;span&gt;&lt;b&gt;${sel.polls} polls&lt;/b&gt; in the model&lt;/span&gt;&lt;span&gt;First poll: &lt;b&gt;${fdate(sel.first_poll, L)}&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest poll: &lt;b&gt;${fdate(sel.last_poll, L)}&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`\n  : html`&lt;div class=\"meta-row\"&gt;&lt;span&gt;&lt;b&gt;${d3.sum(terms, t =&gt; t.polls)} polls&lt;/b&gt; in the model, across ${terms.length} terms&lt;/span&gt;&lt;span&gt;Latest poll: &lt;b&gt;${fdate(terms.at(-1).last_poll, L)}&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`"
+  },
+  {
+    "objectID": "terms.html#what-changes-from-one-term-to-the-next",
+    "href": "terms.html#what-changes-from-one-term-to-the-next",
+    "title": "Vote intention from 2016 to today",
+    "section": "What changes from one term to the next",
+    "text": "What changes from one term to the next\nThe parties tracked are those with their own series of polls in that term; the others are counted under “Others”. Some parties appear or disappear between terms (for example AUR, which entered Parliament in 2020, or POT, in 2024). The names in the chart are those used in the model; an electoral alliance is treated as its main party."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Vote intention in Romania, from published polls",
+    "section": "",
+    "text": "import {estimatesChart, trendChart, pct, signed, date as fdate, label, fullName, color} from \"./_shared/ropi.js\"\nL = \"en\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\ntrends = FileAttachment(\"_shared/data/trends.csv\").csv({typed: true})\npolls = FileAttachment(\"_shared/data/polls.csv\").csv({typed: true})\ncur = meta.current\ntermInfo = meta.terms.find(t =&gt; t.term === cur.term)\ncurTrends = trends.filter(d =&gt; d.term === cur.term)\ncurPolls = polls.filter(d =&gt; d.term === cur.term)\norder = cur.estimates.map(d =&gt; d.party)"
+  },
+  {
+    "objectID": "index.html#vote-intention-now",
+    "href": "index.html#vote-intention-now",
+    "title": "Vote intention in Romania, from published polls",
+    "section": "Vote intention now",
+    "text": "Vote intention now\n\nThe dot shows the most likely value and the bar the % interval. The vertical line marks each party’s result in the December 2024 election, where the model starts.\n\n\n\nhtml`&lt;div class=\"chart-legend\"&gt;\n&lt;span&gt;&lt;span class=\"sw sw-dot\"&gt;&lt;/span&gt;estimate&lt;/span&gt;\n&lt;span&gt;&lt;span class=\"sw sw-bar\"&gt;&lt;/span&gt;${meta.interval}% interval&lt;/span&gt;\n&lt;span&gt;&lt;span class=\"sw sw-tick\"&gt;&lt;/span&gt;2024 election&lt;/span&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\nestimatesChart(Plot, cur.estimates, {lang: L, width: Math.min(width, 900) - 24})\n\n\n\n\n\n\n\nSource: ROPI, estimate for . “Others” groups all remaining parties.\n\n\n\nhtml`&lt;div class=\"table-wrap\"&gt;&lt;table class=\"table table-sm ropi-table\"&gt;\n&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Party&lt;/th&gt;&lt;th class=\"num\"&gt;Estimate&lt;/th&gt;&lt;th class=\"num\"&gt;${meta.interval}% interval&lt;/th&gt;&lt;th class=\"num\"&gt;2024 election&lt;/th&gt;&lt;th class=\"num\"&gt;Change&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;\n&lt;tbody&gt;${cur.estimates.map(d =&gt; html`&lt;tr&gt;\n&lt;td&gt;&lt;span class=\"sw sw-dot\" style=\"background:${color(d.party)}\"&gt;&lt;/span&gt;&lt;b&gt;${label(d.party, L)}&lt;/b&gt; &lt;span class=\"pname\"&gt;${d.party === \"OTHER\" ? \"\" : fullName(d.party, L)}&lt;/span&gt;&lt;/td&gt;\n&lt;td class=\"num\"&gt;&lt;b&gt;${pct(d.median, L)}&lt;/b&gt;&lt;/td&gt;\n&lt;td class=\"num\"&gt;${pct(d.lo, L)}–${pct(d.hi, L)}&lt;/td&gt;\n&lt;td class=\"num\"&gt;${pct(d.election, L)}&lt;/td&gt;\n&lt;td class=\"num\"&gt;${signed(d.median - d.election, L)}&lt;/td&gt;&lt;/tr&gt;`)}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;`"
+  },
+  {
+    "objectID": "index.html#since-december-2024",
+    "href": "index.html#since-december-2024",
+    "title": "Vote intention in Romania, from published polls",
+    "section": "Since December 2024",
+    "text": "Since December 2024\n\nThe line is the weekly estimate, the band around it the % interval, and the dots are the published polls as they appeared. Hover over the chart for the values in each week.\n\n\n\n\nviewof shown = Inputs.checkbox(order, {value: order.filter(p =&gt; p !== \"OTHER\"), format: p =&gt; html`&lt;span style=\"color:${color(p)};font-weight:600\"&gt;${label(p, L)}&lt;/span&gt;`})\n\n\n\n\n\n\n\nviewof showPolls = Inputs.toggle({label: \"Polls\", value: true})\n\n\n\n\n\n\n\n\ntrendChart(Plot, d3, curTrends, curPolls, {lang: L, width: width - 24, parties: shown, showPolls})\n\n\n\n\n\n\n\nSource: ROPI; polls from the project’s register, updated on ."
+  },
+  {
+    "objectID": "index.html#how-to-read-the-estimates",
+    "href": "index.html#how-to-read-the-estimates",
+    "title": "Vote intention in Romania, from published polls",
+    "section": "How to read the estimates",
+    "text": "How to read the estimates\n\n\nA summary of the polls\nThe model assumes that vote intentions change gradually from one week to the next. A single unusual poll therefore moves the line a little; several polls showing the same change move it a lot.\n\n\nDifferences between firms\nSome firms consistently give a party more or less than others. The model estimates these differences and removes them from the estimate. The starting level is the result of the December 2024 election.\n\n\nNot a forecast\nThe interval shows how certain the model is about what the polls say, not how far the polls may be from the vote. In the 2020 and 2024 elections, the intervals contained the result for far fewer parties than a % interval would suggest."
+  },
+  {
+    "objectID": "evaluation.html",
+    "href": "evaluation.html",
+    "title": "How well the tracker did",
+    "section": "",
+    "text": "import {estimatesChart, pct, label} from \"./_shared/ropi.js\"\nimport {maeChart, diffChart, method} from \"./_shared/ropi-eval.js\"\nL = \"en\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\nevE = FileAttachment(\"_shared/data/eval_election.csv\").csv({typed: true})\nevP = FileAttachment(\"_shared/data/eval_party.csv\").csv({typed: true})\nvMae = FileAttachment(\"_shared/data/validation_mae.csv\").csv({typed: true})\nvDiff = FileAttachment(\"_shared/data/validation_diff.csv\").csv({typed: true})\nV = meta.validation\nord = n =&gt; n + ([\"th\", \"st\", \"nd\", \"rd\"][(n % 100 - 20) % 10] || [\"th\", \"st\", \"nd\", \"rd\"][n % 100] || \"th\")"
+  },
+  {
+    "objectID": "evaluation.html#against-the-election-results",
+    "href": "evaluation.html#against-the-election-results",
+    "title": "How well the tracker did",
+    "section": "Against the election results",
+    "text": "Against the election results\nFor each election, we took the estimate from the last day with polls before the vote and compared it with the domestic vote (the mean of the Senate and the Chamber of Deputies). We made the same comparison for simple poll averages.\n\nviewof el = Inputs.radio([2020, 2024], {value: 2024, format: y =&gt; `${y} election`})\n\n\n\n\n\n\n\nrowsE = evE.filter(d =&gt; d.election === el)\nrowsP = evP.filter(d =&gt; d.election === el)\nown = rowsE.find(d =&gt; d.estimator === \"model\")\nrank = rowsE.filter(d =&gt; d.mae &lt; own.mae).length + 1\nbest = rowsE.reduce((a, b) =&gt; a.mae &lt; b.mae ? a : b)\ncov = rowsP.filter(d =&gt; String(d.covered).toUpperCase() === \"TRUE\").length\nhtml`&lt;div class=\"cards\"&gt;\n  &lt;div class=\"card-x\"&gt;&lt;h3&gt;Mean error&lt;/h3&gt;&lt;p&gt;&lt;b&gt;${pct(own.mae, L, 2)} points&lt;/b&gt; per party, ${ord(rank)} of ${rowsE.length} methods. Smallest error: ${method(best.estimator, L).toLowerCase()}, ${pct(best.mae, L, 2)}.&lt;/p&gt;&lt;/div&gt;\n  &lt;div class=\"card-x\"&gt;&lt;h3&gt;The intervals&lt;/h3&gt;&lt;p&gt;The 90% interval contained the result for &lt;b&gt;${cov} of ${rowsP.length}&lt;/b&gt; parties. The intervals are too narrow relative to the vote.&lt;/p&gt;&lt;/div&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nmaeChart(Plot, rowsE, {lang: L, width: Math.min(width, 900) - 24})\n\n\n\n\n\n\n\nMean absolute error per party, in percentage points. In red, the ROPI tracker. Source: ROPI.\n\n\n\n\nestimatesChart(Plot, rowsP.map(d =&gt; ({party: d.party, median: d.est, lo: d.lo, hi: d.hi, election: d.result})).sort((a, b) =&gt; a.party === \"OTHER\" ? 1 : b.party === \"OTHER\" ? -1 : b.election - a.election), {lang: L, width: Math.min(width, 900) - 24, tickLabel: \"Result\"})\n\n\n\n\n\n\n\nhtml`&lt;p class=\"chart-source\"&gt;The ROPI estimate before the ${el} election (dot and 90% interval) and the result (black line), by party.&lt;/p&gt;`\n\n\n\n\n\n\n\nTwo elections are few, and at one election the errors of the parties are not independent: if the polls underestimate a party, the tracker underestimates it too. The comparison with the vote is therefore descriptive. It does not show that the tracker is more accurate than simple averages."
+  },
+  {
+    "objectID": "evaluation.html#against-the-polls-published-later",
+    "href": "evaluation.html#against-the-polls-published-later",
+    "title": "How well the tracker did",
+    "section": "Against the polls published later",
+    "text": "Against the polls published later\n\nhtml`&lt;p&gt;The second test uses the polls, not the vote. We cut the data at ${V.n_origins} moments in the past. At each moment, every method used only the polls published until then. We then compared the estimates with the ${V.n_polls} polls published in the next ${V.window} days. The difference between methods has a 90% bootstrap interval.&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof vm = Inputs.radio([\"model_house_avail\", \"model\"], {value: \"model_house_avail\", format: m =&gt; method(m, L)})\n\n\n\n\n\n\n\n\nrowsD = vDiff.filter(d =&gt; d.method === vm)\ndiffChart(Plot, rowsD, {lang: L, width: Math.min(width, 900) - 24})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const b = rowsD.filter(d =&gt; d.hi &lt; 0).map(d =&gt; method(d.benchmark, L).toLowerCase());\n  const w = rowsD.filter(d =&gt; d.lo &gt; 0).map(d =&gt; method(d.benchmark, L).toLowerCase());\n  const s = rowsD.length - b.length - w.length;\n  const list = a =&gt; a.length &gt; 1 ? a.slice(0, -1).join(\", \") + \" and \" + a.at(-1) : a[0];\n  return html`&lt;p class=\"chart-source\"&gt;Difference in error between ${method(vm, L)} and each simple method (percentage points; the dot is the mean, the bar the 90% interval). ${b.length ? `Better than: ${list(b)}. ` : \"\"}${w.length ? `Worse than: ${list(w)}. ` : \"\"}${s ? `Against ${s === 1 ? \"one method\" : `${s} methods`}, the difference cannot be distinguished from zero.` : \"\"}&lt;/p&gt;`\n}\n\n\n\n\n\n\n\n\nhtml`&lt;p&gt;The variant with the house effect compares each new poll with the estimate adjusted for the firm that made it. Its predictive intervals contained ${pct(100 * V.coverage_target, L, 0)}% of the later polls, close to the 90% target.&lt;/p&gt;`"
+  },
+  {
+    "objectID": "evaluation.html#what-the-evaluation-does-not-show",
+    "href": "evaluation.html#what-the-evaluation-does-not-show",
+    "title": "How well the tracker did",
+    "section": "What the evaluation does not show",
+    "text": "What the evaluation does not show\nThe validation on polls measures how well the tracker follows the polls, not how close it is to the vote. If all firms err in the same direction, the tracker errs in the same way. The tracker is not a forecast: it shows what the published polls say, with their uncertainty, not how opinion will change before the election. The details are in the article currently under review at a journal and on the Method page."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "ROPI",
+    "section": "",
+    "text": "import {date as fdate} from \"./_shared/ropi.js\"\nL = \"en\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\n{\n  const polls = meta.terms.reduce((s, t) =&gt; s + t.polls, 0);\n  return html`&lt;p&gt;The site covers ${meta.terms.length} parliamentary terms, from ${meta.terms[0].label.slice(0, 4)} to today, with ${polls} polls. The data run to ${fdate(meta.data_day, L)}.&lt;/p&gt;`\n}\nROPI builds on the Irish Polling Indicator, developed by Tom Louwerse (Leiden University) and continued by Stefan Müller (University College Dublin). The model is adapted to a party system that changes quickly, with new parties appearing during a term and fewer polls than in other countries. The model and its evaluation are described on the Method and Evaluation pages and in an article currently under review at a journal."
+  },
+  {
+    "objectID": "about.html#author",
+    "href": "about.html#author",
+    "title": "ROPI",
+    "section": "Author",
+    "text": "Author\nMircea Comșa, Department of Sociology, Babeș-Bolyai University, Cluj-Napoca.\nEmail: mircea.comsa@ubbcluj.ro"
+  },
+  {
+    "objectID": "about.html#polls-and-corrections",
+    "href": "about.html#polls-and-corrections",
+    "title": "ROPI",
+    "section": "Polls and corrections",
+    "text": "Polls and corrections\nIf a poll is missing, a number is wrong, or a firm wants to contribute polls, including older ones, please write to the address above. A more complete poll database makes the estimates better for everyone."
+  },
+  {
+    "objectID": "about.html#technical-details",
+    "href": "about.html#technical-details",
+    "title": "ROPI",
+    "section": "Technical details",
+    "text": "Technical details\nThe model is written in Stan and estimated from R. The site is built with Quarto and Observable Plot; the charts are computed in the browser from the data files.\n\nhtml`&lt;p class=\"chart-source\"&gt;Site built on ${fdate(meta.built, L)}. The estimates come from ${meta.source === \"article\" ? \"the runs used in the article\" : \"the automatic update\"}.&lt;/p&gt;`"
+  },
+  {
+    "objectID": "about.html#acknowledgements",
+    "href": "about.html#acknowledgements",
+    "title": "ROPI",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\nThe project builds on the work of Tom Louwerse and Stefan Müller, who published the code and data of the Irish Polling Indicator."
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "The data behind the charts",
+    "section": "",
+    "text": "import {date as fdate} from \"./_shared/ropi.js\"\nL = \"en\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\nhtml`&lt;div class=\"meta-row\"&gt;&lt;span&gt;Data up to: &lt;b&gt;${fdate(meta.data_day, L)}&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest estimate: &lt;b&gt;${fdate(meta.current.date, L)}&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Site built: &lt;b&gt;${fdate(meta.built, L)}&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`"
+  },
+  {
+    "objectID": "data.html#files",
+    "href": "data.html#files",
+    "title": "The data behind the charts",
+    "section": "Files",
+    "text": "Files\n\n\ntrends.csv The tracker’s estimates, once a week, for each term and party. Columns: term (year of the election that opens the term), date, party, median, lo and hi (bounds of the 90% interval). The first row of each term is the election result.\npolls.csv The polls used by the model. Columns: term, date (midpoint of fieldwork), company, party, share (published share, of valid answers).\nhouse_effects.csv House effects, by term, firm and party. Columns: term, company (“Other” groups the firms with few polls), party, polls (number of polls), median, lo, hi.\neval_election.csv Comparison with the 2020 and 2024 election results. Columns: election, estimator (method), n_parties, mae (mean absolute error), coverage90 (share of parties whose result lies in the 90% interval; tracker only).\neval_party.csv The same comparison, by party. Columns: election, party, est, lo, hi, result, err (estimate minus result), covered.\nvalidation_mae.csv and validation_diff.csv Validation on later polls (30-day window). Mean error of each method and its difference from the tracker: mean_diff, lo, hi (90% bootstrap interval), share_better (share of polls for which the tracker is closer).\nmeta.json Build dates, number of polls and firms per term, latest estimate.\n\n\nParty codes: AUR, PSD, PNL, USR, UDMR, SOSRO (S.O.S. Romania), POT (Party of Young People), PMP, PRORO (PRO Romania); OTHER groups the remaining parties. The list of tracked parties differs from one term to another."
+  },
+  {
+    "objectID": "data.html#how-to-cite",
+    "href": "data.html#how-to-cite",
+    "title": "The data behind the charts",
+    "section": "How to cite",
+    "text": "How to cite\n\nhtml`&lt;div class=\"cite\"&gt;Comșa, M. (${meta.built.slice(0, 4)}). &lt;i&gt;ROPI: Romanian parliamentary voting intentions&lt;/i&gt; [dataset and website]. Data up to ${fdate(meta.data_day, L)}.&lt;/div&gt;`\n\n\n\n\n\n\nThe article describing the model and its evaluation is under review at a journal; the reference will be added here after publication. The model builds on the Irish Polling Indicator: Louwerse, T. (2016). Improving opinion poll reporting: the Irish Polling Indicator. Irish Political Studies, 31(4), 541–566. doi:10.1080/07907184.2016.1213719"
+  },
+  {
+    "objectID": "data.html#licence",
+    "href": "data.html#licence",
+    "title": "The data behind the charts",
+    "section": "Licence",
+    "text": "Licence\nThe data on this site (estimates, house effects, polls and evaluation tables) are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). You may use them, including commercially, provided you cite the source as above."
+  },
+  {
+    "objectID": "house-effects.html",
+    "href": "house-effects.html",
+    "title": "How differently the firms measure",
+    "section": "",
+    "text": "import {label, fullName, color, pct, signed} from \"./_shared/ropi.js\"\nimport {houseChart} from \"./_shared/ropi-eval.js\"\nL = \"en\"\nmeta = FileAttachment(\"_shared/data/meta.json\").json()\nhe = FileAttachment(\"_shared/data/house_effects.csv\").csv({typed: true})\nterms = meta.terms\ndash = s =&gt; s.replace(\"-\", \"–\")"
+  },
+  {
+    "objectID": "house-effects.html#how-to-read-them",
+    "href": "house-effects.html#how-to-read-them",
+    "title": "How differently the firms measure",
+    "section": "How to read them",
+    "text": "How to read them\nAn effect of +2 means that the firm usually gives the party 2 percentage points more than the average of the firms at the same moment. The average is weighted by each firm’s number of polls, so firms with many polls count more. The effects are constant within a term.\nA house effect does not say which firm is right. The reference is the average of the firms, not the vote: if all firms err in the same direction, the model cannot correct it. The comparison with election results is on the Evaluation page.\nThe estimate on the front page contains no firm’s house effect. When a firm publishes a new poll, the value the model expects from it is the estimate adjusted by that firm’s house effect."
+  },
+  {
+    "objectID": "method.html",
+    "href": "method.html",
+    "title": "How ROPI turns published polls into one series",
+    "section": "",
+    "text": "Method\n\n\n\nROPI combines the published voting-intention polls for the Romanian parliament into one estimate of support for each party. This page explains which polls go in, how the model reads them, and what the results can and cannot tell you."
+  },
+  {
+    "objectID": "method.html#what-goes-into-the-model",
+    "href": "method.html#what-goes-into-the-model",
+    "title": "How ROPI turns published polls into one series",
+    "section": "What goes into the model",
+    "text": "What goes into the model\nROPI uses national voting-intention polls for parliamentary elections from firm releases and media reports. Each poll is dated at the midpoint of its fieldwork.\nFour rules filter the polls. Polls fielded on election day are left out. When a firm publishes two sets of shares from the same survey, one for all respondents with a vote intention and one for those also certain to vote, only the first is kept. Polls with a very large published sample are left out, because one of them would outweigh dozens of regular polls. Every poll must have a verifiable primary source: the firm, the client or a media outlet that published it.\nRomanian firms compute party shares only over respondents who state a vote intention. The precision of a poll therefore depends on the number of valid answers, not on the published sample, and ROPI uses the valid answers. When a firm does not report their share, it is estimated from the firm, the survey mode, the term and the fieldwork date, using only the polls available on that date.\nEach term has its own list of parties. The rest goes into “Others” (OTHER), computed in each poll as 100 minus the named parties, so it groups different small parties in different polls. A party no longer reported in recent polls is moved to OTHER."
+  },
+  {
+    "objectID": "method.html#the-model",
+    "href": "method.html#the-model",
+    "title": "How ROPI turns published polls into one series",
+    "section": "The model",
+    "text": "The model\nROPI treats each published share as a noisy measurement of support on the poll date. Support for each party changes gradually from day to day. Between polls, uncertainty grows with the length of the gap. The shares of all parties, OTHER included, are always positive and add up to 100%.\nEach term is modelled separately: 2016–2020, 2020–2024 and 2024–2028. The starting point is the result of the election that opens the term, counted over votes cast in the country. This anchor matters most early in the term, when polls are few, and its weight declines as polls accumulate. ROPI is therefore not a pure average of polls. A party that enters during a term has no previous result, so its first polls set its level.\nPolling firms differ systematically. The model estimates a house effect for each firm and party, constant within a term. These effects are measured relative to the average firm, and a firm with more polls counts more in that average. A bias shared by all firms is therefore not corrected, because the reference is the industry average, not the electorate. Small firms are grouped in a single “Other” house, with one house effect for the whole group.\nPolls scatter around the series by more than sampling error explains. The model estimates one factor per term that widens the sampling error of every poll by the same amount."
+  },
+  {
+    "objectID": "method.html#what-the-site-shows",
+    "href": "method.html#what-the-site-shows",
+    "title": "How ROPI turns published polls into one series",
+    "section": "What the site shows",
+    "text": "What the site shows\nFor each party, the site shows the posterior median, the middle of the estimate, and a 90% interval, once a week (the model estimates every day; the site shows every seventh day and the last day with data). The interval describes uncertainty about the average of the polls. It is not an interval for the election result."
+  },
+  {
+    "objectID": "method.html#how-it-was-evaluated",
+    "href": "method.html#how-it-was-evaluated",
+    "title": "How ROPI turns published polls into one series",
+    "section": "How it was evaluated",
+    "text": "How it was evaluated\nThe evaluation follows a protocol fixed before the final runs. The tracker was compared with the results of the 2020 and 2024 elections, which close the first two terms. The result at the end of a term is never used in estimation. The main estimate is the one on the last day with polls before the election. It is compared with simple benchmarks built from the same polls: the last poll, the mean of the last three polls, the means of the last 30 and 60 days, the last poll of each firm, and a smooth trend line. The comparison is repeated using only polls completed at fixed distances before the election. We also check how often the 90% intervals contain the result, and how much the model’s choices matter, such as the correction for house effects.\nAs a supplement, later polls serve as targets in all three terms. At the start of each quarter, the model is refitted on the polls available up to that day, and the model and the benchmarks are compared with the polls of the following 30 days. This shows how well each method summarizes the polls, not how close it is to the vote. The results are on the Evaluation page."
+  },
+  {
+    "objectID": "method.html#limits",
+    "href": "method.html#limits",
+    "title": "How ROPI turns published polls into one series",
+    "section": "Limits",
+    "text": "Limits\n\nFew polls. Romania has few polls, clustered before elections, and few firms poll regularly.\nVolatile parties. A new party that appears in very few polls cannot be tracked. It stays in OTHER and the tracker misses it.\nEstimated valid answers. Where the share of valid answers is estimated, its uncertainty does not enter the model.\nIntervals and the vote. The model has no term for the error all polls share at an election, so its intervals cover the result for far fewer than 90% of the parties.\nData rules. Which polls are kept, and when a party enters or leaves, affect the results.\nNot a forecast. ROPI is a documented summary of the polls. It does not predict the election result."
+  },
+  {
+    "objectID": "method.html#more-details",
+    "href": "method.html#more-details",
+    "title": "How ROPI turns published polls into one series",
+    "section": "More details",
+    "text": "More details\nThe full description of the data, the model and the evaluation is in the article that presents ROPI, currently under review, and in its supplement."
+  }
+]
