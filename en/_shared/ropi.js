@@ -1,23 +1,27 @@
 // ROPI site: party settings, text helpers and charts shared by the RO and EN pages.
-// The pages import this module from OJS cells and pass in Plot and d3, so the
-// module has no dependencies of its own.
+// The pages import this module from OJS cells and pass in Plot and d3 (and html),
+// so the module has no dependencies of its own.
 
+// One colour per party, the only source: lines, dots, bands, labels and the page text.
+// Labels drawn on a chart get a white halo, so the light colours stay readable.
 export const PARTIES = {
-  AUR:   { color: "#8C6A0F", ro: "Alianța pentru Unirea Românilor", en: "Alliance for the Union of Romanians" },
+  AUR:   { color: "#B8860B", ro: "Alianța pentru Unirea Românilor", en: "Alliance for the Union of Romanians" },
   PSD:   { color: "#D62828", ro: "Partidul Social Democrat",        en: "Social Democratic Party" },
-  PNL:   { color: "#E9B308", ro: "Partidul Național Liberal",       en: "National Liberal Party" },
-  USR:   { color: "#1E88E5", ro: "Uniunea Salvați România",         en: "Save Romania Union" },
-  USRPLUS: { color: "#1E88E5", ro: "Alianța USR PLUS",              en: "USR PLUS Alliance", short: "USR PLUS" },
+  PNL:   { color: "#E9B308", ro: "Partidul Național Liberal", en: "National Liberal Party" },
+  USR:   { color: "#1E88E5", ro: "Uniunea Salvați România", en: "Save Romania Union" },
+  USRPLUS: { color: "#1E88E5", ro: "Alianța USR PLUS", en: "USR PLUS Alliance", short: "USR PLUS" },
   UDMR:  { color: "#2E7D32", ro: "Uniunea Democrată Maghiară din România", en: "Democratic Alliance of Hungarians in Romania" },
-  SOSRO: { color: "#7B1E3B", ro: "S.O.S. România",                 en: "S.O.S. Romania", short: "SOS" },
-  POT:   { color: "#F57C00", ro: "Partidul Oamenilor Tineri",       en: "Party of Young People" },
+  SOSRO: { color: "#00A9B5", ro: "S.O.S. România",                 en: "S.O.S. Romania", short: "SOS" },
+  POT:   { color: "#8E24AA", ro: "Partidul Oamenilor Tineri", en: "Party of Young People" },
+  SENS:  { color: "#EC407A", ro: "Partidul Sănătate, Educație, Natură, Sustenabilitate", en: "Health, Education, Nature, Sustainability Party" },
   PMP:   { color: "#6A3D9A", ro: "Partidul Mișcarea Populară",      en: "People's Movement Party" },
-  PMPFD: { color: "#6A3D9A", short: "PMP–FD" },
+  PMPFD: { color: "#6A3D9A", ro: "Partidul Mișcarea Populară și Forța Dreptei", en: "People's Movement Party and Force of the Right", short: "PMP–FD" },
   PRORO: { color: "#C2185B", ro: "PRO România",                     en: "PRO Romania", short: "PRO" },
-  OTHER: { color: "#9E9E9E", ro: "Alte partide",                    en: "Other parties", short: { ro: "Alții", en: "Others" } }
+  OTHER: { color: "#9E9E9E", ro: "Alte partide",   en: "Other parties", short: { ro: "Alții", en: "Others" } }
 };
 
 export function color(p) { return (PARTIES[p] || PARTIES.OTHER).color; }
+export const textColor = color;  // kept for the pages; same colour as the marks
 
 export function label(p, lang) {
   const s = PARTIES[p]?.short;
@@ -25,78 +29,140 @@ export function label(p, lang) {
   return typeof s === "string" ? s : s[lang];
 }
 
-export function fullName(p, lang) { return PARTIES[p]?.[lang] ?? p; }
+export function fullName(p, lang) { return PARTIES[p]?.[lang] ?? label(p, lang); }
 
+// Rounding that does not depend on the binary form of x (17.45 -> 17.5, not 17.4).
+export function round(x, digits = 1) {
+  const f = 10 ** digits, v = Number(x);
+  return Math.round(v * f + Math.sign(v) * 1e-7) / f;
+}
+
+// Number with the language's decimal mark and a typographic minus.
 export function pct(x, lang, digits = 1) {
-  const s = Number(x).toFixed(digits);
-  return lang === "ro" ? s.replace(".", ",") : s;
+  const r = round(x, digits);
+  const s = Math.abs(r).toFixed(digits);
+  return (r < 0 ? "−" : "") + (lang === "ro" ? s.replace(".", ",") : s);
 }
 
+// Signed number (+1,2 / −1,2 / 0,0), from the rounded value.
 export function signed(x, lang, digits = 1) {
-  const v = Number(x);
-  const s = pct(Math.abs(v), lang, digits);
-  return v > 0.05 ? `+${s}` : v < -0.05 ? `−${s}` : (lang === "ro" ? "0,0" : "0.0");
+  const r = round(x, digits);
+  return (r > 0 ? "+" : "") + pct(r, lang, digits);
 }
+
+// Difference of two numbers as shown (rounded first), so the table adds up.
+export function diffShown(a, b, lang, digits = 1) { return signed(round(a, digits) - round(b, digits), lang, digits); }
+
+// "46 de sondaje" in Romanian: "de" after numbers ending in 00 or 20–99.
+export function nr(n, s, lang = "ro") {
+  if (lang !== "ro") return `${n} ${s}`;
+  return `${n}${(n % 100 === 0 && n > 0) || n % 100 >= 20 ? " de" : ""} ${s}`;
+}
+
+// Lower-case only the first letter (method names in a sentence).
+// "A", "A și B", "A, B și C" (RO) / "A and B", "A, B and C" (EN)
+export function list(a, lang) {
+  const and = lang === "en" ? " and " : " și ";
+  return a.length > 1 ? a.slice(0, -1).join(", ") + and + a.at(-1) : (a[0] ?? "");
+}
+export function lcFirst(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
 
 const LOCALE = { ro: "ro-RO", en: "en-GB" };
 
+export function toDate(d) { return d instanceof Date ? d : new Date(String(d).slice(0, 10) + "T00:00:00Z"); }
+
 export function date(d, lang, opts = { day: "numeric", month: "long", year: "numeric" }) {
-  const x = d instanceof Date ? d : new Date(d + "T00:00:00Z");
+  const x = toDate(d);
   return x.toLocaleDateString(LOCALE[lang], { ...opts, timeZone: "UTC" });
 }
 
-// Horizontal chart of the latest estimates: dot = median, bar = 90% interval,
-// tick = result of the election that opened the term.
-export function estimatesChart(Plot, rows, { lang, width, tickLabel = null }) {
-  const data = rows.map(r => ({ ...r, lab: label(r.party, lang), col: color(r.party) }));
+// Fieldwork period, short: "22–27 oct. 2026", "28 sept.–3 oct. 2026".
+export function period(a, b, lang) {
+  const A = toDate(a), B = toDate(b);
+  const end = date(B, lang, { day: "numeric", month: "short", year: "numeric" });
+  if (+A === +B) return end;
+  const sameMonth = A.getUTCMonth() === B.getUTCMonth() && A.getUTCFullYear() === B.getUTCFullYear();
+  const start = sameMonth ? String(A.getUTCDate())
+    : date(A, lang, A.getUTCFullYear() === B.getUTCFullYear() ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "numeric" });
+  return `${start}–${end}`;
+}
+
+const MODES = {
+  ro: { cati: "telefon", f2f: "față în față", online: "online", rdr: "telefon (RDD)", "online+cati": "online și telefon" },
+  en: { cati: "phone", f2f: "face to face", online: "online", rdr: "phone (RDD)", "online+cati": "online and phone" }
+};
+export function mode(m, lang) { return MODES[lang][m] ?? m ?? ""; }
+
+// Horizontal chart of the latest estimates: dot = median, bar = interval,
+// tick = result of the election that opened the term (none for a party that entered later).
+export function estimatesChart(Plot, rows, { lang, width, elLabel, interval = 90 }) {
+  const data = rows.map(r => ({ ...r, election: r.election ?? null, lab: label(r.party, lang), col: color(r.party) }));
   const order = data.map(d => d.lab);
   const narrow = width < 560;
   const T = lang === "ro"
-    ? { x: "Intenția de vot (%)", est: "Estimare", int: "Interval de 90%", el: "Alegerile din 2024" }
-    : { x: "Vote intention (%)", est: "Estimate", int: "90% interval", el: "2024 election" };
-  if (tickLabel) T.el = tickLabel;
+    ? { x: "Intenția de vot (%)", est: "Estimare", int: `Interval de ${interval}%` }
+    : { x: "Vote intention (%)", est: "Estimate", int: `${interval}% interval` };
+  const el = elLabel ?? (lang === "ro" ? "Alegeri" : "Election");
+  const xmax = Math.max(...data.map(d => d.hi), ...data.filter(d => d.election != null).map(d => d.election));
+  // Two labels per row, never on the same line: the estimate above the dot (bold),
+  // the election result below the tick (grey). Rows are tall enough for both.
+  const rowH = 60, off = 19;
+  const elec = data.filter(d => d.election != null);
+  const halo = { stroke: "white", strokeWidth: 3, paintOrder: "stroke" };
   return Plot.plot({
-    width, height: 44 * data.length + 66,
-    marginLeft: narrow ? 52 : 64, marginRight: narrow ? 46 : 60, marginTop: 10, marginBottom: 46,
-    x: { label: T.x, labelAnchor: "left", labelOffset: 40, domain: [0, Math.max(...data.map(d => d.hi), ...data.map(d => d.election)) + 4], grid: true, nice: true },
-    y: { domain: order, label: null, tickSize: 0 },
+    width, height: rowH * data.length + 56,
+    marginLeft: narrow ? 64 : 72, marginRight: narrow ? 22 : 28, marginTop: 10, marginBottom: 46,
+    x: { label: T.x, labelAnchor: "left", labelOffset: 40, domain: [0, xmax + 2], grid: true, nice: true },
+    y: { domain: order, label: null, tickSize: 0, padding: 0 },
     style: { fontSize: narrow ? "12px" : "13px" },
+    ariaLabel: T.x,
     marks: [
       Plot.ruleY(data, { y: "lab", x1: "lo", x2: "hi", stroke: "col", strokeWidth: 14, strokeOpacity: 0.22, strokeLinecap: "round" }),
-      Plot.tickX(data, { y: "lab", x: "election", stroke: "#1b2333", strokeWidth: 2, inset: 9 }),
+      Plot.tickX(elec, { y: "lab", x: "election", stroke: "#1b2333", strokeWidth: 2, insetTop: rowH / 2 - 10, insetBottom: rowH / 2 - 10 }),
       Plot.dot(data, { y: "lab", x: "median", fill: "col", r: 7, stroke: "white", strokeWidth: 1.5 }),
-      Plot.text(data, { y: "lab", x: d => Math.max(d.hi, d.election), text: d => pct(d.median, lang), dx: 10, textAnchor: "start", fontWeight: 600, fontSize: narrow ? 12 : 14 }),
+      Plot.text(data, { y: "lab", x: "median", text: d => pct(d.median, lang), dy: -off, fontWeight: 700, fontSize: narrow ? 12.5 : 14, fill: "#1b2333", ...halo }),
+      Plot.text(elec, { y: "lab", x: "election", text: d => pct(d.election, lang), dy: off, fontSize: narrow ? 11.5 : 12.5, fill: "#5b6475", ...halo }),
       Plot.tip(data, Plot.pointerY({
         y: "lab", x: "median",
-        title: d => `${fullName(d.party, lang)}\n${T.est}: ${pct(d.median, lang)}%\n${T.int}: ${pct(d.lo, lang)}–${pct(d.hi, lang)}\n${T.el}: ${pct(d.election, lang)}%`
+        title: d => `${fullName(d.party, lang)}\n${T.est}: ${pct(d.median, lang)}%\n${T.int}: ${pct(d.lo, lang)}–${pct(d.hi, lang)}` +
+                    (d.election != null ? `\n${el}: ${pct(d.election, lang)}%` : "")
       }))
     ]
   });
 }
 
-// Weekly estimates with 90% bands; optional poll dots; one tooltip per date
-// listing every shown party.
+// Weekly estimates with bands; optional poll dots; one tooltip per date listing
+// every shown party. Works on copies: the rows are shared between cells.
 export function trendChart(Plot, d3, trends, polls, { lang, width, parties, showPolls, height = 440, bands = true, elections = [] }) {
   const t = trends.filter(d => parties.includes(d.party));
   const p = showPolls ? polls.filter(d => parties.includes(d.party)) : [];
   const narrow = width < 560;
   const last = d3.max(t, d => d.date);
-  const ends = t.filter(d => +d.date === +last);
   const byDate = d3.groups(t, d => +d.date).map(([k, rows]) => ({
     date: new Date(k),
-    rows: rows.sort((a, b) => b.median - a.median)
+    rows: [...rows].sort((a, b) => b.median - a.median)
   }));
-  const fmtTick = d => date(d, lang, narrow ? { month: "short", year: "2-digit" } : { month: "short", year: "numeric" });
+  // about one tick per 90 px, in whole months
+  const span = t.length ? (d3.max(t, d => d.date) - d3.min(t, d => d.date)) / (30.44 * 864e5) : 12;
+  const step = [1, 2, 3, 4, 6, 12, 24, 48].find(s => span / s <= Math.max(2, Math.floor(width / 90))) ?? 60;
+  const fmtTick = d => step >= 12 ? String(d.getUTCFullYear())
+    : date(d, lang, narrow ? { month: "short", year: "2-digit" } : { month: "short", year: "numeric" });
+  const [t0, t1] = t.length ? d3.extent(t, d => d.date) : [new Date(), new Date()];
+  const tickVals = step >= 12
+    ? d3.utcYears(d3.utcYear.ceil(t0), t1).filter(d => d.getUTCFullYear() % (step / 12) === 0)
+    : d3.utcMonths(d3.utcMonth.ceil(t0), t1).filter(d => d.getUTCMonth() % step === 0);
   const h = narrow ? 360 : height;
   const ymax = Math.max(5, d3.max([...t.map(d => d.hi), ...p.map(d => d.share)]) + 2);
-  // end labels: push apart so they do not overlap (min 14 px)
-  const gap = 14 * ymax / (h - 46);
-  ends.sort((a, b) => a.median - b.median);
+  // end labels: pushed apart so they do not overlap (one line of text apart), kept inside the frame
+  const gap = (narrow ? 14 : 16) * ymax / (h - 46);
+  const ends = t.filter(d => +d.date === +last).map(d => ({ ...d })).sort((a, b) => a.median - b.median);
   ends.forEach((d, i) => { d.ly = i ? Math.max(d.median, ends[i - 1].ly + gap) : d.median; });
+  const over = ends.length ? ends.at(-1).ly - (ymax - gap / 2) : 0;
+  if (over > 0) ends.forEach(d => { d.ly -= over; });
   return Plot.plot({
     width, height: h,
-    marginRight: narrow ? 40 : 56, marginLeft: 36, marginTop: 16,
-    x: { type: "utc", tickFormat: fmtTick, ticks: narrow ? 4 : 8, label: null },
+    marginRight: narrow ? 46 : 56, marginLeft: 36, marginTop: 16,
+    x: { type: "utc", tickFormat: fmtTick, ticks: tickVals, label: null },
     y: { label: "%", grid: true, domain: [0, ymax] },
     style: { fontSize: narrow ? "11px" : "12.5px" },
     marks: [
@@ -105,12 +171,34 @@ export function trendChart(Plot, d3, trends, polls, { lang, width, parties, show
       bands ? Plot.areaY(t, { x: "date", y1: "lo", y2: "hi", z: d => `${d.party}-${d.term}`, fill: d => color(d.party), fillOpacity: 0.14, curve: "monotone-x" }) : null,
       Plot.dot(p, { x: "date", y: "share", fill: d => color(d.party), r: narrow ? 1.8 : 2.4, fillOpacity: 0.5 }),
       Plot.lineY(t, { x: "date", y: "median", z: d => `${d.party}-${d.term}`, stroke: d => color(d.party), strokeWidth: 2.4, curve: "monotone-x" }),
-      Plot.text(ends, { x: "date", y: "ly", text: d => label(d.party, lang), fill: d => color(d.party), dx: 6, textAnchor: "start", fontWeight: 700 }),
+      Plot.text(ends, { x: "date", y: "ly", text: d => label(d.party, lang), fill: d => color(d.party), dx: 6, textAnchor: "start", fontWeight: 700,
+                         stroke: "white", strokeWidth: 3, paintOrder: "stroke" }),
       Plot.ruleX(byDate, Plot.pointerX({ x: "date", stroke: "#8a93a6", strokeDasharray: "3,3" })),
       Plot.tip(byDate, Plot.pointerX({
-        x: "date", frameAnchor: "top-left", anchor: "top-left",
-        title: g => [date(g.date, lang)].concat(g.rows.map(r => `${label(r.party, lang)}  ${pct(r.median, lang)}  (${pct(r.lo, lang)}–${pct(r.hi, lang)})`)).join("\n")
+        // no fixed anchor: Plot picks the side that fits, so near the last weeks the tip opens to the left
+        x: "date", frameAnchor: "top", preferredAnchor: "top-left",
+        title: g => [date(g.date, lang)].concat(g.rows.map(r => `${label(r.party, lang)}  ${pct(r.median, lang)}%  (${pct(r.lo, lang)}–${pct(r.hi, lang)})`)).join("\n")
       }))
     ].filter(Boolean)
   });
+}
+
+// Table of the latest polls: one row per poll, one column per party (in `parties` order).
+export function pollsTable(html, polls, { lang, parties, n = 10 }) {
+  const T = lang === "ro"
+    ? { firm: "Firma de sondaje", field: "Culegere", n: "Eșantion", mode: "Mod", unk: "nespecificată" }
+    : { firm: "Pollster", field: "Fieldwork", n: "Sample", mode: "Mode", unk: "not given" };
+  const byPoll = new Map();
+  for (const r of polls) {
+    if (!byPoll.has(r.poll_id)) byPoll.set(r.poll_id, { ...r, shares: {} });
+    byPoll.get(r.poll_id).shares[r.party] = r.share;
+  }
+  const rows = [...byPoll.values()].sort((a, b) => (toDate(b.fieldend) - toDate(a.fieldend)) || (toDate(b.date) - toDate(a.date))).slice(0, n);
+  const cols = parties.filter(p => rows.some(r => r.shares[p] != null));
+  const firm = f => f === "Unknown" ? T.unk : f;
+  return html`<div class="table-wrap"><table class="table table-sm ropi-table polls-table">
+<thead><tr><th>${T.firm}</th><th>${T.field}</th><th class="num hide-sm">${T.n}</th><th class="hide-sm">${T.mode}</th>${cols.map(p => html`<th class="num" style="color:${textColor(p)}">${label(p, lang)}</th>`)}</tr></thead>
+<tbody>${rows.map(r => html`<tr><td><b>${firm(r.firm)}</b></td><td class="nowrap">${period(r.fieldstart, r.fieldend, lang)}</td>
+<td class="num hide-sm">${r.n ? r.n.toLocaleString(lang === "ro" ? "ro-RO" : "en-GB") : "–"}</td><td class="hide-sm">${mode(r.mode, lang)}</td>
+${cols.map(p => html`<td class="num">${r.shares[p] == null ? "–" : pct(r.shares[p], lang, Number.isInteger(r.shares[p]) ? 0 : 1)}</td>`)}</tr>`)}</tbody></table></div>`;
 }

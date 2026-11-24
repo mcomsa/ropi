@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Despre ROPI, un proiect academic care rezumă sondajele de intenție de vot pentru alegerile parlamentare din România.">
 
 <title>Despre – ROPI</title>
 <style>
@@ -66,11 +67,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./_shared/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -79,20 +77,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2cb44e478634aaf66f9cf1aab2882c96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -112,6 +98,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
+<meta property="og:title" content="Despre">
+<meta property="og:description" content="Despre ROPI, un proiect academic care rezumă sondajele de intenție de vot pentru alegerile parlamentare din România.">
+<meta property="og:site_name" content="ROPI">
+<meta name="twitter:title" content="Despre">
+<meta name="twitter:description" content="Despre ROPI, un proiect academic care rezumă sondajele de intenție de vot pentru alegerile parlamentare din România.">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -125,7 +117,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <span class="navbar-title">ROPI</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -137,11 +128,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./terms.html"> 
+<span class="menu-text">Cicluri</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./seats.html"> 
 <span class="menu-text">Mandate</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./house-effects.html"> 
-<span class="menu-text">Institute</span></a>
+<span class="menu-text">Firme de sondaje</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./evaluation.html"> 
@@ -184,10 +179,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="8" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 7;"><span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {date <span class="im">as</span> fdate} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"ro"</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>nr <span class="op">=</span> (n<span class="op">,</span> s) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>n<span class="sc">}${</span>(n <span class="op">%</span> <span class="dv">100</span> <span class="op">===</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> n <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">||</span> n <span class="op">%</span> <span class="dv">100</span> <span class="op">&gt;=</span> <span class="dv">20</span> <span class="op">?</span> <span class="st">" de"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>s<span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {date <span class="im">as</span> fdate<span class="op">,</span> nr} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"ro"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display hidden">
 <div>
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -209,13 +203,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div class="cell-output cell-output-display hidden">
-<div>
-<div id="ojs-cell-1-4" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
 </div>
 <div class="ropi-hero ropi-hero-sm">
 <div class="kicker">
@@ -229,15 +216,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="24" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 23;"><span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>{</span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> polls <span class="op">=</span> meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> t) <span class="kw">=&gt;</span> s <span class="op">+</span> t<span class="op">.</span><span class="at">polls</span><span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;Site-ul acoperă </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> mandate parlamentare, din </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs"> până azi, cu </span><span class="sc">${</span><span class="fu">nr</span>(polls<span class="op">,</span> <span class="st">"sondaje"</span>)<span class="sc">}</span><span class="vs">. Datele merg până la </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> by <span class="op">=</span> meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>t<span class="op">.</span><span class="at">polls</span><span class="sc">}</span><span class="vs"> în </span><span class="sc">${</span>t<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">replace</span>(<span class="st">"-"</span><span class="op">,</span> <span class="st">"–"</span>)<span class="sc">}${</span>t<span class="op">.</span><span class="at">term</span> <span class="op">===</span> meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">term</span> <span class="op">?</span> <span class="st">" (până acum)"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;Site-ul acoperă </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> cicluri electorale, din </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs"> până azi, cu </span><span class="sc">${</span><span class="fu">nr</span>(polls<span class="op">,</span> <span class="st">"sondaje"</span>)<span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>by<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs"> și </span><span class="sc">${</span>by<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="sc">}</span><span class="vs">. Sunt sondajele folosite de model, după regulile de filtrare descrise pe pagina Metodă. Datele merg până la </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="expression">
 
 </div>
 </div>
 </div>
-<p>ROPI pornește de la Irish Polling Indicator, dezvoltat de Tom Louwerse (Universitatea din Leiden) și continuat de Stefan Müller (University College Dublin). Modelul e adaptat la un sistem de partide care se schimbă repede, cu partide noi apărute în timpul mandatului și cu mai puține sondaje decât în alte țări. Modelul și evaluarea sunt descrise pe paginile <a href="./method.html">Metodă</a> și <a href="./evaluation.html">Evaluare</a> și într-un articol aflat în evaluare la o revistă.</p>
+<p>ROPI pornește de la Irish Polling Indicator, dezvoltat de Tom Louwerse (Universitatea din Leiden) și continuat de Stefan Müller (University College Dublin). Modelul e adaptat la un sistem de partide care se schimbă repede, cu partide noi apărute în timpul ciclului electoral și cu mai puține sondaje decât în alte țări. Modelul și evaluarea sunt descrise pe paginile <a href="./method.html">Metodă</a> și <a href="./evaluation.html">Evaluare</a> și într-un articol aflat în evaluare la o revistă.</p>
 <section id="autor" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="autor">Autor</h2>
 <p><strong>Mircea Comșa</strong>, Departamentul de Sociologie, Universitatea Babeș-Bolyai, Cluj-Napoca.</p>
@@ -245,13 +233,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="sondaje-și-corecturi" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="sondaje-și-corecturi">Sondaje și corecturi</h2>
-<p>Dacă lipsește un sondaj, dacă o cifră e greșită sau dacă un institut vrea să trimită sondaje, inclusiv mai vechi, scrieți-mi la adresa de mai sus. O bază de sondaje mai completă face estimările mai bune pentru toți.</p>
+<p>Dacă lipsește un sondaj, dacă o cifră e greșită sau dacă o firmă de sondaje vrea să trimită sondaje, inclusiv mai vechi, scrieți-mi la adresa de mai sus. O bază de sondaje mai completă face estimările mai bune pentru toți.</p>
 </section>
 <section id="detalii-tehnice" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="detalii-tehnice">Detalii tehnice</h2>
 <p>Modelul e scris în Stan și estimat din R. Site-ul e construit cu Quarto și Observable Plot; graficele se calculează în browser din <a href="./data.html">fișierele de date</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="47" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 46;"><span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;Site generat la </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">. Estimările provin din </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">source</span> <span class="op">===</span> <span class="st">"article"</span> <span class="op">?</span> <span class="st">"rulările folosite în articol"</span> <span class="op">:</span> <span class="st">"actualizarea automată"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="48" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 47;"><span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;Site generat la </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">. Estimările provin din </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">source</span> <span class="op">===</span> <span class="st">"article"</span> <span class="op">?</span> <span class="st">"rulările folosite în articol"</span> <span class="op">:</span> <span class="st">"actualizarea automată"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
@@ -268,21 +256,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </main> <!-- /main -->
 <script>
+
 // Language switch: send the RO/EN navbar link to the same page in the other language.
+
 (function () {
+
   var page = location.pathname.split("/").pop() || "index.html";
+
   document.querySelectorAll(".navbar a.nav-link").forEach(function (a) {
+
     var t = a.textContent.trim();
+
     if (t === "EN" || t === "RO") {
+
       a.classList.add("lang-toggle");
+
       a.setAttribute("hreflang", t.toLowerCase());
+
       a.setAttribute("href", "../" + t.toLowerCase() + "/" + page + location.hash);
+
     }
+
   });
+
+  // hreflang: this page in both languages
+
+  ["ro", "en"].forEach(function (l) {
+
+    var link = document.createElement("link");
+
+    link.rel = "alternate"; link.hreflang = l; link.href = "../" + l + "/" + page;
+
+    document.head.appendChild(link);
+
+  });
+
 })();
+
 </script>
+
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZX0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcclxuTCA9IFwicm9cIlxyXG5tZXRhID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvbWV0YS5qc29uXCIpLmpzb24oKVxyXG5uciA9IChuLCBzKSA9PiBgJHtufSR7KG4gJSAxMDAgPT09IDAgJiYgbiA+IDApIHx8IG4gJSAxMDAgPj0gMjAgPyBcIiBkZVwiIDogXCJcIn0gJHtzfWBcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xyXG4gIGNvbnN0IHBvbGxzID0gbWV0YS50ZXJtcy5yZWR1Y2UoKHMsIHQpID0+IHMgKyB0LnBvbGxzLCAwKTtcclxuICByZXR1cm4gaHRtbGA8cD5TaXRlLXVsIGFjb3BlcsSDICR7bWV0YS50ZXJtcy5sZW5ndGh9IG1hbmRhdGUgcGFybGFtZW50YXJlLCBkaW4gJHttZXRhLnRlcm1zWzBdLmxhYmVsLnNsaWNlKDAsIDQpfSBww6JuxIMgYXppLCBjdSAke25yKHBvbGxzLCBcInNvbmRhamVcIil9LiBEYXRlbGUgbWVyZyBww6JuxIMgbGEgJHtmZGF0ZShtZXRhLmRhdGFfZGF5LCBMKX0uPC9wPmBcclxufVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxwIGNsYXNzPVwiY2hhcnQtc291cmNlXCI+U2l0ZSBnZW5lcmF0IGxhICR7ZmRhdGUobWV0YS5idWlsdCwgTCl9LiBFc3RpbcSDcmlsZSBwcm92aW4gZGluICR7bWV0YS5zb3VyY2UgPT09IFwiYXJ0aWNsZVwiID8gXCJydWzEg3JpbGUgZm9sb3NpdGUgw65uIGFydGljb2xcIiA6IFwiYWN0dWFsaXphcmVhIGF1dG9tYXTEg1wifS48L3A+YFxyXG4ifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZSwgbnJ9IGZyb20gXCIuL19zaGFyZWQvcm9waS5qc1wiXG5MID0gXCJyb1wiXG5tZXRhID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvbWV0YS5qc29uXCIpLmpzb24oKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBwb2xscyA9IG1ldGEudGVybXMucmVkdWNlKChzLCB0KSA9PiBzICsgdC5wb2xscywgMCk7XG4gIGNvbnN0IGJ5ID0gbWV0YS50ZXJtcy5tYXAodCA9PiBgJHt0LnBvbGxzfSDDrm4gJHt0LmxhYmVsLnJlcGxhY2UoXCItXCIsIFwi4oCTXCIpfSR7dC50ZXJtID09PSBtZXRhLmN1cnJlbnQudGVybSA/IFwiIChww6JuxIMgYWN1bSlcIiA6IFwiXCJ9YCk7XG4gIHJldHVybiBodG1sYDxwPlNpdGUtdWwgYWNvcGVyxIMgJHttZXRhLnRlcm1zLmxlbmd0aH0gY2ljbHVyaSBlbGVjdG9yYWxlLCBkaW4gJHttZXRhLnRlcm1zWzBdLmxhYmVsLnNsaWNlKDAsIDQpfSBww6JuxIMgYXppLCBjdSAke25yKHBvbGxzLCBcInNvbmRhamVcIil9OiAke2J5LnNsaWNlKDAsIC0xKS5qb2luKFwiLCBcIil9IMiZaSAke2J5LmF0KC0xKX0uIFN1bnQgc29uZGFqZWxlIGZvbG9zaXRlIGRlIG1vZGVsLCBkdXDEgyByZWd1bGlsZSBkZSBmaWx0cmFyZSBkZXNjcmlzZSBwZSBwYWdpbmEgTWV0b2TEgy4gRGF0ZWxlIG1lcmcgcMOibsSDIGxhICR7ZmRhdGUobWV0YS5kYXRhX2RheSwgTCl9LjwvcD5gXG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxwIGNsYXNzPVwiY2hhcnQtc291cmNlXCI+U2l0ZSBnZW5lcmF0IGxhICR7ZmRhdGUobWV0YS5idWlsdCwgTCl9LiBFc3RpbcSDcmlsZSBwcm92aW4gZGluICR7bWV0YS5zb3VyY2UgPT09IFwiYXJ0aWNsZVwiID8gXCJydWzEg3JpbGUgZm9sb3NpdGUgw65uIGFydGljb2xcIiA6IFwiYWN0dWFsaXphcmVhIGF1dG9tYXTEg1wifS48L3A+YFxuIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -358,7 +372,7 @@ window._ojs.runtime.interpretFromScriptTags();
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/mcomsa\.github\.io\/ropi\/ro\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

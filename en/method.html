@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="How ROPI turns published polls into a single estimate per party: the data, the model, the limits.">
 
 <title>Method – ROPI</title>
 <style>
@@ -31,11 +32,8 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./_shared/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -44,20 +42,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2cb44e478634aaf66f9cf1aab2882c96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -75,6 +61,12 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
+<meta property="og:title" content="Method">
+<meta property="og:description" content="How ROPI turns published polls into a single estimate per party: the data, the model, the limits.">
+<meta property="og:site_name" content="ROPI">
+<meta name="twitter:title" content="Method">
+<meta name="twitter:description" content="How ROPI turns published polls into a single estimate per party: the data, the model, the limits.">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -88,7 +80,6 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">ROPI</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -103,8 +94,12 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Terms</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./seats.html"> 
+<span class="menu-text">Seats</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./house-effects.html"> 
-<span class="menu-text">Firms</span></a>
+<span class="menu-text">Pollsters</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./evaluation.html"> 
@@ -157,16 +152,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="what-goes-into-the-model" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="what-goes-into-the-model">What goes into the model</h2>
-<p>ROPI uses national voting-intention polls for parliamentary elections from firm releases and media reports. Each poll is dated at the midpoint of its fieldwork.</p>
-<p>Four rules filter the polls. Polls fielded on election day are left out. When a firm publishes two sets of shares from the same survey, one for all respondents with a vote intention and one for those also certain to vote, only the first is kept. Polls with a very large published sample are left out, because one of them would outweigh dozens of regular polls. Every poll must have a verifiable primary source: the firm, the client or a media outlet that published it.</p>
-<p>Romanian firms compute party shares only over respondents who state a vote intention. The precision of a poll therefore depends on the number of valid answers, not on the published sample, and ROPI uses the valid answers. When a firm does not report their share, it is estimated from the firm, the survey mode, the term and the fieldwork date, using only the polls available on that date.</p>
-<p>Each term has its own list of parties. The rest goes into “Others” (OTHER), computed in each poll as 100 minus the named parties, so it groups different small parties in different polls. A party no longer reported in recent polls is moved to OTHER.</p>
+<p>ROPI uses national voting-intention polls for parliamentary elections from pollster releases and media reports. Each poll is dated at the midpoint of its fieldwork.</p>
+<p>Four rules filter the polls. Polls fielded on election day are left out. When a pollster publishes two sets of shares from the same survey, one for all respondents with a vote intention and one for those also certain to vote, only the first is kept. Polls with a very large published sample are left out, because one of them would outweigh dozens of regular polls. Every poll must have a verifiable primary source: the pollster, the client or a media outlet that published it.</p>
+<p>Romanian pollsters compute party shares only over respondents who state a vote intention. The precision of a poll therefore depends on the number of valid answers, not on the published sample, and ROPI uses the valid answers. When a pollster does not report their share, it is estimated from the pollster, the survey mode, the term and the fieldwork date, using only the polls available on that date.</p>
+<p>Each term has its own list of parties. The rest goes into “Others” (OTHER), computed in each poll as 100 minus the named parties, so it groups different small parties in different polls. A party no longer reported in recent polls is moved to OTHER. In the 2024–2028 term, a party left in OTHER gets its own series once at least 10 polls report it separately and its mean over the last 10 is at least 2%; its series starts from its result in the election that opened the term. This is how SENS entered. The closed terms keep their list of parties.</p>
 </section>
 <section id="the-model" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="the-model">The model</h2>
 <p>ROPI treats each published share as a noisy measurement of support on the poll date. Support for each party changes gradually from day to day. Between polls, uncertainty grows with the length of the gap. The shares of all parties, OTHER included, are always positive and add up to 100%.</p>
 <p>Each term is modelled separately: 2016–2020, 2020–2024 and 2024–2028. The starting point is the result of the election that opens the term, counted over votes cast in the country. This anchor matters most early in the term, when polls are few, and its weight declines as polls accumulate. ROPI is therefore not a pure average of polls. A party that enters during a term has no previous result, so its first polls set its level.</p>
-<p>Polling firms differ systematically. The model estimates a house effect for each firm and party, constant within a term. These effects are measured relative to the average firm, and a firm with more polls counts more in that average. A bias shared by all firms is therefore not corrected, because the reference is the industry average, not the electorate. Small firms are grouped in a single “Other” house, with one house effect for the whole group.</p>
+<p>Pollsters differ systematically. The model estimates a house effect for each pollster and party, constant within a term. These effects are measured relative to the average pollster, and a pollster with more polls counts more in that average. A bias shared by all pollsters is therefore not corrected, because the reference is the industry average, not the electorate. Small pollsters are grouped in a single “Other” house, with one house effect for the whole group.</p>
 <p>Polls scatter around the series by more than sampling error explains. The model estimates one factor per term that widens the sampling error of every poll by the same amount.</p>
 </section>
 <section id="what-the-site-shows" class="level2 ropi-h">
@@ -175,13 +170,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="how-it-was-evaluated" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="how-it-was-evaluated">How it was evaluated</h2>
-<p>The evaluation follows a protocol fixed before the final runs. The tracker was compared with the results of the 2020 and 2024 elections, which close the first two terms. The result at the end of a term is never used in estimation. The main estimate is the one on the last day with polls before the election. It is compared with simple benchmarks built from the same polls: the last poll, the mean of the last three polls, the means of the last 30 and 60 days, the last poll of each firm, and a smooth trend line. The comparison is repeated using only polls completed at fixed distances before the election. We also check how often the 90% intervals contain the result, and how much the model’s choices matter, such as the correction for house effects.</p>
+<p>The evaluation follows a protocol written down before the final runs; later changes are listed in the supplement of the article. The tracker was compared with the results of the 2020 and 2024 elections, which close the first two terms. The result at the end of a term is never used in estimation. The main estimate is the one on the last day with polls before the election. It is compared with simple benchmarks built from the same polls: the last poll, the mean of the last three polls, the means of the last 30 and 60 days, the last poll of each pollster, and a smooth trend line. The comparison is repeated using only polls completed at fixed distances before the election. We also check how often the 90% intervals contain the result, and how much the model’s choices matter, such as the correction for house effects.</p>
 <p>As a supplement, later polls serve as targets in all three terms. At the start of each quarter, the model is refitted on the polls available up to that day, and the model and the benchmarks are compared with the polls of the following 30 days. This shows how well each method summarizes the polls, not how close it is to the vote. The results are on the Evaluation page.</p>
 </section>
 <section id="limits" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="limits">Limits</h2>
 <ul>
-<li><strong>Few polls.</strong> Romania has few polls, clustered before elections, and few firms poll regularly.</li>
+<li><strong>Few polls.</strong> Romania has few polls, clustered before elections, and few pollsters poll regularly.</li>
 <li><strong>Volatile parties.</strong> A new party that appears in very few polls cannot be tracked. It stays in OTHER and the tracker misses it.</li>
 <li><strong>Estimated valid answers.</strong> Where the share of valid answers is estimated, its uncertainty does not enter the model.</li>
 <li><strong>Intervals and the vote.</strong> The model has no term for the error all polls share at an election, so its intervals cover the result for far fewer than 90% of the parties.</li>
@@ -198,19 +193,45 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
+
 // Language switch: send the RO/EN navbar link to the same page in the other language.
+
 (function () {
+
   var page = location.pathname.split("/").pop() || "index.html";
+
   document.querySelectorAll(".navbar a.nav-link").forEach(function (a) {
+
     var t = a.textContent.trim();
+
     if (t === "EN" || t === "RO") {
+
       a.classList.add("lang-toggle");
+
       a.setAttribute("hreflang", t.toLowerCase());
+
       a.setAttribute("href", "../" + t.toLowerCase() + "/" + page + location.hash);
+
     }
+
   });
+
+  // hreflang: this page in both languages
+
+  ["ro", "en"].forEach(function (l) {
+
+    var link = document.createElement("link");
+
+    link.rel = "alternate"; link.hreflang = l; link.href = "../" + l + "/" + page;
+
+    document.head.appendChild(link);
+
+  });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
@@ -277,7 +298,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/mcomsa\.github\.io\/ropi\/en\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

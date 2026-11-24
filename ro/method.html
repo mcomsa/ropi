@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Cum transformă ROPI sondajele publicate într-o singură estimare pe partid: datele, modelul, limitele.">
 
-<title>Metoda – ROPI</title>
+<title>Metodă – ROPI</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -31,11 +32,8 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./_shared/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -44,20 +42,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2cb44e478634aaf66f9cf1aab2882c96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -75,6 +61,12 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
+<meta property="og:title" content="Metodă">
+<meta property="og:description" content="Cum transformă ROPI sondajele publicate într-o singură estimare pe partid: datele, modelul, limitele.">
+<meta property="og:site_name" content="ROPI">
+<meta name="twitter:title" content="Metodă">
+<meta name="twitter:description" content="Cum transformă ROPI sondajele publicate într-o singură estimare pe partid: datele, modelul, limitele.">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -88,7 +80,6 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">ROPI</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -100,11 +91,15 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./terms.html"> 
+<span class="menu-text">Cicluri</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./seats.html"> 
 <span class="menu-text">Mandate</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./house-effects.html"> 
-<span class="menu-text">Institute</span></a>
+<span class="menu-text">Firme de sondaje</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./evaluation.html"> 
@@ -148,7 +143,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="ropi-hero ropi-hero-sm">
 <div class="kicker">
-<p>Metoda</p>
+<p>Metodă</p>
 </div>
 <section id="cum-transformă-ropi-sondajele-publicate-într-o-singură-serie" class="level1">
 <h1>Cum transformă ROPI sondajele publicate într-o singură serie</h1>
@@ -157,17 +152,17 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="ce-intră-în-model" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="ce-intră-în-model">Ce intră în model</h2>
-<p>ROPI folosește sondajele naționale despre intenția de vot la alegerile parlamentare, adunate din comunicatele institutelor și din presă. Fiecare sondaj e datat la mijlocul perioadei de culegere.</p>
-<p>Patru reguli filtrează sondajele. Sondajele făcute în ziua alegerilor nu intră. Când un institut publică două seturi de procente din același sondaj, unul pentru toți respondenții cu intenție de vot și unul doar pentru cei siguri că vor vota, se păstrează primul. Sondajele cu un eșantion publicat foarte mare nu intră, pentru că unul singur ar cântări cât zeci de sondaje obișnuite. Fiecare sondaj trebuie să aibă o sursă primară verificabilă: institutul, clientul sau publicația care l-a făcut public.</p>
-<p>Institutele din România calculează procentele partidelor doar din respondenții care declară o intenție de vot. Precizia unui sondaj depinde deci de numărul de răspunsuri valide, nu de eșantionul publicat, iar ROPI folosește răspunsurile valide. Când institutul nu publică ponderea lor, ea se estimează după institut, modul de culegere, legislatură și data culegerii, folosind doar sondajele disponibile la acea dată.</p>
-<p>Fiecare legislatură are propria listă de partide. Restul intră în categoria „Alții” (OTHER), calculat în fiecare sondaj ca 100 minus partidele numite, așa că grupează partide mici diferite în sondaje diferite. Un partid care nu mai apare în sondajele recente trece la „Alții”.</p>
+<p>ROPI folosește sondajele naționale despre intenția de vot la alegerile parlamentare, adunate din comunicatele firmelor de sondaje și din presă. Fiecare sondaj e datat la mijlocul perioadei de culegere.</p>
+<p>Patru reguli filtrează sondajele. Sondajele făcute în ziua alegerilor nu intră. Când o firmă de sondaje publică două seturi de procente din același sondaj, unul pentru toți respondenții cu intenție de vot și unul doar pentru cei siguri că vor vota, se păstrează primul. Sondajele cu un eșantion publicat foarte mare nu intră, pentru că unul singur ar cântări cât zeci de sondaje obișnuite. Fiecare sondaj trebuie să aibă o sursă primară verificabilă: firma de sondaje, clientul sau publicația care l-a făcut public.</p>
+<p>Firmele de sondaje din România calculează procentele partidelor doar din respondenții care declară o intenție de vot. Precizia unui sondaj depinde deci de numărul de răspunsuri valide, nu de eșantionul publicat, iar ROPI folosește răspunsurile valide. Când firma nu publică ponderea lor, ea se estimează după firmă, modul de culegere, ciclul electoral și data culegerii, folosind doar sondajele disponibile la acea dată.</p>
+<p>Fiecare ciclu electoral are propria listă de partide. Restul intră în categoria „Alții” (OTHER), calculată în fiecare sondaj ca 100 minus partidele numite, așa că grupează partide mici diferite în sondaje diferite. Un partid care nu mai apare în sondajele recente trece la „Alții”. În ciclul 2024–2028, un partid lăsat la „Alții” primește serie proprie când cel puțin 10 sondaje îl raportează separat și media ultimelor 10 e de cel puțin 2%; seria lui pornește de la rezultatul din alegerile care au deschis ciclul. Așa a intrat SENS. Ciclurile încheiate își păstrează lista de partide.</p>
 </section>
 <section id="modelul" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="modelul">Modelul</h2>
 <p>ROPI tratează fiecare procent publicat ca pe o măsurare cu zgomot a susținerii din ziua sondajului. Susținerea fiecărui partid se schimbă treptat, de la o zi la alta. Între sondaje, incertitudinea crește cu lungimea pauzei. Procentele tuturor partidelor, inclusiv „Alții”, sunt mereu pozitive și însumează 100%.</p>
-<p>Fiecare legislatură e modelată separat: 2016–2020, 2020–2024 și 2024–2028. Punctul de plecare e rezultatul alegerilor care deschid legislatura, calculat din voturile exprimate în țară. Această ancoră contează mai ales la începutul legislaturii, când sondajele sunt puține, iar greutatea ei scade pe măsură ce se adună sondaje. ROPI nu e deci o simplă medie a sondajelor. Un partid care apare în timpul legislaturii nu are un rezultat anterior, așa că primele lui sondaje îi fixează nivelul.</p>
-<p>Institutele diferă sistematic între ele. Modelul estimează un efect de casă (house effect) pentru fiecare institut și partid, constant în cadrul unei legislaturi. Efectul de casă se măsoară față de institutul mediu, iar un institut cu mai multe sondaje cântărește mai mult în această medie. O eroare comună tuturor institutelor nu e deci corectată, pentru că referința e media institutelor, nu electoratul. Institutele mici sunt grupate într-o singură categorie „Alte institute”, cu un singur efect de casă pentru tot grupul.</p>
-<p>Sondajele se împrăștie în jurul seriei mai mult decât explică eroarea de eșantionare. Modelul estimează, pentru fiecare legislatură, un factor care lărgește în aceeași măsură eroarea de eșantionare a fiecărui sondaj.</p>
+<p>Fiecare ciclu electoral e modelat separat: 2016–2020, 2020–2024 și 2024–2028. Punctul de plecare e rezultatul alegerilor care deschid ciclul, calculat din voturile exprimate în țară. Această ancoră contează mai ales la începutul ciclului, când sondajele sunt puține, iar greutatea ei scade pe măsură ce se adună sondaje. ROPI nu e deci o simplă medie a sondajelor. Un partid care apare în timpul ciclului electoral nu are un rezultat anterior, așa că primele lui sondaje îi fixează nivelul.</p>
+<p>Firmele de sondaje diferă sistematic între ele. Modelul estimează un efect de casă (house effect) pentru fiecare firmă și partid, constant în cadrul unui ciclu electoral. Efectul de casă se măsoară față de firma medie, iar o firmă cu mai multe sondaje cântărește mai mult în această medie. O eroare comună tuturor firmelor nu e deci corectată, pentru că referința e media firmelor, nu electoratul. Firmele mici sunt grupate într-o singură categorie „Alte firme”, cu un singur efect de casă pentru tot grupul.</p>
+<p>Sondajele se împrăștie în jurul seriei mai mult decât explică eroarea de eșantionare. Modelul estimează, pentru fiecare ciclu electoral, un factor care lărgește în aceeași măsură eroarea de eșantionare a fiecărui sondaj.</p>
 </section>
 <section id="ce-arată-site-ul" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="ce-arată-site-ul">Ce arată site-ul</h2>
@@ -175,13 +170,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cum-a-fost-evaluat" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="cum-a-fost-evaluat">Cum a fost evaluat</h2>
-<p>Evaluarea urmează un protocol fixat înainte de rulările finale. Modelul a fost comparat cu rezultatele alegerilor din 2020 și 2024, care închid primele două legislaturi. Rezultatul de la sfârșitul unei legislaturi nu e folosit niciodată în estimare. Estimarea principală e cea din ultima zi cu sondaje dinaintea alegerilor. Ea e comparată cu repere simple, construite din aceleași sondaje: ultimul sondaj, media ultimelor trei sondaje, mediile din ultimele 30 și 60 de zile, ultimul sondaj al fiecărui institut și o linie de tendință netezită. Comparația se repetă folosind doar sondajele încheiate cu un număr fix de zile înainte de alegeri. Verificăm și cât de des intervalul de 90% conține rezultatul și cât contează alegerile făcute în model, de pildă corecția pentru efectul de casă.</p>
-<p>Ca analiză suplimentară, sondajele ulterioare servesc drept țintă, în toate cele trei legislaturi. La începutul fiecărui trimestru, modelul e reestimat pe sondajele disponibile până în acea zi, iar modelul și reperele sunt comparate cu sondajele din următoarele 30 de zile. Analiza arată cât de bine rezumă fiecare metodă sondajele, nu cât de aproape e de vot. Rezultatele sunt pe pagina Evaluare.</p>
+<p>Evaluarea urmează un protocol scris înainte de rulările finale; schimbările ulterioare sunt enumerate în suplimentul articolului. Modelul a fost comparat cu rezultatele alegerilor din 2020 și 2024, care închid primele două cicluri. Rezultatul de la sfârșitul unui ciclu electoral nu e folosit niciodată în estimare. Estimarea principală e cea din ultima zi cu sondaje dinaintea alegerilor. Ea e comparată cu repere simple, construite din aceleași sondaje: ultimul sondaj, media ultimelor trei sondaje, mediile din ultimele 30 și 60 de zile, ultimul sondaj al fiecărei firme și o linie de tendință netezită. Comparația se repetă folosind doar sondajele încheiate cu un număr fix de zile înainte de alegeri. Verificăm și cât de des intervalul de 90% conține rezultatul și cât contează alegerile făcute în model, de pildă corecția pentru efectul de casă.</p>
+<p>Ca analiză suplimentară, sondajele ulterioare servesc drept țintă, în toate cele trei cicluri. La începutul fiecărui trimestru, modelul e reestimat pe sondajele disponibile până în acea zi, iar modelul și reperele sunt comparate cu sondajele din următoarele 30 de zile. Analiza arată cât de bine rezumă fiecare metodă sondajele, nu cât de aproape e de vot. Rezultatele sunt pe pagina Evaluare.</p>
 </section>
 <section id="limite" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="limite">Limite</h2>
 <ul>
-<li><strong>Puține sondaje.</strong> În România se fac puține sondaje, concentrate înainte de alegeri, și puține institute sondează constant.</li>
+<li><strong>Puține sondaje.</strong> În România se fac puține sondaje, concentrate înainte de alegeri, și puține firme sondează constant.</li>
 <li><strong>Partide volatile.</strong> Un partid nou care apare în foarte puține sondaje nu poate fi urmărit. Rămâne la „Alții”, iar modelul îl ratează.</li>
 <li><strong>Răspunsuri valide estimate.</strong> Acolo unde ponderea răspunsurilor valide e estimată, incertitudinea ei nu intră în model.</li>
 <li><strong>Intervalele și votul.</strong> Modelul nu are un termen pentru eroarea comună tuturor sondajelor la alegeri, așa că intervalele lui conțin rezultatul pentru mult mai puțin de 90% dintre partide.</li>
@@ -198,19 +193,45 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
+
 // Language switch: send the RO/EN navbar link to the same page in the other language.
+
 (function () {
+
   var page = location.pathname.split("/").pop() || "index.html";
+
   document.querySelectorAll(".navbar a.nav-link").forEach(function (a) {
+
     var t = a.textContent.trim();
+
     if (t === "EN" || t === "RO") {
+
       a.classList.add("lang-toggle");
+
       a.setAttribute("hreflang", t.toLowerCase());
+
       a.setAttribute("href", "../" + t.toLowerCase() + "/" + page + location.hash);
+
     }
+
   });
+
+  // hreflang: this page in both languages
+
+  ["ro", "en"].forEach(function (l) {
+
+    var link = document.createElement("link");
+
+    link.rel = "alternate"; link.hreflang = l; link.href = "../" + l + "/" + page;
+
+    document.head.appendChild(link);
+
+  });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
@@ -277,7 +298,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/mcomsa\.github\.io\/ropi\/ro\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

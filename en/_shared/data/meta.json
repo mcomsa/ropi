@@ -2,76 +2,523 @@
   "validation": {
     "window": 30,
     "n_origins": 28,
-    "n_polls": 85,
-    "coverage_target": 0.923,
-    "coverage_origin": 0.887
+    "n_polls": 86,
+    "coverage_target": 0.929,
+    "coverage_origin": 0.898
   },
-  "built": "2026-11-19",
-  "data_day": "2026-11-15",
+  "built": "2026-11-24",
+  "data_day": "2026-11-16",
   "source": "article",
   "interval": 90,
   "current": {
     "term": 2024,
-    "date": "2026-10-27",
-    "election_date": "2024-12-02",
+    "date": "2026-11-01",
+    "start_date": "2024-12-02",
+    "change_from": "2026-10-04",
+    "threshold": 5,
     "estimates": [
       {
         "party": "AUR",
-        "median": 35.83,
-        "lo": 32.63,
-        "hi": 38.92,
-        "election": 17.45
+        "median": 33.95,
+        "lo": 31.43,
+        "hi": 36.46,
+        "election": 17.45,
+        "change4w": -1.56,
+        "change4w_lo": -5.41,
+        "change4w_hi": 2.03,
+        "p_up": 0.234,
+        "p_threshold": 1
       },
       {
         "party": "PSD",
-        "median": 23.03,
-        "lo": 20.77,
-        "hi": 25.19,
-        "election": 23.8
+        "median": 24.22,
+        "lo": 22.62,
+        "hi": 25.92,
+        "election": 23.8,
+        "change4w": 1.15,
+        "change4w_lo": -0.43,
+        "change4w_hi": 2.9,
+        "p_up": 0.886,
+        "p_threshold": 1
       },
       {
         "party": "PNL",
-        "median": 16.61,
-        "lo": 14.5,
-        "hi": 18.71,
-        "election": 14.65
+        "median": 16.19,
+        "lo": 14.42,
+        "hi": 17.98,
+        "election": 14.65,
+        "change4w": -0.57,
+        "change4w_lo": -2.95,
+        "change4w_hi": 1.48,
+        "p_up": 0.325,
+        "p_threshold": 1
       },
       {
         "party": "USR",
-        "median": 9.55,
-        "lo": 8.05,
-        "hi": 10.97,
-        "election": 11.35
-      },
-      {
-        "party": "OTHER",
-        "median": 5.45,
-        "lo": 1.3,
-        "hi": 12.2,
-        "election": 13.4
+        "median": 10.3,
+        "lo": 8.95,
+        "hi": 11.67,
+        "election": 11.35,
+        "change4w": 0.62,
+        "change4w_lo": -0.85,
+        "change4w_hi": 2.22,
+        "p_up": 0.766,
+        "p_threshold": 1
       },
       {
         "party": "UDMR",
-        "median": 4.9,
-        "lo": 3.97,
-        "hi": 5.87,
-        "election": 6.8
+        "median": 4.62,
+        "lo": 3.8,
+        "hi": 5.47,
+        "election": 6.8,
+        "change4w": 0.01,
+        "change4w_lo": -0.85,
+        "change4w_hi": 0.76,
+        "p_up": 0.51,
+        "p_threshold": 0.224
+      },
+      {
+        "party": "OTHER",
+        "median": 4.32,
+        "lo": 2.97,
+        "hi": 5.8,
+        "election": 10.55,
+        "change4w": 0.46,
+        "change4w_lo": -0.63,
+        "change4w_hi": 1.69,
+        "p_up": 0.771
+      },
+      {
+        "party": "SENS",
+        "median": 2.85,
+        "lo": 2.37,
+        "hi": 3.35,
+        "election": 2.85,
+        "change4w": 0.15,
+        "change4w_lo": -0.17,
+        "change4w_hi": 0.55,
+        "p_up": 0.809,
+        "p_threshold": 0
       },
       {
         "party": "SOSRO",
-        "median": 1.89,
-        "lo": 1.33,
-        "hi": 2.55,
-        "election": 6.8
+        "median": 2.03,
+        "lo": 1.46,
+        "hi": 2.66,
+        "election": 6.8,
+        "change4w": -0.06,
+        "change4w_lo": -0.64,
+        "change4w_hi": 0.5,
+        "p_up": 0.426,
+        "p_threshold": 0
       },
       {
         "party": "POT",
-        "median": 1.86,
-        "lo": 0.68,
-        "hi": 5.1,
-        "election": 5.75
+        "median": 1.42,
+        "lo": 0.69,
+        "hi": 2.33,
+        "election": 5.75,
+        "change4w": -0.1,
+        "change4w_lo": -1.1,
+        "change4w_hi": 0.67,
+        "p_up": 0.41,
+        "p_threshold": 0
       }
-    ]
+    ],
+    "pairs": [
+      {
+        "a": "AUR",
+        "b": "PSD",
+        "diff": 9.74,
+        "lo": 6.14,
+        "hi": 13.28,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "AUR",
+        "b": "PNL",
+        "diff": 17.74,
+        "lo": 14.17,
+        "hi": 21.34,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "AUR",
+        "b": "USR",
+        "diff": 23.62,
+        "lo": 20.45,
+        "hi": 26.9,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "AUR",
+        "b": "UDMR",
+        "diff": 29.34,
+        "lo": 26.51,
+        "hi": 32.07,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "AUR",
+        "b": "SENS",
+        "diff": 31.13,
+        "lo": 28.43,
+        "hi": 33.72,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "AUR",
+        "b": "SOSRO",
+        "diff": 31.92,
+        "lo": 29.21,
+        "hi": 34.54,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "AUR",
+        "b": "POT",
+        "diff": 32.49,
+        "lo": 29.72,
+        "hi": 35.2,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PSD",
+        "b": "PNL",
+        "diff": 8.01,
+        "lo": 5.48,
+        "hi": 10.74,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PSD",
+        "b": "USR",
+        "diff": 13.92,
+        "lo": 11.76,
+        "hi": 16.15,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PSD",
+        "b": "UDMR",
+        "diff": 19.61,
+        "lo": 17.8,
+        "hi": 21.48,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PSD",
+        "b": "SENS",
+        "diff": 21.36,
+        "lo": 19.83,
+        "hi": 23.05,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PSD",
+        "b": "SOSRO",
+        "diff": 22.19,
+        "lo": 20.44,
+        "hi": 23.97,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PSD",
+        "b": "POT",
+        "diff": 22.79,
+        "lo": 20.88,
+        "hi": 24.73,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PNL",
+        "b": "USR",
+        "diff": 5.92,
+        "lo": 3.48,
+        "hi": 8.25,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PNL",
+        "b": "UDMR",
+        "diff": 11.6,
+        "lo": 9.59,
+        "hi": 13.61,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PNL",
+        "b": "SENS",
+        "diff": 13.36,
+        "lo": 11.43,
+        "hi": 15.23,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PNL",
+        "b": "SOSRO",
+        "diff": 14.17,
+        "lo": 12.25,
+        "hi": 16.07,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "PNL",
+        "b": "POT",
+        "diff": 14.76,
+        "lo": 12.74,
+        "hi": 16.8,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "USR",
+        "b": "UDMR",
+        "diff": 5.67,
+        "lo": 4.08,
+        "hi": 7.32,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "USR",
+        "b": "SENS",
+        "diff": 7.44,
+        "lo": 6.01,
+        "hi": 8.94,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "USR",
+        "b": "SOSRO",
+        "diff": 8.26,
+        "lo": 6.77,
+        "hi": 9.78,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "USR",
+        "b": "POT",
+        "diff": 8.86,
+        "lo": 7.19,
+        "hi": 10.5,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "UDMR",
+        "b": "SENS",
+        "diff": 1.77,
+        "lo": 0.77,
+        "hi": 2.73,
+        "p_a_ahead": 0.998
+      },
+      {
+        "a": "UDMR",
+        "b": "SOSRO",
+        "diff": 2.57,
+        "lo": 1.53,
+        "hi": 3.59,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "UDMR",
+        "b": "POT",
+        "diff": 3.18,
+        "lo": 1.94,
+        "hi": 4.31,
+        "p_a_ahead": 1
+      },
+      {
+        "a": "SENS",
+        "b": "SOSRO",
+        "diff": 0.81,
+        "lo": 0.02,
+        "hi": 1.6,
+        "p_a_ahead": 0.955
+      },
+      {
+        "a": "SENS",
+        "b": "POT",
+        "diff": 1.43,
+        "lo": 0.37,
+        "hi": 2.33,
+        "p_a_ahead": 0.986
+      },
+      {
+        "a": "SOSRO",
+        "b": "POT",
+        "diff": 0.61,
+        "lo": -0.45,
+        "hi": 1.58,
+        "p_a_ahead": 0.836
+      }
+    ],
+    "seats": {
+      "method": "hare",
+      "threshold": 5,
+      "alliance_threshold": {
+        "PMPFD": 8
+      },
+      "always_in": "UDMR",
+      "chambers": {
+        "CD": {
+          "party": 312,
+          "minority": 19,
+          "total": 331,
+          "majority": 166
+        },
+        "S": {
+          "party": 136,
+          "minority": 0,
+          "total": 136,
+          "majority": 69
+        }
+      },
+      "estimates": [
+        {
+          "chamber": "CD",
+          "party": "PSD",
+          "median": 85,
+          "lo": 79,
+          "hi": 91,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "CD",
+          "party": "PNL",
+          "median": 57,
+          "lo": 50,
+          "hi": 63,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "CD",
+          "party": "USR",
+          "median": 36,
+          "lo": 31,
+          "hi": 41,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "CD",
+          "party": "AUR",
+          "median": 119,
+          "lo": 110,
+          "hi": 127,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "CD",
+          "party": "UDMR",
+          "median": 16,
+          "lo": 13,
+          "hi": 19,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "CD",
+          "party": "SOSRO",
+          "median": 0,
+          "lo": 0,
+          "hi": 0,
+          "p_in": 0,
+          "p_majority": 0
+        },
+        {
+          "chamber": "CD",
+          "party": "POT",
+          "median": 0,
+          "lo": 0,
+          "hi": 0,
+          "p_in": 0,
+          "p_majority": 0
+        },
+        {
+          "chamber": "CD",
+          "party": "SENS",
+          "median": 0,
+          "lo": 0,
+          "hi": 0,
+          "p_in": 0,
+          "p_majority": 0
+        },
+        {
+          "chamber": "S",
+          "party": "PSD",
+          "median": 37,
+          "lo": 34,
+          "hi": 40,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "S",
+          "party": "PNL",
+          "median": 25,
+          "lo": 22,
+          "hi": 27,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "S",
+          "party": "USR",
+          "median": 16,
+          "lo": 14,
+          "hi": 18,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "S",
+          "party": "AUR",
+          "median": 52,
+          "lo": 48,
+          "hi": 55,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "S",
+          "party": "UDMR",
+          "median": 7,
+          "lo": 6,
+          "hi": 8,
+          "p_in": 1,
+          "p_majority": 0
+        },
+        {
+          "chamber": "S",
+          "party": "SOSRO",
+          "median": 0,
+          "lo": 0,
+          "hi": 0,
+          "p_in": 0,
+          "p_majority": 0
+        },
+        {
+          "chamber": "S",
+          "party": "POT",
+          "median": 0,
+          "lo": 0,
+          "hi": 0,
+          "p_in": 0,
+          "p_majority": 0
+        },
+        {
+          "chamber": "S",
+          "party": "SENS",
+          "median": 0,
+          "lo": 0,
+          "hi": 0,
+          "p_in": 0,
+          "p_majority": 0
+        }
+      ]
+    }
   },
   "terms": [
     {
@@ -95,11 +542,11 @@
     {
       "term": 2024,
       "label": "2024-2028",
-      "polls": 46,
+      "polls": 47,
       "firms": ["Avangarde", "CURS", "Inscop", "Other", "Sociopol"],
       "first_poll": "2025-01-16",
-      "last_poll": "2026-10-27",
-      "parties": ["PSD", "PNL", "USR", "AUR", "UDMR", "SOSRO", "POT"]
+      "last_poll": "2026-11-02",
+      "parties": ["PSD", "PNL", "USR", "AUR", "UDMR", "SOSRO", "POT", "SENS"]
     }
   ]
 }

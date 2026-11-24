@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ro" xml:lang="ro"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Câte mandate ar obține partidele în Camera Deputaților și în Senat dacă voturile ar fi ca în sondaje: estimarea ROPI, cu incertitudinea ei.">
+
+<title>Mandate – ROPI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./_shared/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<meta property="og:title" content="Mandate">
+<meta property="og:description" content="Câte mandate ar obține partidele în Camera Deputaților și în Senat dacă voturile ar fi ca în sondaje: estimarea ROPI, cu incertitudinea ei.">
+<meta property="og:site_name" content="ROPI">
+<meta name="twitter:title" content="Mandate">
+<meta name="twitter:description" content="Câte mandate ar obține partidele în Camera Deputaților și în Senat dacă voturile ar fi ca în sondaje: estimarea ROPI, cu incertitudinea ei.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">ROPI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Estimări</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./terms.html"> 
+<span class="menu-text">Cicluri</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./seats.html" aria-current="page"> 
+<span class="menu-text">Mandate</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./house-effects.html"> 
+<span class="menu-text">Firme de sondaje</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./evaluation.html"> 
+<span class="menu-text">Evaluare</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./method.html"> 
+<span class="menu-text">Metodă</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./data.html"> 
+<span class="menu-text">Date</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Despre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../en/index.html"> 
+<span class="menu-text">EN</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {pct<span class="op">,</span> nr<span class="op">,</span> date <span class="im">as</span> fdate<span class="op">,</span> label<span class="op">,</span> fullName<span class="op">,</span> color<span class="op">,</span> list <span class="im">as</span> listJoin} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {seatsChart<span class="op">,</span> coalition<span class="op">,</span> coalitionChart} <span class="im">from</span> <span class="st">"./_shared/ropi-seats.js"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"ro"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/seats_draws.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>val <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/seats_validation.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>cur <span class="op">=</span> meta<span class="op">.</span><span class="at">current</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> cur<span class="op">.</span><span class="at">seats</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>CH <span class="op">=</span> ({<span class="dt">CD</span><span class="op">:</span> <span class="st">"Camera Deputaților"</span><span class="op">,</span> <span class="dt">S</span><span class="op">:</span> <span class="st">"Senat"</span>})</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>CHof <span class="op">=</span> ({<span class="dt">CD</span><span class="op">:</span> <span class="st">"Camerei Deputaților"</span><span class="op">,</span> <span class="dt">S</span><span class="op">:</span> <span class="st">"Senatului"</span>})</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>CHsubj <span class="op">=</span> ({<span class="dt">CD</span><span class="op">:</span> <span class="st">"Camera Deputaților"</span><span class="op">,</span> <span class="dt">S</span><span class="op">:</span> <span class="st">"Senatul"</span>})</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>rich <span class="op">=</span> s <span class="kw">=&gt;</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">assign</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">"span"</span>)<span class="op">,</span> {<span class="dt">innerHTML</span><span class="op">:</span> s})</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>probTxt <span class="op">=</span> p <span class="kw">=&gt;</span> p <span class="op">&gt;</span> <span class="fl">0.99</span> <span class="op">?</span> <span class="st">"peste 99%"</span> <span class="op">:</span> p <span class="op">&lt;</span> <span class="fl">0.01</span> <span class="op">?</span> <span class="st">"sub 1%"</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span> <span class="op">*</span> p)<span class="sc">}</span><span class="vs">%`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-9" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-10" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-11" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-12" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-13" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="ropi-hero ropi-hero-sm">
+<div class="kicker">
+<p>Mandate</p>
+</div>
+<section id="câte-mandate-ar-obține-partidele" class="level1">
+<h1>Câte mandate ar obține partidele</h1>
+<p>Dacă alegerile ar avea loc acum și voturile ar fi ca în sondaje, cum s-ar împărți locurile din Parlament? Calculul pornește de la estimarea ROPI și aplică pragul electoral și regula de împărțire a mandatelor. E un calcul suplimentar al site-ului, nu face parte din articol.</p>
+</section>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="34" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 33;"><span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>viewof ch <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>([<span class="st">"CD"</span><span class="op">,</span> <span class="st">"S"</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"CD"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> c <span class="kw">=&gt;</span> CH[c]})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="40" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 39;"><span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> S<span class="op">.</span><span class="at">chambers</span>[ch]</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> S<span class="op">.</span><span class="at">estimates</span><span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">chamber</span> <span class="op">===</span> ch)<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">median</span> <span class="op">-</span> a<span class="op">.</span><span class="at">median</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>inRows <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">p_in</span> <span class="op">&gt;=</span> <span class="fl">0.5</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>outRows <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">p_in</span> <span class="op">&lt;</span> <span class="fl">0.5</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>dr <span class="op">=</span> draws<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">chamber</span> <span class="op">===</span> ch)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-3-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-3-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<section id="mandatele-acum" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="mandatele-acum">Mandatele acum</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="49" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 48;"><span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> top <span class="op">=</span> rows[<span class="dv">0</span>]<span class="op">;</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> near <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">p_in</span> <span class="op">&gt;=</span> <span class="fl">0.1</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">p_in</span> <span class="op">&lt;=</span> <span class="fl">0.9</span>)<span class="op">;</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> below <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">p_in</span> <span class="op">&lt;</span> <span class="fl">0.1</span>)<span class="op">;</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> parts <span class="op">=</span> [</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>    <span class="vs">`</span><span class="sc">${</span>CHsubj[ch]<span class="sc">}</span><span class="vs"> are </span><span class="sc">${</span><span class="fu">nr</span>(C<span class="op">.</span><span class="at">total</span><span class="op">,</span> <span class="st">"locuri"</span>)<span class="sc">}${</span>C<span class="op">.</span><span class="at">minority</span> <span class="op">?</span> <span class="vs">`, dintre care </span><span class="sc">${</span>C<span class="op">.</span><span class="at">minority</span><span class="sc">}</span><span class="vs"> sunt rezervate minorităților naționale`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">; majoritatea e de &lt;b&gt;</span><span class="sc">${</span>C<span class="op">.</span><span class="at">majority</span><span class="sc">}</span><span class="vs">&lt;/b&gt;.`</span><span class="op">,</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>    <span class="vs">`</span><span class="sc">${</span><span class="fu">label</span>(top<span class="op">.</span><span class="at">party</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs"> ar avea cele mai multe mandate: &lt;b&gt;</span><span class="sc">${</span>top<span class="op">.</span><span class="at">median</span><span class="sc">}</span><span class="vs">&lt;/b&gt; (interval de </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">interval</span><span class="sc">}</span><span class="vs">%: </span><span class="sc">${</span>top<span class="op">.</span><span class="at">lo</span><span class="sc">}</span><span class="vs">–</span><span class="sc">${</span>top<span class="op">.</span><span class="at">hi</span><span class="sc">}</span><span class="vs">), </span><span class="sc">${</span>top<span class="op">.</span><span class="at">p_majority</span> <span class="op">&gt;</span> <span class="fl">0.5</span> <span class="op">?</span> <span class="st">"adică majoritatea"</span> <span class="op">:</span> <span class="vs">`deci </span><span class="sc">${</span>top<span class="op">.</span><span class="at">p_majority</span> <span class="op">&lt;</span> <span class="fl">0.01</span> <span class="op">?</span> <span class="st">"nu ar avea"</span> <span class="op">:</span> <span class="vs">`ar avea cu o probabilitate de </span><span class="sc">${</span><span class="fu">probTxt</span>(top<span class="op">.</span><span class="at">p_majority</span>)<span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs"> singur majoritatea`</span><span class="sc">}</span><span class="vs">.`</span><span class="op">,</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>    near<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>near<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">label</span>(d<span class="op">.</span><span class="at">party</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs"> ar intra în Parlament cu o probabilitate de </span><span class="sc">${</span><span class="fu">probTxt</span>(d<span class="op">.</span><span class="at">p_in</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">"; "</span>)<span class="sc">}</span><span class="vs">; de aceea intervalul e larg.`</span> <span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>    below<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">listJoin</span>(below<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="fu">label</span>(d<span class="op">.</span><span class="at">party</span><span class="op">,</span> L))<span class="op">,</span> L)<span class="sc">}</span><span class="vs"> ar rămâne sub prag.`</span> <span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">.</span><span class="fu">filter</span>(<span class="bu">Boolean</span>)<span class="op">;</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="summary"&gt;&lt;p&gt;</span><span class="sc">${</span><span class="fu">rich</span>(parts<span class="op">.</span><span class="fu">join</span>(<span class="st">" "</span>))<span class="sc">}</span><span class="vs">&lt;/p&gt;&lt;/div&gt;`</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="chart-card">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="65" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 64;"><span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="fu">seatsChart</span>(Plot<span class="op">,</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">p_in</span> <span class="op">&gt;=</span> <span class="fl">0.01</span>)<span class="op">,</span> {<span class="dt">lang</span><span class="op">:</span> L<span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">900</span>) <span class="op">-</span> <span class="dv">24</span><span class="op">,</span> <span class="dt">majority</span><span class="op">:</span> C<span class="op">.</span><span class="at">majority</span><span class="op">,</span> <span class="dt">interval</span><span class="op">:</span> meta<span class="op">.</span><span class="at">interval</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="69" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 68;"><span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;Sursa: ROPI, estimarea din </span><span class="sc">${</span><span class="fu">fdate</span>(cur<span class="op">.</span><span class="at">date</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">. Punctul e numărul cel mai probabil de mandate, bara, intervalul de </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">interval</span><span class="sc">}</span><span class="vs">%; linia punctată e majoritatea </span><span class="sc">${</span>CHof[ch]<span class="sc">}</span><span class="vs"> (</span><span class="sc">${</span>C<span class="op">.</span><span class="at">majority</span><span class="sc">}</span><span class="vs"> din </span><span class="sc">${</span>C<span class="op">.</span><span class="at">total</span><span class="sc">}${</span>C<span class="op">.</span><span class="at">minority</span> <span class="op">?</span> <span class="vs">`, inclusiv cele </span><span class="sc">${</span>C<span class="op">.</span><span class="at">minority</span><span class="sc">}</span><span class="vs"> mandate ale minorităților`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">).&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="74" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 73;"><span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="table-wrap"&gt;&lt;table class="table table-sm ropi-table"&gt;</span></span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Partid&lt;/th&gt;&lt;th class="num"&gt;Mandate&lt;/th&gt;&lt;th class="num"&gt;Interval de </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">interval</span><span class="sc">}</span><span class="vs">%&lt;/th&gt;&lt;th class="num"&gt;Intră în Parlament&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</span></span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;tbody&gt;</span><span class="sc">${</span>rows<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;tr&gt;</span></span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;td&gt;&lt;span class="sw sw-dot" style="background:</span><span class="sc">${</span><span class="fu">color</span>(d<span class="op">.</span><span class="at">party</span>)<span class="sc">}</span><span class="vs">"&gt;&lt;/span&gt;&lt;b&gt;</span><span class="sc">${</span><span class="fu">label</span>(d<span class="op">.</span><span class="at">party</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt; &lt;span class="pname"&gt;</span><span class="sc">${</span><span class="fu">fullName</span>(d<span class="op">.</span><span class="at">party</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/span&gt;&lt;/td&gt;</span></span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;td class="num"&gt;&lt;b&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">median</span><span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">lo</span><span class="sc">}</span><span class="vs">–</span><span class="sc">${</span>d<span class="op">.</span><span class="at">hi</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">probTxt</span>(d<span class="op">.</span><span class="at">p_in</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a><span class="sc">${</span>C<span class="op">.</span><span class="at">minority</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;tr&gt;&lt;td&gt;Minoritățile naționale&lt;/td&gt;&lt;td class="num"&gt;&lt;b&gt;</span><span class="sc">${</span>C<span class="op">.</span><span class="at">minority</span><span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/td&gt;&lt;td class="num"&gt;–&lt;/td&gt;&lt;td class="num"&gt;–&lt;/td&gt;&lt;/tr&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;</span></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p class="chart-source"&gt;„Intră în Parlament”: probabilitatea, după model, ca partidul să treacă pragul. Mediana și intervalul fiecărui partid sunt calculate separat, așa că medianele nu se adună exact la </span><span class="sc">${</span>C<span class="op">.</span><span class="at">total</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="coaliții" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="coaliții">Coaliții</h2>
+<div class="section-note">
+<p>Alegeți partidele unei coaliții. Calculul folosește aceleași extrageri din model, deci ține cont că, atunci când un partid are mai multe mandate, celelalte au mai puține.</p>
+</div>
+<div class="chart-card">
+<div class="controls">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="92" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 91;"><span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a>viewof coal <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>(rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">p_in</span> <span class="op">&gt;=</span> <span class="fl">0.01</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span>)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> [rows[<span class="dv">0</span>]<span class="op">.</span><span class="at">party</span>]<span class="op">,</span> <span class="dt">format</span><span class="op">:</span> p <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;span style="color:</span><span class="sc">${</span><span class="fu">color</span>(p)<span class="sc">}</span><span class="vs">;font-weight:600"&gt;</span><span class="sc">${</span><span class="fu">label</span>(p<span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/span&gt;`</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="96" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 95;"><span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a>viewof withMin <span class="op">=</span> C<span class="op">.</span><span class="at">minority</span> <span class="op">?</span> Inputs<span class="op">.</span><span class="fu">toggle</span>({<span class="dt">label</span><span class="op">:</span> <span class="vs">`Cu minoritățile (</span><span class="sc">${</span>C<span class="op">.</span><span class="at">minority</span><span class="sc">}</span><span class="vs">)`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="kw">true</span>}) <span class="op">:</span> Inputs<span class="op">.</span><span class="fu">toggle</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"Cu minoritățile"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">disabled</span><span class="op">:</span> <span class="kw">true</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-9" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="101" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 100;"><span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>coal<span class="op">.</span><span class="at">length</span>) <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;Alegeți cel puțin un partid.&lt;/p&gt;`</span><span class="op">;</span></span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> m <span class="op">=</span> withMin <span class="op">?</span> C<span class="op">.</span><span class="at">minority</span> <span class="op">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> c <span class="op">=</span> <span class="fu">coalition</span>(dr<span class="op">,</span> coal<span class="op">,</span> {<span class="dt">minority</span><span class="op">:</span> m<span class="op">,</span> <span class="dt">majority</span><span class="op">:</span> C<span class="op">.</span><span class="at">majority</span>})<span class="op">;</span></span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> names <span class="op">=</span> coal<span class="op">.</span><span class="fu">map</span>(p <span class="kw">=&gt;</span> <span class="fu">label</span>(p<span class="op">,</span> L))<span class="op">.</span><span class="fu">join</span>(<span class="st">" + "</span>) <span class="op">+</span> (m <span class="op">?</span> <span class="st">" + minoritățile"</span> <span class="op">:</span> <span class="st">""</span>)<span class="op">;</span></span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> verdict <span class="op">=</span> c<span class="op">.</span><span class="at">p</span> <span class="op">&gt;</span> <span class="fl">0.9</span> <span class="op">?</span> <span class="st">"ar avea majoritatea"</span> <span class="op">:</span> c<span class="op">.</span><span class="at">p</span> <span class="op">&lt;</span> <span class="fl">0.1</span> <span class="op">?</span> <span class="st">"nu ar avea majoritatea"</span> <span class="op">:</span> <span class="st">"ar putea avea majoritatea"</span><span class="op">;</span></span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p class="pair-result"&gt;</span><span class="sc">${</span><span class="fu">rich</span>(<span class="vs">`&lt;b&gt;</span><span class="sc">${</span>names<span class="sc">}</span><span class="vs">&lt;/b&gt; </span><span class="sc">${</span>verdict<span class="sc">}</span><span class="vs">: &lt;b&gt;</span><span class="sc">${</span><span class="fu">nr</span>(c<span class="op">.</span><span class="at">median</span><span class="op">,</span> <span class="st">"mandate"</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; (interval de </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">interval</span><span class="sc">}</span><span class="vs">%: </span><span class="sc">${</span>c<span class="op">.</span><span class="at">lo</span><span class="sc">}</span><span class="vs">–</span><span class="sc">${</span>c<span class="op">.</span><span class="at">hi</span><span class="sc">}</span><span class="vs">), față de </span><span class="sc">${</span>C<span class="op">.</span><span class="at">majority</span><span class="sc">}</span><span class="vs"> necesare. Probabilitatea unei majorități, după model: &lt;b&gt;</span><span class="sc">${</span><span class="fu">probTxt</span>(c<span class="op">.</span><span class="at">p</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;.`</span>)<span class="sc">}</span><span class="vs">&lt;/p&gt;</span></span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span><span class="fu">coalitionChart</span>(Plot<span class="op">,</span> c<span class="op">,</span> {<span class="dt">lang</span><span class="op">:</span> L<span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">900</span>) <span class="op">-</span> <span class="dv">24</span><span class="op">,</span> <span class="dt">majority</span><span class="op">:</span> C<span class="op">.</span><span class="at">majority</span><span class="op">,</span> <span class="dt">total</span><span class="op">:</span> C<span class="op">.</span><span class="at">total</span>})<span class="sc">}</span><span class="vs">`</span></span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="cum-se-calculează" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="cum-se-calculează">Cum se calculează</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="116" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 115;"><span id="cb11-116"><a href="#cb11-116" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb11-117"><a href="#cb11-117" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> e <span class="op">=</span> val<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(d<span class="op">.</span><span class="at">err</span>))<span class="op">;</span></span>
+<span id="cb11-118"><a href="#cb11-118" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> by <span class="op">=</span> d3<span class="op">.</span><span class="fu">rollups</span>(val<span class="op">,</span> v <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">mean</span>(v<span class="op">,</span> d <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(d<span class="op">.</span><span class="at">err</span>))<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">chamber</span>)<span class="op">;</span></span>
+<span id="cb11-119"><a href="#cb11-119" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> worst <span class="op">=</span> val<span class="op">.</span><span class="fu">slice</span>()<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(b<span class="op">.</span><span class="at">err</span>) <span class="op">-</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(a<span class="op">.</span><span class="at">err</span>))[<span class="dv">0</span>]<span class="op">;</span></span>
+<span id="cb11-120"><a href="#cb11-120" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="prose"&gt;</span></span>
+<span id="cb11-121"><a href="#cb11-121" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p&gt;Legea 208/2015 cere un prag de 5% din voturile valabile la nivel național (8% pentru o alianță de două partide, plus un punct pentru fiecare membru în plus, până la 10%) sau 20% din voturi în cel puțin patru circumscripții. Mandatele se împart întâi în fiecare circumscripție, după coeficientul electoral; voturile și locurile rămase se adună la nivel național și se împart cu metoda d'Hondt.&lt;/p&gt;</span></span>
+<span id="cb11-122"><a href="#cb11-122" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p&gt;ROPI estimează doar procentele la nivel național, nu pe județe, așa că aproximează cei doi pași printr-o singură împărțire la nivel național, după metoda resturilor celor mai mari (Hare), între partidele care trec pragul. UDMR e considerat mereu în Parlament, prin pragul alternativ. Structura locurilor e cea de la alegerile din 2024: </span><span class="sc">${</span><span class="fu">nr</span>(S<span class="op">.</span><span class="at">chambers</span><span class="op">.</span><span class="at">CD</span><span class="op">.</span><span class="at">party</span><span class="op">,</span> <span class="st">"mandate"</span>)<span class="sc">}</span><span class="vs"> pentru partide și </span><span class="sc">${</span>S<span class="op">.</span><span class="at">chambers</span><span class="op">.</span><span class="at">CD</span><span class="op">.</span><span class="at">minority</span><span class="sc">}</span><span class="vs"> pentru minorități în Cameră, </span><span class="sc">${</span>S<span class="op">.</span><span class="at">chambers</span><span class="op">.</span><span class="at">S</span><span class="op">.</span><span class="at">party</span><span class="sc">}</span><span class="vs"> în Senat. În aceste cifre intră și cele 4 mandate de deputat și 2 de senator ale circumscripției din diaspora, împărțite tot după procentele din țară, deși sondajele nu acoperă diaspora. În 2024 au fost atribuite doar 134 de mandate de senator, pentru că POT nu a avut candidați în Giurgiu și Ialomița. Calculul se face pentru fiecare dintre extragerile modelului, așa că intervalul include incertitudinea estimării.&lt;/p&gt;</span></span>
+<span id="cb11-123"><a href="#cb11-123" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p&gt;Regula a fost verificată pe alegerile din 2016, 2020 și 2024: pornind de la procentele partidelor fără voturile din diaspora, ea reproduce mandatele reale cu o eroare medie de </span><span class="sc">${</span><span class="fu">pct</span>(d3<span class="op">.</span><span class="fu">mean</span>(e)<span class="op">,</span> L)<span class="sc">}</span><span class="vs"> mandate pe partid (</span><span class="sc">${</span>by<span class="op">.</span><span class="fu">map</span>(([y<span class="op">,</span> a]) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>y<span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>a<span class="op">.</span><span class="fu">map</span>(([c<span class="op">,</span> v]) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>c <span class="op">===</span> <span class="st">"CD"</span> <span class="op">?</span> <span class="st">"Camera"</span> <span class="op">:</span> <span class="st">"Senatul"</span><span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">pct</span>(v<span class="op">,</span> L)<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">"; "</span>)<span class="sc">}</span><span class="vs">). Cea mai mare abatere a fost la </span><span class="sc">${</span><span class="fu">label</span>(worst<span class="op">.</span><span class="at">party</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs"> în </span><span class="sc">${</span>worst<span class="op">.</span><span class="at">chamber</span> <span class="op">===</span> <span class="st">"CD"</span> <span class="op">?</span> <span class="st">"Camera"</span> <span class="op">:</span> <span class="st">"Senatul"</span><span class="sc">}</span><span class="vs"> din </span><span class="sc">${</span>worst<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>worst<span class="op">.</span><span class="at">pred</span><span class="sc">}</span><span class="vs"> calculate, </span><span class="sc">${</span>worst<span class="op">.</span><span class="at">actual</span><span class="sc">}</span><span class="vs"> obținute. Abaterile vin, cel mai probabil, din împărțirea pe circumscripții, pe care calculul național nu o reproduce, și din voturile din diaspora.&lt;/p&gt;</span></span>
+<span id="cb11-124"><a href="#cb11-124" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p&gt;Calculul nu e o prognoză. Presupune că voturile ar fi exact ca în sondaje, care nu includ diaspora, și că structura locurilor rămâne cea din 2024.&lt;/p&gt;</span></span>
+<span id="cb11-125"><a href="#cb11-125" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb11-126"><a href="#cb11-126" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+// Language switch: send the RO/EN navbar link to the same page in the other language.
+
+(function () {
+
+  var page = location.pathname.split("/").pop() || "index.html";
+
+  document.querySelectorAll(".navbar a.nav-link").forEach(function (a) {
+
+    var t = a.textContent.trim();
+
+    if (t === "EN" || t === "RO") {
+
+      a.classList.add("lang-toggle");
+
+      a.setAttribute("hreflang", t.toLowerCase());
+
+      a.setAttribute("href", "../" + t.toLowerCase() + "/" + page + location.hash);
+
+    }
+
+  });
+
+  // hreflang: this page in both languages
+
+  ["ro", "en"].forEach(function (l) {
+
+    var link = document.createElement("link");
+
+    link.rel = "alternate"; link.hreflang = l; link.href = "../" + l + "/" + page;
+
+    document.head.appendChild(link);
+
+  });
+
+})();
+
+</script>
+
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cGN0LCBuciwgZGF0ZSBhcyBmZGF0ZSwgbGFiZWwsIGZ1bGxOYW1lLCBjb2xvciwgbGlzdCBhcyBsaXN0Sm9pbn0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcclxuaW1wb3J0IHtzZWF0c0NoYXJ0LCBjb2FsaXRpb24sIGNvYWxpdGlvbkNoYXJ0fSBmcm9tIFwiLi9fc2hhcmVkL3JvcGktc2VhdHMuanNcIlxyXG5MID0gXCJyb1wiXHJcbm1ldGEgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9tZXRhLmpzb25cIikuanNvbigpXHJcbmRyYXdzID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvc2VhdHNfZHJhd3MuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxyXG52YWwgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9zZWF0c192YWxpZGF0aW9uLmNzdlwiKS5jc3Yoe3R5cGVkOiB0cnVlfSlcclxuY3VyID0gbWV0YS5jdXJyZW50XHJcblMgPSBjdXIuc2VhdHNcclxuQ0ggPSAoe0NEOiBcIkNhbWVyYSBEZXB1dGHIm2lsb3JcIiwgUzogXCJTZW5hdFwifSlcclxuQ0hvZiA9ICh7Q0Q6IFwiQ2FtZXJlaSBEZXB1dGHIm2lsb3JcIiwgUzogXCJTZW5hdHVsdWlcIn0pXHJcbkNIc3ViaiA9ICh7Q0Q6IFwiQ2FtZXJhIERlcHV0YcibaWxvclwiLCBTOiBcIlNlbmF0dWxcIn0pXHJcbnJpY2ggPSBzID0+IE9iamVjdC5hc3NpZ24oZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcInNwYW5cIiksIHtpbm5lckhUTUw6IHN9KVxyXG5wcm9iVHh0ID0gcCA9PiBwID4gMC45OSA/IFwicGVzdGUgOTklXCIgOiBwIDwgMC4wMSA/IFwic3ViIDElXCIgOiBgJHtNYXRoLnJvdW5kKDEwMCAqIHApfSVgXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBjaCA9IElucHV0cy5yYWRpbyhbXCJDRFwiLCBcIlNcIl0sIHt2YWx1ZTogXCJDRFwiLCBmb3JtYXQ6IGMgPT4gQ0hbY119KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJDID0gUy5jaGFtYmVyc1tjaF1cclxucm93cyA9IFMuZXN0aW1hdGVzLmZpbHRlcihkID0+IGQuY2hhbWJlciA9PT0gY2gpLnNvcnQoKGEsIGIpID0+IGIubWVkaWFuIC0gYS5tZWRpYW4pXHJcbmluUm93cyA9IHJvd3MuZmlsdGVyKGQgPT4gZC5wX2luID49IDAuNSlcclxub3V0Um93cyA9IHJvd3MuZmlsdGVyKGQgPT4gZC5wX2luIDwgMC41KVxyXG5kciA9IGRyYXdzLmZpbHRlcihkID0+IGQuY2hhbWJlciA9PT0gY2gpXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcclxuICBjb25zdCB0b3AgPSByb3dzWzBdO1xyXG4gIGNvbnN0IG5lYXIgPSByb3dzLmZpbHRlcihkID0+IGQucF9pbiA+PSAwLjEgJiYgZC5wX2luIDw9IDAuOSk7XHJcbiAgY29uc3QgYmVsb3cgPSByb3dzLmZpbHRlcihkID0+IGQucF9pbiA8IDAuMSk7XHJcbiAgY29uc3QgcGFydHMgPSBbXHJcbiAgICBgJHtDSHN1YmpbY2hdfSBhcmUgJHtucihDLnRvdGFsLCBcImxvY3VyaVwiKX0ke0MubWlub3JpdHkgPyBgLCBkaW50cmUgY2FyZSAke0MubWlub3JpdHl9IHN1bnQgcmV6ZXJ2YXRlIG1pbm9yaXTEg8ibaWxvciBuYcibaW9uYWxlYCA6IFwiXCJ9OyBtYWpvcml0YXRlYSBlIGRlIDxiPiR7Qy5tYWpvcml0eX08L2I+LmAsXHJcbiAgICBgJHtsYWJlbCh0b3AucGFydHksIEwpfSBhciBhdmVhIGNlbGUgbWFpIG11bHRlIG1hbmRhdGU6IDxiPiR7dG9wLm1lZGlhbn08L2I+IChpbnRlcnZhbCBkZSAke21ldGEuaW50ZXJ2YWx9JTogJHt0b3AubG994oCTJHt0b3AuaGl9KSwgJHt0b3AucF9tYWpvcml0eSA+IDAuNSA/IFwiYWRpY8SDIG1ham9yaXRhdGVhXCIgOiBgZGVjaSAke3RvcC5wX21ham9yaXR5IDwgMC4wMSA/IFwibnUgYXIgYXZlYVwiIDogYGFyIGF2ZWEgY3UgbyBwcm9iYWJpbGl0YXRlIGRlICR7cHJvYlR4dCh0b3AucF9tYWpvcml0eSl9YH0gc2luZ3VyIG1ham9yaXRhdGVhYH0uYCxcclxuICAgIG5lYXIubGVuZ3RoID8gYCR7bmVhci5tYXAoZCA9PiBgJHtsYWJlbChkLnBhcnR5LCBMKX0gYXIgaW50cmEgw65uIFBhcmxhbWVudCBjdSBvIHByb2JhYmlsaXRhdGUgZGUgJHtwcm9iVHh0KGQucF9pbil9YCkuam9pbihcIjsgXCIpfTsgZGUgYWNlZWEgaW50ZXJ2YWx1bCBlIGxhcmcuYCA6IG51bGwsXHJcbiAgICBiZWxvdy5sZW5ndGggPyBgJHtsaXN0Sm9pbihiZWxvdy5tYXAoZCA9PiBsYWJlbChkLnBhcnR5LCBMKSksIEwpfSBhciByxINtw6JuZSBzdWIgcHJhZy5gIDogbnVsbFxyXG4gIF0uZmlsdGVyKEJvb2xlYW4pO1xyXG4gIHJldHVybiBodG1sYDxkaXYgY2xhc3M9XCJzdW1tYXJ5XCI+PHA+JHtyaWNoKHBhcnRzLmpvaW4oXCIgXCIpKX08L3A+PC9kaXY+YFxyXG59XHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNlYXRzQ2hhcnQoUGxvdCwgcm93cy5maWx0ZXIoZCA9PiBkLnBfaW4gPj0gMC4wMSksIHtsYW5nOiBMLCB3aWR0aDogTWF0aC5taW4od2lkdGgsIDkwMCkgLSAyNCwgbWFqb3JpdHk6IEMubWFqb3JpdHksIGludGVydmFsOiBtZXRhLmludGVydmFsfSlcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8cCBjbGFzcz1cImNoYXJ0LXNvdXJjZVwiPlN1cnNhOiBST1BJLCBlc3RpbWFyZWEgZGluICR7ZmRhdGUoY3VyLmRhdGUsIEwpfS4gUHVuY3R1bCBlIG51bcSDcnVsIGNlbCBtYWkgcHJvYmFiaWwgZGUgbWFuZGF0ZSwgYmFyYSwgaW50ZXJ2YWx1bCBkZSAke21ldGEuaW50ZXJ2YWx9JTsgbGluaWEgcHVuY3RhdMSDIGUgbWFqb3JpdGF0ZWEgJHtDSG9mW2NoXX0gKCR7Qy5tYWpvcml0eX0gZGluICR7Qy50b3RhbH0ke0MubWlub3JpdHkgPyBgLCBpbmNsdXNpdiBjZWxlICR7Qy5taW5vcml0eX0gbWFuZGF0ZSBhbGUgbWlub3JpdMSDyJtpbG9yYCA6IFwiXCJ9KS48L3A+YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxkaXYgY2xhc3M9XCJ0YWJsZS13cmFwXCI+PHRhYmxlIGNsYXNzPVwidGFibGUgdGFibGUtc20gcm9waS10YWJsZVwiPlxyXG48dGhlYWQ+PHRyPjx0aD5QYXJ0aWQ8L3RoPjx0aCBjbGFzcz1cIm51bVwiPk1hbmRhdGU8L3RoPjx0aCBjbGFzcz1cIm51bVwiPkludGVydmFsIGRlICR7bWV0YS5pbnRlcnZhbH0lPC90aD48dGggY2xhc3M9XCJudW1cIj5JbnRyxIMgw65uIFBhcmxhbWVudDwvdGg+PC90cj48L3RoZWFkPlxyXG48dGJvZHk+JHtyb3dzLm1hcChkID0+IGh0bWxgPHRyPlxyXG48dGQ+PHNwYW4gY2xhc3M9XCJzdyBzdy1kb3RcIiBzdHlsZT1cImJhY2tncm91bmQ6JHtjb2xvcihkLnBhcnR5KX1cIj48L3NwYW4+PGI+JHtsYWJlbChkLnBhcnR5LCBMKX08L2I+IDxzcGFuIGNsYXNzPVwicG5hbWVcIj4ke2Z1bGxOYW1lKGQucGFydHksIEwpfTwvc3Bhbj48L3RkPlxyXG48dGQgY2xhc3M9XCJudW1cIj48Yj4ke2QubWVkaWFufTwvYj48L3RkPjx0ZCBjbGFzcz1cIm51bVwiPiR7ZC5sb33igJMke2QuaGl9PC90ZD48dGQgY2xhc3M9XCJudW1cIj4ke3Byb2JUeHQoZC5wX2luKX08L3RkPjwvdHI+YCl9XHJcbiR7Qy5taW5vcml0eSA/IGh0bWxgPHRyPjx0ZD5NaW5vcml0xIPIm2lsZSBuYcibaW9uYWxlPC90ZD48dGQgY2xhc3M9XCJudW1cIj48Yj4ke0MubWlub3JpdHl9PC9iPjwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+4oCTPC90ZD48dGQgY2xhc3M9XCJudW1cIj7igJM8L3RkPjwvdHI+YCA6IFwiXCJ9PC90Ym9keT48L3RhYmxlPjwvZGl2PlxyXG48cCBjbGFzcz1cImNoYXJ0LXNvdXJjZVwiPuKAnkludHLEgyDDrm4gUGFybGFtZW504oCdOiBwcm9iYWJpbGl0YXRlYSwgZHVwxIMgbW9kZWwsIGNhIHBhcnRpZHVsIHPEgyB0cmVhY8SDIHByYWd1bC4gTWVkaWFuYSDImWkgaW50ZXJ2YWx1bCBmaWVjxINydWkgcGFydGlkIHN1bnQgY2FsY3VsYXRlIHNlcGFyYXQsIGHImWEgY8SDIG1lZGlhbmVsZSBudSBzZSBhZHVuxIMgZXhhY3QgbGEgJHtDLnRvdGFsfS48L3A+YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgY29hbCA9IElucHV0cy5jaGVja2JveChyb3dzLmZpbHRlcihkID0+IGQucF9pbiA+PSAwLjAxKS5tYXAoZCA9PiBkLnBhcnR5KSwge3ZhbHVlOiBbcm93c1swXS5wYXJ0eV0sIGZvcm1hdDogcCA9PiBodG1sYDxzcGFuIHN0eWxlPVwiY29sb3I6JHtjb2xvcihwKX07Zm9udC13ZWlnaHQ6NjAwXCI+JHtsYWJlbChwLCBMKX08L3NwYW4+YH0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB3aXRoTWluID0gQy5taW5vcml0eSA/IElucHV0cy50b2dnbGUoe2xhYmVsOiBgQ3UgbWlub3JpdMSDyJtpbGUgKCR7Qy5taW5vcml0eX0pYCwgdmFsdWU6IHRydWV9KSA6IElucHV0cy50b2dnbGUoe2xhYmVsOiBcIkN1IG1pbm9yaXTEg8ibaWxlXCIsIHZhbHVlOiBmYWxzZSwgZGlzYWJsZWQ6IHRydWV9KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xyXG4gIGlmICghY29hbC5sZW5ndGgpIHJldHVybiBodG1sYDxwPkFsZWdlyJtpIGNlbCBwdcibaW4gdW4gcGFydGlkLjwvcD5gO1xyXG4gIGNvbnN0IG0gPSB3aXRoTWluID8gQy5taW5vcml0eSA6IDA7XHJcbiAgY29uc3QgYyA9IGNvYWxpdGlvbihkciwgY29hbCwge21pbm9yaXR5OiBtLCBtYWpvcml0eTogQy5tYWpvcml0eX0pO1xyXG4gIGNvbnN0IG5hbWVzID0gY29hbC5tYXAocCA9PiBsYWJlbChwLCBMKSkuam9pbihcIiArIFwiKSArIChtID8gXCIgKyBtaW5vcml0xIPIm2lsZVwiIDogXCJcIik7XHJcbiAgY29uc3QgdmVyZGljdCA9IGMucCA+IDAuOSA/IFwiYXIgYXZlYSBtYWpvcml0YXRlYVwiIDogYy5wIDwgMC4xID8gXCJudSBhciBhdmVhIG1ham9yaXRhdGVhXCIgOiBcImFyIHB1dGVhIGF2ZWEgbWFqb3JpdGF0ZWFcIjtcclxuICByZXR1cm4gaHRtbGA8cCBjbGFzcz1cInBhaXItcmVzdWx0XCI+JHtyaWNoKGA8Yj4ke25hbWVzfTwvYj4gJHt2ZXJkaWN0fTogPGI+JHtucihjLm1lZGlhbiwgXCJtYW5kYXRlXCIpfTwvYj4gKGludGVydmFsIGRlICR7bWV0YS5pbnRlcnZhbH0lOiAke2MubG994oCTJHtjLmhpfSksIGZhyJvEgyBkZSAke0MubWFqb3JpdHl9IG5lY2VzYXJlLiBQcm9iYWJpbGl0YXRlYSB1bmVpIG1ham9yaXTEg8ibaSwgZHVwxIMgbW9kZWw6IDxiPiR7cHJvYlR4dChjLnApfTwvYj4uYCl9PC9wPlxyXG4gICR7Y29hbGl0aW9uQ2hhcnQoUGxvdCwgYywge2xhbmc6IEwsIHdpZHRoOiBNYXRoLm1pbih3aWR0aCwgOTAwKSAtIDI0LCBtYWpvcml0eTogQy5tYWpvcml0eSwgdG90YWw6IEMudG90YWx9KX1gXHJcbn1cclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcclxuICBjb25zdCBlID0gdmFsLm1hcChkID0+IE1hdGguYWJzKGQuZXJyKSk7XHJcbiAgY29uc3QgYnkgPSBkMy5yb2xsdXBzKHZhbCwgdiA9PiBkMy5tZWFuKHYsIGQgPT4gTWF0aC5hYnMoZC5lcnIpKSwgZCA9PiBkLnllYXIsIGQgPT4gZC5jaGFtYmVyKTtcclxuICBjb25zdCB3b3JzdCA9IHZhbC5zbGljZSgpLnNvcnQoKGEsIGIpID0+IE1hdGguYWJzKGIuZXJyKSAtIE1hdGguYWJzKGEuZXJyKSlbMF07XHJcbiAgcmV0dXJuIGh0bWxgPGRpdiBjbGFzcz1cInByb3NlXCI+XHJcbjxwPkxlZ2VhIDIwOC8yMDE1IGNlcmUgdW4gcHJhZyBkZSA1JSBkaW4gdm90dXJpbGUgdmFsYWJpbGUgbGEgbml2ZWwgbmHIm2lvbmFsICg4JSBwZW50cnUgbyBhbGlhbsibxIMgZGUgZG91xIMgcGFydGlkZSwgcGx1cyB1biBwdW5jdCBwZW50cnUgZmllY2FyZSBtZW1icnUgw65uIHBsdXMsIHDDom7EgyBsYSAxMCUpIHNhdSAyMCUgZGluIHZvdHVyaSDDrm4gY2VsIHB1yJtpbiBwYXRydSBjaXJjdW1zY3JpcMibaWkuIE1hbmRhdGVsZSBzZSDDrm1wYXJ0IMOubnTDomkgw65uIGZpZWNhcmUgY2lyY3Vtc2NyaXDIm2llLCBkdXDEgyBjb2VmaWNpZW50dWwgZWxlY3RvcmFsOyB2b3R1cmlsZSDImWkgbG9jdXJpbGUgcsSDbWFzZSBzZSBhZHVuxIMgbGEgbml2ZWwgbmHIm2lvbmFsIMiZaSBzZSDDrm1wYXJ0IGN1IG1ldG9kYSBkJ0hvbmR0LjwvcD5cclxuPHA+Uk9QSSBlc3RpbWVhesSDIGRvYXIgcHJvY2VudGVsZSBsYSBuaXZlbCBuYcibaW9uYWwsIG51IHBlIGp1ZGXIm2UsIGHImWEgY8SDIGFwcm94aW1lYXrEgyBjZWkgZG9pIHBhyJlpIHByaW50ci1vIHNpbmd1csSDIMOubXDEg3LIm2lyZSBsYSBuaXZlbCBuYcibaW9uYWwsIGR1cMSDIG1ldG9kYSByZXN0dXJpbG9yIGNlbG9yIG1haSBtYXJpIChIYXJlKSwgw65udHJlIHBhcnRpZGVsZSBjYXJlIHRyZWMgcHJhZ3VsLiBVRE1SIGUgY29uc2lkZXJhdCBtZXJldSDDrm4gUGFybGFtZW50LCBwcmluIHByYWd1bCBhbHRlcm5hdGl2LiBTdHJ1Y3R1cmEgbG9jdXJpbG9yIGUgY2VhIGRlIGxhIGFsZWdlcmlsZSBkaW4gMjAyNDogJHtucihTLmNoYW1iZXJzLkNELnBhcnR5LCBcIm1hbmRhdGVcIil9IHBlbnRydSBwYXJ0aWRlIMiZaSAke1MuY2hhbWJlcnMuQ0QubWlub3JpdHl9IHBlbnRydSBtaW5vcml0xIPIm2kgw65uIENhbWVyxIMsICR7Uy5jaGFtYmVycy5TLnBhcnR5fSDDrm4gU2VuYXQuIMOObiBhY2VzdGUgY2lmcmUgaW50csSDIMiZaSBjZWxlIDQgbWFuZGF0ZSBkZSBkZXB1dGF0IMiZaSAyIGRlIHNlbmF0b3IgYWxlIGNpcmN1bXNjcmlwyJtpZWkgZGluIGRpYXNwb3JhLCDDrm1wxINyyJtpdGUgdG90IGR1cMSDIHByb2NlbnRlbGUgZGluIMibYXLEgywgZGXImWkgc29uZGFqZWxlIG51IGFjb3BlcsSDIGRpYXNwb3JhLiDDjm4gMjAyNCBhdSBmb3N0IGF0cmlidWl0ZSBkb2FyIDEzNCBkZSBtYW5kYXRlIGRlIHNlbmF0b3IsIHBlbnRydSBjxIMgUE9UIG51IGEgYXZ1dCBjYW5kaWRhyJtpIMOubiBHaXVyZ2l1IMiZaSBJYWxvbWnIm2EuIENhbGN1bHVsIHNlIGZhY2UgcGVudHJ1IGZpZWNhcmUgZGludHJlIGV4dHJhZ2VyaWxlIG1vZGVsdWx1aSwgYciZYSBjxIMgaW50ZXJ2YWx1bCBpbmNsdWRlIGluY2VydGl0dWRpbmVhIGVzdGltxINyaWkuPC9wPlxyXG48cD5SZWd1bGEgYSBmb3N0IHZlcmlmaWNhdMSDIHBlIGFsZWdlcmlsZSBkaW4gMjAxNiwgMjAyMCDImWkgMjAyNDogcG9ybmluZCBkZSBsYSBwcm9jZW50ZWxlIHBhcnRpZGVsb3IgZsSDcsSDIHZvdHVyaWxlIGRpbiBkaWFzcG9yYSwgZWEgcmVwcm9kdWNlIG1hbmRhdGVsZSByZWFsZSBjdSBvIGVyb2FyZSBtZWRpZSBkZSAke3BjdChkMy5tZWFuKGUpLCBMKX0gbWFuZGF0ZSBwZSBwYXJ0aWQgKCR7YnkubWFwKChbeSwgYV0pID0+IGAke3l9OiAke2EubWFwKChbYywgdl0pID0+IGAke2MgPT09IFwiQ0RcIiA/IFwiQ2FtZXJhXCIgOiBcIlNlbmF0dWxcIn0gJHtwY3QodiwgTCl9YCkuam9pbihcIiwgXCIpfWApLmpvaW4oXCI7IFwiKX0pLiBDZWEgbWFpIG1hcmUgYWJhdGVyZSBhIGZvc3QgbGEgJHtsYWJlbCh3b3JzdC5wYXJ0eSwgTCl9IMOubiAke3dvcnN0LmNoYW1iZXIgPT09IFwiQ0RcIiA/IFwiQ2FtZXJhXCIgOiBcIlNlbmF0dWxcIn0gZGluICR7d29yc3QueWVhcn06ICR7d29yc3QucHJlZH0gY2FsY3VsYXRlLCAke3dvcnN0LmFjdHVhbH0gb2LIm2ludXRlLiBBYmF0ZXJpbGUgdmluLCBjZWwgbWFpIHByb2JhYmlsLCBkaW4gw65tcMSDcsibaXJlYSBwZSBjaXJjdW1zY3JpcMibaWksIHBlIGNhcmUgY2FsY3VsdWwgbmHIm2lvbmFsIG51IG8gcmVwcm9kdWNlLCDImWkgZGluIHZvdHVyaWxlIGRpbiBkaWFzcG9yYS48L3A+XHJcbjxwPkNhbGN1bHVsIG51IGUgbyBwcm9nbm96xIMuIFByZXN1cHVuZSBjxIMgdm90dXJpbGUgYXIgZmkgZXhhY3QgY2Egw65uIHNvbmRhamUsIGNhcmUgbnUgaW5jbHVkIGRpYXNwb3JhLCDImWkgY8SDIHN0cnVjdHVyYSBsb2N1cmlsb3IgcsSDbcOibmUgY2VhIGRpbiAyMDI0LjwvcD5cclxuPC9kaXY+YFxyXG59XHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY2gnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY29hbCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd3aXRoTWluJykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mcomsa\.github\.io\/ropi\/ro\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>ROPI · Mircea Comșa, Universitatea Babeș-Bolyai · Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

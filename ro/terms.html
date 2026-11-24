@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Intenția de vot din 2016 până azi, pe cicluri electorale, din sondajele publicate.">
 
-<title>Toate mandatele – ROPI</title>
+<title>Toate ciclurile electorale – ROPI</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,11 +67,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./_shared/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -79,20 +77,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2cb44e478634aaf66f9cf1aab2882c96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -112,6 +98,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
+<meta property="og:title" content="Toate ciclurile electorale">
+<meta property="og:description" content="Intenția de vot din 2016 până azi, pe cicluri electorale, din sondajele publicate.">
+<meta property="og:site_name" content="ROPI">
+<meta name="twitter:title" content="Toate ciclurile electorale">
+<meta name="twitter:description" content="Intenția de vot din 2016 până azi, pe cicluri electorale, din sondajele publicate.">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -125,7 +117,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <span class="navbar-title">ROPI</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -137,11 +128,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./terms.html" aria-current="page"> 
+<span class="menu-text">Cicluri</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./seats.html"> 
 <span class="menu-text">Mandate</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./house-effects.html"> 
-<span class="menu-text">Institute</span></a>
+<span class="menu-text">Firme de sondaje</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./evaluation.html"> 
@@ -184,14 +179,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="8" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 7;"><span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {trendChart<span class="op">,</span> pct<span class="op">,</span> date <span class="im">as</span> fdate<span class="op">,</span> label<span class="op">,</span> color} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"ro"</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>trends <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/trends.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>polls <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/polls.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>terms <span class="op">=</span> meta<span class="op">.</span><span class="at">terms</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>elections <span class="op">=</span> terms<span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> ({<span class="dt">date</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">min</span>(trends<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> t<span class="op">.</span><span class="at">term</span>)<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">date</span>)<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="vs">`Alegeri </span><span class="sc">${</span>t<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs">`</span>}))</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>nr <span class="op">=</span> (n<span class="op">,</span> s) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>n<span class="sc">}${</span>(n <span class="op">%</span> <span class="dv">100</span> <span class="op">===</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> n <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">||</span> n <span class="op">%</span> <span class="dv">100</span> <span class="op">&gt;=</span> <span class="dv">20</span> <span class="op">?</span> <span class="st">" de"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>s<span class="sc">}</span><span class="vs">`</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {trendChart<span class="op">,</span> pct<span class="op">,</span> nr<span class="op">,</span> date <span class="im">as</span> fdate<span class="op">,</span> label<span class="op">,</span> color<span class="op">,</span> textColor} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"ro"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>trends <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/trends.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>polls <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/polls.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>terms <span class="op">=</span> meta<span class="op">.</span><span class="at">terms</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>elections <span class="op">=</span> terms<span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> ({<span class="dt">date</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">min</span>(trends<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> t<span class="op">.</span><span class="at">term</span>)<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">date</span>)<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="vs">`Alegeri </span><span class="sc">${</span>t<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs">`</span>}))</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>dash <span class="op">=</span> s <span class="kw">=&gt;</span> s<span class="op">.</span><span class="fu">replace</span>(<span class="st">"-"</span><span class="op">,</span> <span class="st">"–"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display hidden">
 <div>
@@ -249,25 +243,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div class="cell-output cell-output-display hidden">
-<div>
-<div id="ojs-cell-1-9" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
 </div>
 <div class="ropi-hero ropi-hero-sm">
 <div class="kicker">
-<p>Toate mandatele</p>
+<p>Toate ciclurile electorale</p>
 </div>
 <section id="intenția-de-vot-din-2016-până-azi" class="level1">
 <h1>Intenția de vot din 2016 până azi</h1>
-<p>Trei mandate parlamentare, fiecare estimat separat. Fiecare pornește de la rezultatul alegerilor care l-au deschis și se oprește la alegerile următoare.</p>
+<p>Trei cicluri electorale, fiecare estimat separat. Fiecare pornește de la rezultatul alegerilor care l-au deschis și se oprește la alegerile următoare.</p>
 </section>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="29" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 28;"><span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>viewof term <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>([<span class="st">"all"</span><span class="op">,</span> <span class="op">...</span>terms<span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">term</span>)]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"all"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> t <span class="kw">=&gt;</span> t <span class="op">===</span> <span class="st">"all"</span> <span class="op">?</span> <span class="st">"Toate (2016–2026)"</span> <span class="op">:</span> <span class="fu">dash</span>(terms<span class="op">.</span><span class="fu">find</span>(x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="at">term</span> <span class="op">===</span> t)<span class="op">.</span><span class="at">label</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="29" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 28;"><span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>viewof term <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>([<span class="st">"all"</span><span class="op">,</span> <span class="op">...</span>terms<span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">term</span>)]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"all"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> t <span class="kw">=&gt;</span> t <span class="op">===</span> <span class="st">"all"</span> <span class="op">?</span> <span class="vs">`Toate (</span><span class="sc">${</span>terms[<span class="dv">0</span>]<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs">–</span><span class="sc">${</span>meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">date</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="fu">dash</span>(terms<span class="op">.</span><span class="fu">find</span>(x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="at">term</span> <span class="op">===</span> t)<span class="op">.</span><span class="at">label</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="declaration">
 
@@ -280,8 +267,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>pData <span class="op">=</span> term <span class="op">===</span> <span class="st">"all"</span> <span class="op">?</span> polls <span class="op">:</span> polls<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>partyList <span class="op">=</span> [<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(tData<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span>))]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> a <span class="op">===</span> <span class="st">"OTHER"</span> <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> b <span class="op">===</span> <span class="st">"OTHER"</span> <span class="op">?</span> <span class="op">-</span><span class="dv">1</span> <span class="op">:</span> d3<span class="op">.</span><span class="fu">max</span>(tData<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span> <span class="op">===</span> b <span class="op">?</span> d<span class="op">.</span><span class="at">median</span> <span class="op">:</span> <span class="dv">0</span>) <span class="op">-</span> d3<span class="op">.</span><span class="fu">max</span>(tData<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span> <span class="op">===</span> a <span class="op">?</span> d<span class="op">.</span><span class="at">median</span> <span class="op">:</span> <span class="dv">0</span>))</span>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>sel</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;&lt;b&gt;</span><span class="sc">${</span><span class="fu">nr</span>(sel<span class="op">.</span><span class="at">polls</span><span class="op">,</span> <span class="st">"sondaje"</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; în model&lt;/span&gt;&lt;span&gt;Primul sondaj: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(sel<span class="op">.</span><span class="at">first_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Ultimul sondaj: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(sel<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;&lt;b&gt;</span><span class="sc">${</span><span class="fu">nr</span>(d3<span class="op">.</span><span class="fu">sum</span>(terms<span class="op">,</span> t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">polls</span>)<span class="op">,</span> <span class="st">"sondaje"</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; în model, în </span><span class="sc">${</span>terms<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> mandate&lt;/span&gt;&lt;span&gt;Ultimul sondaj: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(terms<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;&lt;b&gt;</span><span class="sc">${</span><span class="fu">nr</span>(sel<span class="op">.</span><span class="at">polls</span><span class="op">,</span> <span class="st">"sondaje"</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; în model&lt;/span&gt;&lt;span&gt;Primul sondaj, încheiat la &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(sel<span class="op">.</span><span class="at">first_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Ultimul sondaj, încheiat la &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(sel<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;&lt;b&gt;</span><span class="sc">${</span><span class="fu">nr</span>(d3<span class="op">.</span><span class="fu">sum</span>(terms<span class="op">,</span> t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">polls</span>)<span class="op">,</span> <span class="st">"sondaje"</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; în model, în </span><span class="sc">${</span>terms<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> cicluri electorale&lt;/span&gt;&lt;span&gt;Ultimul sondaj, încheiat la &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(terms<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-3-1" data-nodetype="declaration">
@@ -321,7 +308,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="chart-card">
 <div class="controls">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="45" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 44;"><span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>viewof shown <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>(partyList<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> partyList<span class="op">.</span><span class="fu">filter</span>(p <span class="kw">=&gt;</span> p <span class="op">!==</span> <span class="st">"OTHER"</span> <span class="op">&amp;&amp;</span> (term <span class="op">!==</span> <span class="st">"all"</span> <span class="op">||</span> [<span class="st">"PSD"</span><span class="op">,</span> <span class="st">"PNL"</span><span class="op">,</span> <span class="st">"USR"</span><span class="op">,</span> <span class="st">"AUR"</span>]<span class="op">.</span><span class="fu">includes</span>(p)))<span class="op">,</span> <span class="dt">format</span><span class="op">:</span> p <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;span style="color:</span><span class="sc">${</span><span class="fu">color</span>(p)<span class="sc">}</span><span class="vs">;font-weight:600"&gt;</span><span class="sc">${</span><span class="fu">label</span>(p<span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/span&gt;`</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="45" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 44;"><span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>viewof shown <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>(partyList<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> partyList<span class="op">.</span><span class="fu">filter</span>(p <span class="kw">=&gt;</span> p <span class="op">!==</span> <span class="st">"OTHER"</span> <span class="op">&amp;&amp;</span> (term <span class="op">!==</span> <span class="st">"all"</span> <span class="op">||</span> d3<span class="op">.</span><span class="fu">max</span>(tData<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span> <span class="op">===</span> p <span class="op">?</span> d<span class="op">.</span><span class="at">median</span> <span class="op">:</span> <span class="dv">0</span>) <span class="op">&gt;=</span> <span class="dv">5</span>))<span class="op">,</span> <span class="dt">format</span><span class="op">:</span> p <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;span style="color:</span><span class="sc">${</span><span class="fu">textColor</span>(p)<span class="sc">}</span><span class="vs">;font-weight:600"&gt;</span><span class="sc">${</span><span class="fu">label</span>(p<span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/span&gt;`</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-4" data-nodetype="declaration">
 
@@ -346,33 +333,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="chart-source">
-<p>Linia: estimarea săptămânală; banda: intervalul de 90%; punctele: sondajele publicate. La fiecare alegere, modelul pornește din nou de la rezultat. Sursa: ROPI.</p>
+<p>Linia: estimarea săptămânală; banda: intervalul de <span><span id="ojs-element-id-1"></span>%;</span> punctele: sondajele publicate. La fiecare alegere, modelul pornește din nou de la rezultat. Sursa: ROPI.</p>
 </div>
 </div>
-<section id="ce-se-schimbă-de-la-un-mandat-la-altul" class="level2 ropi-h">
-<h2 class="ropi-h" data-anchor-id="ce-se-schimbă-de-la-un-mandat-la-altul">Ce se schimbă de la un mandat la altul</h2>
-<p>Partidele urmărite sunt cele care au avut o serie proprie de sondaje în mandatul respectiv; celelalte intră la „Alții”. Unele partide apar sau dispar între mandate (de exemplu AUR, intrat în Parlament în 2020, sau POT, în 2024). Numele din grafic sunt cele folosite în model; o alianță electorală e tratată ca partidul principal din ea.</p>
+<section id="ce-se-schimbă-de-la-un-ciclu-electoral-la-altul" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="ce-se-schimbă-de-la-un-ciclu-electoral-la-altul">Ce se schimbă de la un ciclu electoral la altul</h2>
+<p>Partidele urmărite sunt cele care au avut o serie proprie de sondaje în ciclul respectiv; celelalte intră la „Alții”. Unele partide apar sau dispar între cicluri (de exemplu AUR, intrat în Parlament în 2020, sau POT, în 2024). Numele din grafic sunt cele folosite în model; o alianță electorală e tratată ca partidul principal din ea.</p>
 
 
+<div class="ojs-auto-generated hidden">
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7bWV0YS5pbnRlcnZhbH08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTEifV19
+</script>
+</div>
 </section>
 
 </main> <!-- /main -->
 <script>
+
 // Language switch: send the RO/EN navbar link to the same page in the other language.
+
 (function () {
+
   var page = location.pathname.split("/").pop() || "index.html";
+
   document.querySelectorAll(".navbar a.nav-link").forEach(function (a) {
+
     var t = a.textContent.trim();
+
     if (t === "EN" || t === "RO") {
+
       a.classList.add("lang-toggle");
+
       a.setAttribute("hreflang", t.toLowerCase());
+
       a.setAttribute("href", "../" + t.toLowerCase() + "/" + page + location.hash);
+
     }
+
   });
+
+  // hreflang: this page in both languages
+
+  ["ro", "en"].forEach(function (l) {
+
+    var link = document.createElement("link");
+
+    link.rel = "alternate"; link.hreflang = l; link.href = "../" + l + "/" + page;
+
+    document.head.appendChild(link);
+
+  });
+
 })();
+
 </script>
+
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7dHJlbmRDaGFydCwgcGN0LCBkYXRlIGFzIGZkYXRlLCBsYWJlbCwgY29sb3J9IGZyb20gXCIuL19zaGFyZWQvcm9waS5qc1wiXHJcbkwgPSBcInJvXCJcclxubWV0YSA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL21ldGEuanNvblwiKS5qc29uKClcclxudHJlbmRzID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvdHJlbmRzLmNzdlwiKS5jc3Yoe3R5cGVkOiB0cnVlfSlcclxucG9sbHMgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9wb2xscy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXHJcbnRlcm1zID0gbWV0YS50ZXJtc1xyXG5lbGVjdGlvbnMgPSB0ZXJtcy5tYXAodCA9PiAoe2RhdGU6IGQzLm1pbih0cmVuZHMuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0LnRlcm0pLCBkID0+IGQuZGF0ZSksIGxhYmVsOiBgQWxlZ2VyaSAke3QubGFiZWwuc2xpY2UoMCwgNCl9YH0pKVxyXG5uciA9IChuLCBzKSA9PiBgJHtufSR7KG4gJSAxMDAgPT09IDAgJiYgbiA+IDApIHx8IG4gJSAxMDAgPj0gMjAgPyBcIiBkZVwiIDogXCJcIn0gJHtzfWBcclxuZGFzaCA9IHMgPT4gcy5yZXBsYWNlKFwiLVwiLCBcIuKAk1wiKVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgdGVybSA9IElucHV0cy5yYWRpbyhbXCJhbGxcIiwgLi4udGVybXMubWFwKHQgPT4gdC50ZXJtKV0sIHt2YWx1ZTogXCJhbGxcIiwgZm9ybWF0OiB0ID0+IHQgPT09IFwiYWxsXCIgPyBcIlRvYXRlICgyMDE24oCTMjAyNilcIiA6IGRhc2godGVybXMuZmluZCh4ID0+IHgudGVybSA9PT0gdCkubGFiZWwpfSlcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic2VsID0gdGVybSA9PT0gXCJhbGxcIiA/IG51bGwgOiB0ZXJtcy5maW5kKHQgPT4gdC50ZXJtID09PSB0ZXJtKVxyXG50RGF0YSA9IHRlcm0gPT09IFwiYWxsXCIgPyB0cmVuZHMgOiB0cmVuZHMuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0ZXJtKVxyXG5wRGF0YSA9IHRlcm0gPT09IFwiYWxsXCIgPyBwb2xscyA6IHBvbGxzLmZpbHRlcihkID0+IGQudGVybSA9PT0gdGVybSlcclxucGFydHlMaXN0ID0gWy4uLm5ldyBTZXQodERhdGEubWFwKGQgPT4gZC5wYXJ0eSkpXS5zb3J0KChhLCBiKSA9PiBhID09PSBcIk9USEVSXCIgPyAxIDogYiA9PT0gXCJPVEhFUlwiID8gLTEgOiBkMy5tYXgodERhdGEsIGQgPT4gZC5wYXJ0eSA9PT0gYiA/IGQubWVkaWFuIDogMCkgLSBkMy5tYXgodERhdGEsIGQgPT4gZC5wYXJ0eSA9PT0gYSA/IGQubWVkaWFuIDogMCkpXHJcbnNlbFxyXG4gID8gaHRtbGA8ZGl2IGNsYXNzPVwibWV0YS1yb3dcIj48c3Bhbj48Yj4ke25yKHNlbC5wb2xscywgXCJzb25kYWplXCIpfTwvYj4gw65uIG1vZGVsPC9zcGFuPjxzcGFuPlByaW11bCBzb25kYWo6IDxiPiR7ZmRhdGUoc2VsLmZpcnN0X3BvbGwsIEwpfTwvYj48L3NwYW4+PHNwYW4+VWx0aW11bCBzb25kYWo6IDxiPiR7ZmRhdGUoc2VsLmxhc3RfcG9sbCwgTCl9PC9iPjwvc3Bhbj48L2Rpdj5gXHJcbiAgOiBodG1sYDxkaXYgY2xhc3M9XCJtZXRhLXJvd1wiPjxzcGFuPjxiPiR7bnIoZDMuc3VtKHRlcm1zLCB0ID0+IHQucG9sbHMpLCBcInNvbmRhamVcIil9PC9iPiDDrm4gbW9kZWwsIMOubiAke3Rlcm1zLmxlbmd0aH0gbWFuZGF0ZTwvc3Bhbj48c3Bhbj5VbHRpbXVsIHNvbmRhajogPGI+JHtmZGF0ZSh0ZXJtcy5hdCgtMSkubGFzdF9wb2xsLCBMKX08L2I+PC9zcGFuPjwvZGl2PmBcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHNob3duID0gSW5wdXRzLmNoZWNrYm94KHBhcnR5TGlzdCwge3ZhbHVlOiBwYXJ0eUxpc3QuZmlsdGVyKHAgPT4gcCAhPT0gXCJPVEhFUlwiICYmICh0ZXJtICE9PSBcImFsbFwiIHx8IFtcIlBTRFwiLCBcIlBOTFwiLCBcIlVTUlwiLCBcIkFVUlwiXS5pbmNsdWRlcyhwKSkpLCBmb3JtYXQ6IHAgPT4gaHRtbGA8c3BhbiBzdHlsZT1cImNvbG9yOiR7Y29sb3IocCl9O2ZvbnQtd2VpZ2h0OjYwMFwiPiR7bGFiZWwocCwgTCl9PC9zcGFuPmB9KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygc2hvd1BvbGxzID0gSW5wdXRzLnRvZ2dsZSh7bGFiZWw6IFwiU29uZGFqZWxlXCIsIHZhbHVlOiB0ZXJtICE9PSBcImFsbFwifSlcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidHJlbmRDaGFydChQbG90LCBkMywgdERhdGEsIHBEYXRhLCB7bGFuZzogTCwgd2lkdGg6IHdpZHRoIC0gMjQsIHBhcnRpZXM6IHNob3duLCBzaG93UG9sbHMsIGhlaWdodDogNTAwLCBlbGVjdGlvbnM6IHRlcm0gPT09IFwiYWxsXCIgPyBlbGVjdGlvbnMuc2xpY2UoMSkgOiBbXX0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndGVybScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzaG93bicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzaG93UG9sbHMnKSJ9XX0=
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7dHJlbmRDaGFydCwgcGN0LCBuciwgZGF0ZSBhcyBmZGF0ZSwgbGFiZWwsIGNvbG9yLCB0ZXh0Q29sb3J9IGZyb20gXCIuL19zaGFyZWQvcm9waS5qc1wiXHJcbkwgPSBcInJvXCJcclxubWV0YSA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL21ldGEuanNvblwiKS5qc29uKClcclxudHJlbmRzID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvdHJlbmRzLmNzdlwiKS5jc3Yoe3R5cGVkOiB0cnVlfSlcclxucG9sbHMgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9wb2xscy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXHJcbnRlcm1zID0gbWV0YS50ZXJtc1xyXG5lbGVjdGlvbnMgPSB0ZXJtcy5tYXAodCA9PiAoe2RhdGU6IGQzLm1pbih0cmVuZHMuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0LnRlcm0pLCBkID0+IGQuZGF0ZSksIGxhYmVsOiBgQWxlZ2VyaSAke3QubGFiZWwuc2xpY2UoMCwgNCl9YH0pKVxyXG5kYXNoID0gcyA9PiBzLnJlcGxhY2UoXCItXCIsIFwi4oCTXCIpXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB0ZXJtID0gSW5wdXRzLnJhZGlvKFtcImFsbFwiLCAuLi50ZXJtcy5tYXAodCA9PiB0LnRlcm0pXSwge3ZhbHVlOiBcImFsbFwiLCBmb3JtYXQ6IHQgPT4gdCA9PT0gXCJhbGxcIiA/IGBUb2F0ZSAoJHt0ZXJtc1swXS5sYWJlbC5zbGljZSgwLCA0KX3igJMke21ldGEuY3VycmVudC5kYXRlLnNsaWNlKDAsIDQpfSlgIDogZGFzaCh0ZXJtcy5maW5kKHggPT4geC50ZXJtID09PSB0KS5sYWJlbCl9KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJzZWwgPSB0ZXJtID09PSBcImFsbFwiID8gbnVsbCA6IHRlcm1zLmZpbmQodCA9PiB0LnRlcm0gPT09IHRlcm0pXHJcbnREYXRhID0gdGVybSA9PT0gXCJhbGxcIiA/IHRyZW5kcyA6IHRyZW5kcy5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0pXHJcbnBEYXRhID0gdGVybSA9PT0gXCJhbGxcIiA/IHBvbGxzIDogcG9sbHMuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0ZXJtKVxyXG5wYXJ0eUxpc3QgPSBbLi4ubmV3IFNldCh0RGF0YS5tYXAoZCA9PiBkLnBhcnR5KSldLnNvcnQoKGEsIGIpID0+IGEgPT09IFwiT1RIRVJcIiA/IDEgOiBiID09PSBcIk9USEVSXCIgPyAtMSA6IGQzLm1heCh0RGF0YSwgZCA9PiBkLnBhcnR5ID09PSBiID8gZC5tZWRpYW4gOiAwKSAtIGQzLm1heCh0RGF0YSwgZCA9PiBkLnBhcnR5ID09PSBhID8gZC5tZWRpYW4gOiAwKSlcclxuc2VsXHJcbiAgPyBodG1sYDxkaXYgY2xhc3M9XCJtZXRhLXJvd1wiPjxzcGFuPjxiPiR7bnIoc2VsLnBvbGxzLCBcInNvbmRhamVcIil9PC9iPiDDrm4gbW9kZWw8L3NwYW4+PHNwYW4+UHJpbXVsIHNvbmRhaiwgw65uY2hlaWF0IGxhIDxiPiR7ZmRhdGUoc2VsLmZpcnN0X3BvbGwsIEwpfTwvYj48L3NwYW4+PHNwYW4+VWx0aW11bCBzb25kYWosIMOubmNoZWlhdCBsYSA8Yj4ke2ZkYXRlKHNlbC5sYXN0X3BvbGwsIEwpfTwvYj48L3NwYW4+PC9kaXY+YFxyXG4gIDogaHRtbGA8ZGl2IGNsYXNzPVwibWV0YS1yb3dcIj48c3Bhbj48Yj4ke25yKGQzLnN1bSh0ZXJtcywgdCA9PiB0LnBvbGxzKSwgXCJzb25kYWplXCIpfTwvYj4gw65uIG1vZGVsLCDDrm4gJHt0ZXJtcy5sZW5ndGh9IGNpY2x1cmkgZWxlY3RvcmFsZTwvc3Bhbj48c3Bhbj5VbHRpbXVsIHNvbmRhaiwgw65uY2hlaWF0IGxhIDxiPiR7ZmRhdGUodGVybXMuYXQoLTEpLmxhc3RfcG9sbCwgTCl9PC9iPjwvc3Bhbj48L2Rpdj5gXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBzaG93biA9IElucHV0cy5jaGVja2JveChwYXJ0eUxpc3QsIHt2YWx1ZTogcGFydHlMaXN0LmZpbHRlcihwID0+IHAgIT09IFwiT1RIRVJcIiAmJiAodGVybSAhPT0gXCJhbGxcIiB8fCBkMy5tYXgodERhdGEsIGQgPT4gZC5wYXJ0eSA9PT0gcCA/IGQubWVkaWFuIDogMCkgPj0gNSkpLCBmb3JtYXQ6IHAgPT4gaHRtbGA8c3BhbiBzdHlsZT1cImNvbG9yOiR7dGV4dENvbG9yKHApfTtmb250LXdlaWdodDo2MDBcIj4ke2xhYmVsKHAsIEwpfTwvc3Bhbj5gfSlcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHNob3dQb2xscyA9IElucHV0cy50b2dnbGUoe2xhYmVsOiBcIlNvbmRhamVsZVwiLCB2YWx1ZTogdGVybSAhPT0gXCJhbGxcIn0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRyZW5kQ2hhcnQoUGxvdCwgZDMsIHREYXRhLCBwRGF0YSwge2xhbmc6IEwsIHdpZHRoOiB3aWR0aCAtIDI0LCBwYXJ0aWVzOiBzaG93biwgc2hvd1BvbGxzLCBoZWlnaHQ6IDUwMCwgZWxlY3Rpb25zOiB0ZXJtID09PSBcImFsbFwiID8gZWxlY3Rpb25zLnNsaWNlKDEpIDogW119KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3Rlcm0nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2hvd24nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2hvd1BvbGxzJykifV19
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -448,7 +466,7 @@ window._ojs.runtime.interpretFromScriptTags();
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/mcomsa\.github\.io\/ropi\/ro\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
