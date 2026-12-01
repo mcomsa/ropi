@@ -5,23 +5,33 @@
 // One colour per party, the only source: lines, dots, bands, labels and the page text.
 // Labels drawn on a chart get a white halo, so the light colours stay readable.
 export const PARTIES = {
-  AUR:   { color: "#B8860B", ro: "Alianța pentru Unirea Românilor", en: "Alliance for the Union of Romanians" },
-  PSD:   { color: "#D62828", ro: "Partidul Social Democrat",        en: "Social Democratic Party" },
-  PNL:   { color: "#E9B308", ro: "Partidul Național Liberal", en: "National Liberal Party" },
-  USR:   { color: "#1E88E5", ro: "Uniunea Salvați România", en: "Save Romania Union" },
-  USRPLUS: { color: "#1E88E5", ro: "Alianța USR PLUS", en: "USR PLUS Alliance", short: "USR PLUS" },
-  UDMR:  { color: "#2E7D32", ro: "Uniunea Democrată Maghiară din România", en: "Democratic Alliance of Hungarians in Romania" },
-  SOSRO: { color: "#00A9B5", ro: "S.O.S. România",                 en: "S.O.S. Romania", short: "SOS" },
-  POT:   { color: "#8E24AA", ro: "Partidul Oamenilor Tineri", en: "Party of Young People" },
-  SENS:  { color: "#EC407A", ro: "Partidul Sănătate, Educație, Natură, Sustenabilitate", en: "Health, Education, Nature, Sustainability Party" },
-  PMP:   { color: "#6A3D9A", ro: "Partidul Mișcarea Populară",      en: "People's Movement Party" },
-  PMPFD: { color: "#6A3D9A", ro: "Partidul Mișcarea Populară și Forța Dreptei", en: "People's Movement Party and Force of the Right", short: "PMP–FD" },
-  PRORO: { color: "#C2185B", ro: "PRO România",                     en: "PRO Romania", short: "PRO" },
-  OTHER: { color: "#9E9E9E", ro: "Alte partide",   en: "Other parties", short: { ro: "Alții", en: "Others" } }
+  AUR:   { color: "#8B5A00", ro: "Alianța pentru Unirea Românilor", en: "Alliance for the Union of Romanians" },
+  PSD:   { color: "#CC0000", ro: "Partidul Social Democrat",        en: "Social Democratic Party" },
+  PNL:   { color: "#D4A800", ro: "Partidul Național Liberal", en: "National Liberal Party" },
+  USR:   { color: "#00A2E8", ro: "Uniunea Salvați România", en: "Save Romania Union" },
+  USRPLUS: { color: "#00A2E8", ro: "Alianța USR PLUS", en: "USR PLUS Alliance", short: "USR PLUS" },
+  UDMR:  { color: "#00843D", ro: "Uniunea Democrată Maghiară din România", en: "Democratic Alliance of Hungarians in Romania" },
+  SOSRO: { color: "#022A7F", ro: "S.O.S. România",                 en: "S.O.S. Romania", short: "SOS" },
+  POT:   { color: "#7B3294", ro: "Partidul Oamenilor Tineri", en: "Party of Young People" },
+  SENS:  { color: "#6FA52F", ro: "Partidul Sănătate, Educație, Natură, Sustenabilitate", en: "Health, Education, Nature, Sustainability Party" },
+  REPER: { color: "#C40075", ro: "Partidul Reînnoim Proiectul European al României", en: "Renewing Romania's European Project" },
+  PUSL:  { color: "#3F6FB5", ro: "Partidul Umanist Social Liberal", en: "Social Liberal Humanist Party" },
+  PMP:   { color: "#8A9A00", ro: "Partidul Mișcarea Populară",      en: "People's Movement Party" },
+  PMPFD: { color: "#8A9A00", ro: "Partidul Mișcarea Populară și Forța Dreptei", en: "People's Movement Party and Force of the Right", short: "PMP–FD" },
+  PRORO: { color: "#F57C00", ro: "PRO România",                     en: "PRO Romania", short: "PRO" },
+  OTHER: { color: "#7F7F7F", ro: "Alte partide",   en: "Other parties", short: { ro: "Alții", en: "Others" } }
 };
 
 export function color(p) { return (PARTIES[p] || PARTIES.OTHER).color; }
-export const textColor = color;  // kept for the pages; same colour as the marks
+// Text in a party's colour: the same hue, darkened until it reaches 4.5:1 on white (WCAG AA); the marks keep the article colour.
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const darken = (h, f) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
+export function textColor(p) {
+  let c = color(p);
+  for (let f = 1; 1.05 / (lum(c) + .05) < 4.5 && f > .3; f -= .05) c = darken(color(p), f - .05);
+  return c;
+}
 
 export function label(p, lang) {
   const s = PARTIES[p]?.short;
@@ -171,7 +181,7 @@ export function trendChart(Plot, d3, trends, polls, { lang, width, parties, show
       bands ? Plot.areaY(t, { x: "date", y1: "lo", y2: "hi", z: d => `${d.party}-${d.term}`, fill: d => color(d.party), fillOpacity: 0.14, curve: "monotone-x" }) : null,
       Plot.dot(p, { x: "date", y: "share", fill: d => color(d.party), r: narrow ? 1.8 : 2.4, fillOpacity: 0.5 }),
       Plot.lineY(t, { x: "date", y: "median", z: d => `${d.party}-${d.term}`, stroke: d => color(d.party), strokeWidth: 2.4, curve: "monotone-x" }),
-      Plot.text(ends, { x: "date", y: "ly", text: d => label(d.party, lang), fill: d => color(d.party), dx: 6, textAnchor: "start", fontWeight: 700,
+      Plot.text(ends, { x: "date", y: "ly", text: d => label(d.party, lang), fill: d => textColor(d.party), dx: 6, textAnchor: "start", fontWeight: 700,
                          stroke: "white", strokeWidth: 3, paintOrder: "stroke" }),
       Plot.ruleX(byDate, Plot.pointerX({ x: "date", stroke: "#8a93a6", strokeDasharray: "3,3" })),
       Plot.tip(byDate, Plot.pointerX({

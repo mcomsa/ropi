@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -63,10 +63,16 @@ ul.task-list li input[type="checkbox"] {
 
 <meta property="og:title" content="Metodă">
 <meta property="og:description" content="Cum transformă ROPI sondajele publicate într-o singură estimare pe partid: datele, modelul, limitele.">
+<meta property="og:image" content="https://mcomsa.github.io/ropi/ro/_shared/og.png">
 <meta property="og:site_name" content="ROPI">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Metodă">
 <meta name="twitter:description" content="Cum transformă ROPI sondajele publicate într-o singură estimare pe partid: datele, modelul, limitele.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mcomsa.github.io/ropi/ro/_shared/og.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -154,39 +160,39 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="ropi-h" data-anchor-id="ce-intră-în-model">Ce intră în model</h2>
 <p>ROPI folosește sondajele naționale despre intenția de vot la alegerile parlamentare, adunate din comunicatele firmelor de sondaje și din presă. Fiecare sondaj e datat la mijlocul perioadei de culegere.</p>
 <p>Patru reguli filtrează sondajele. Sondajele făcute în ziua alegerilor nu intră. Când o firmă de sondaje publică două seturi de procente din același sondaj, unul pentru toți respondenții cu intenție de vot și unul doar pentru cei siguri că vor vota, se păstrează primul. Sondajele cu un eșantion publicat foarte mare nu intră, pentru că unul singur ar cântări cât zeci de sondaje obișnuite. Fiecare sondaj trebuie să aibă o sursă primară verificabilă: firma de sondaje, clientul sau publicația care l-a făcut public.</p>
-<p>Firmele de sondaje din România calculează procentele partidelor doar din respondenții care declară o intenție de vot. Precizia unui sondaj depinde deci de numărul de răspunsuri valide, nu de eșantionul publicat, iar ROPI folosește răspunsurile valide. Când firma nu publică ponderea lor, ea se estimează după firmă, modul de culegere, ciclul electoral și data culegerii, folosind doar sondajele disponibile la acea dată.</p>
-<p>Fiecare ciclu electoral are propria listă de partide. Restul intră în categoria „Alții” (OTHER), calculată în fiecare sondaj ca 100 minus partidele numite, așa că grupează partide mici diferite în sondaje diferite. Un partid care nu mai apare în sondajele recente trece la „Alții”. În ciclul 2024–2028, un partid lăsat la „Alții” primește serie proprie când cel puțin 10 sondaje îl raportează separat și media ultimelor 10 e de cel puțin 2%; seria lui pornește de la rezultatul din alegerile care au deschis ciclul. Așa a intrat SENS. Ciclurile încheiate își păstrează lista de partide.</p>
+<p>Firmele de sondaje din România calculează procentele partidelor doar din respondenții care declară o intenție de vot. Precizia unui sondaj depinde deci de numărul de răspunsuri valide, nu de eșantionul publicat, iar ROPI folosește răspunsurile valide. Când firma nu publică ponderea lor, ea se estimează după firmă, modul de culegere, ciclul electoral, eșantionul publicat și data culegerii, folosind doar sondajele disponibile la acea dată.</p>
+<p>Fiecare ciclu electoral are propria listă de partide. Restul intră în categoria „Alții” (OTHER), calculată în fiecare sondaj ca 100 minus partidele numite, așa că grupează partide mici diferite în sondaje diferite. În 2016–2020, seriile sunt ale partidelor care au obținut mandate în 2016. În 2020–2024 și în 2024–2028, la început au serie doar partidele care au obținut mandate la alegerile care deschid ciclul. Orice alt partid primește serie proprie când cel puțin 10 sondaje îl raportează separat și media ultimelor 10 e de cel puțin 2% (regula pragului). Regula folosește doar sondajele încheiate până în ziua estimării. Așa au intrat PMP, PRO România, PUSL, SOS România și REPER în 2020–2024 și SENS în 2024–2028. Un partid trece înapoi la „Alții” când niciunul dintre ultimele 10 sondaje nu îl mai raportează (regula de ieșire). Așa au ieșit PRO România și PUSL înainte de alegerile din 2024. Regula pragului a fost fixată după evaluarea pe alegerile din 2020 și 2024 (vezi Limite).</p>
 </section>
 <section id="modelul" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="modelul">Modelul</h2>
 <p>ROPI tratează fiecare procent publicat ca pe o măsurare cu zgomot a susținerii din ziua sondajului. Susținerea fiecărui partid se schimbă treptat, de la o zi la alta. Între sondaje, incertitudinea crește cu lungimea pauzei. Procentele tuturor partidelor, inclusiv „Alții”, sunt mereu pozitive și însumează 100%.</p>
-<p>Fiecare ciclu electoral e modelat separat: 2016–2020, 2020–2024 și 2024–2028. Punctul de plecare e rezultatul alegerilor care deschid ciclul, calculat din voturile exprimate în țară. Această ancoră contează mai ales la începutul ciclului, când sondajele sunt puține, iar greutatea ei scade pe măsură ce se adună sondaje. ROPI nu e deci o simplă medie a sondajelor. Un partid care apare în timpul ciclului electoral nu are un rezultat anterior, așa că primele lui sondaje îi fixează nivelul.</p>
+<p>Fiecare ciclu electoral e modelat separat: 2016–2020, 2020–2024 și 2024–2028. Punctul de plecare e rezultatul alegerilor care deschid ciclul, calculat din voturile exprimate în țară. Această ancoră contează mai ales la începutul ciclului, când sondajele sunt puține, iar greutatea ei scade pe măsură ce se adună sondaje. ROPI nu e deci o simplă medie a sondajelor. Un partid care a candidat la alegerile care deschid ciclul pornește de la rezultatul lui, chiar dacă primește serie mai târziu. Un partid fără rezultat la acele alegeri pornește fără ancoră, iar primele lui sondaje îi fixează nivelul.</p>
 <p>Firmele de sondaje diferă sistematic între ele. Modelul estimează un efect de casă (house effect) pentru fiecare firmă și partid, constant în cadrul unui ciclu electoral. Efectul de casă se măsoară față de firma medie, iar o firmă cu mai multe sondaje cântărește mai mult în această medie. O eroare comună tuturor firmelor nu e deci corectată, pentru că referința e media firmelor, nu electoratul. Firmele mici sunt grupate într-o singură categorie „Alte firme”, cu un singur efect de casă pentru tot grupul.</p>
 <p>Sondajele se împrăștie în jurul seriei mai mult decât explică eroarea de eșantionare. Modelul estimează, pentru fiecare ciclu electoral, un factor care lărgește în aceeași măsură eroarea de eșantionare a fiecărui sondaj.</p>
 </section>
 <section id="ce-arată-site-ul" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="ce-arată-site-ul">Ce arată site-ul</h2>
-<p>Pentru fiecare partid, site-ul arată mediana a posteriori, mijlocul estimării, și un interval de 90%, o dată pe săptămână (modelul estimează fiecare zi; site-ul arată fiecare a șaptea zi și ultima zi cu date). Intervalul descrie incertitudinea despre media sondajelor. Nu e un interval pentru rezultatul alegerilor.</p>
+<p>Site-ul publică estimarea fără efectele de casă, adică susținerea față de firma medie. Pentru fiecare partid, site-ul arată mediana a posteriori, mijlocul estimării, și un interval de 90%, o dată pe săptămână (modelul estimează fiecare zi; site-ul arată fiecare a șaptea zi și ultima zi cu date). Intervalul descrie incertitudinea despre media sondajelor. Nu e un interval pentru rezultatul alegerilor.</p>
 </section>
 <section id="cum-a-fost-evaluat" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="cum-a-fost-evaluat">Cum a fost evaluat</h2>
-<p>Evaluarea urmează un protocol scris înainte de rulările finale; schimbările ulterioare sunt enumerate în suplimentul articolului. Modelul a fost comparat cu rezultatele alegerilor din 2020 și 2024, care închid primele două cicluri. Rezultatul de la sfârșitul unui ciclu electoral nu e folosit niciodată în estimare. Estimarea principală e cea din ultima zi cu sondaje dinaintea alegerilor. Ea e comparată cu repere simple, construite din aceleași sondaje: ultimul sondaj, media ultimelor trei sondaje, mediile din ultimele 30 și 60 de zile, ultimul sondaj al fiecărei firme și o linie de tendință netezită. Comparația se repetă folosind doar sondajele încheiate cu un număr fix de zile înainte de alegeri. Verificăm și cât de des intervalul de 90% conține rezultatul și cât contează alegerile făcute în model, de pildă corecția pentru efectul de casă.</p>
-<p>Ca analiză suplimentară, sondajele ulterioare servesc drept țintă, în toate cele trei cicluri. La începutul fiecărui trimestru, modelul e reestimat pe sondajele disponibile până în acea zi, iar modelul și reperele sunt comparate cu sondajele din următoarele 30 de zile. Analiza arată cât de bine rezumă fiecare metodă sondajele, nu cât de aproape e de vot. Rezultatele sunt pe pagina Evaluare.</p>
+<p>Evaluarea urmează un protocol scris înainte de rulările finale; schimbările ulterioare sunt enumerate, cu data lor, în suplimentul articolului. Modelul a fost comparat cu rezultatele alegerilor din 2020 și 2024, care închid primele două cicluri. Rezultatul de la sfârșitul unui ciclu electoral nu e folosit niciodată în estimare. Estimarea principală e cea din ultima zi cu sondaje dinaintea alegerilor. Ea e comparată cu repere construite din aceleași sondaje: ultimul sondaj, media ultimelor trei sondaje, media pe 30 de zile (simplă și ponderată cu numărul de răspunsuri valide), media pe 60 de zile, media ultimelor sondaje ale fiecărei firme din ultimele 60 de zile, o linie de tendință netezită (loess) și o medie în care ponderea unui sondaj se înjumătățește la fiecare 14 zile de vechime (EWMA). Ultimul reper a fost adăugat după protocol, înainte de a-i vedea rezultatele. Comparația se repetă folosind doar sondajele încheiate cu un număr fix de zile înainte de alegeri. Verificăm și cât de des intervalul de 90% conține rezultatul și cât contează alegerile făcute în model, de pildă corecția pentru efectul de casă.</p>
+<p>A doua evaluare folosește sondajele ulterioare drept țintă, în toate cele trei cicluri. La începutul fiecărui trimestru, modelul e reestimat pe sondajele disponibile până în acea zi. Apoi modelul și reperele sunt comparate cu sondajele din următoarele 30 de zile. Măsura principală e estimarea publicată pe site, fără efectele de casă. Măsura secundară adaugă efectul de casă al firmei care a făcut sondajul, deci prezice sondajele acelei firme, nu susținerea. Evaluarea arată cât de bine rezumă fiecare metodă sondajele, nu cât de aproape e de vot. Rezultatele sunt pe pagina <a href="./evaluation.html">Evaluare</a>.</p>
 </section>
 <section id="limite" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="limite">Limite</h2>
 <ul>
 <li><strong>Puține sondaje.</strong> În România se fac puține sondaje, concentrate înainte de alegeri, și puține firme sondează constant.</li>
-<li><strong>Partide volatile.</strong> Un partid nou care apare în foarte puține sondaje nu poate fi urmărit. Rămâne la „Alții”, iar modelul îl ratează.</li>
+<li><strong>Partide volatile.</strong> Un partid nou care apare în foarte puține sondaje nu poate fi urmărit. Rămâne la „Alții”, iar ROPI îl ratează.</li>
 <li><strong>Răspunsuri valide estimate.</strong> Acolo unde ponderea răspunsurilor valide e estimată, incertitudinea ei nu intră în model.</li>
 <li><strong>Intervalele și votul.</strong> Modelul nu are un termen pentru eroarea comună tuturor sondajelor la alegeri, așa că intervalele lui conțin rezultatul pentru mult mai puțin de 90% dintre partide.</li>
-<li><strong>Regulile despre date.</strong> Ce sondaje se păstrează și când intră sau iese un partid din model influențează rezultatele.</li>
+<li><strong>Regulile despre date.</strong> Ce sondaje se păstrează și când intră sau iese un partid din model influențează rezultatele. Regula pragului a fost fixată după evaluare; în 2024 ea micșorează eroarea față de vot.</li>
 <li><strong>Nu e o prognoză.</strong> ROPI e un rezumat documentat al sondajelor. Nu prezice rezultatul alegerilor.</li>
 </ul>
 </section>
 <section id="mai-multe-detalii" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="mai-multe-detalii">Mai multe detalii</h2>
-<p>Descrierea completă a datelor, a modelului și a evaluării se află în articolul care prezintă ROPI, aflat în evaluare la o revistă, și în suplimentul lui.</p>
+<p>Descrierea completă a datelor, a modelului și a evaluării se află în articolul care prezintă ROPI, în pregătire pentru trimiterea la o revistă, și în suplimentul lui.</p>
 
 
 </section>
@@ -227,6 +233,36 @@ ul.task-list li input[type="checkbox"] {
     document.head.appendChild(link);
 
   });
+
+  // "updated on" note in the footer of every page, from the exported data
+
+  var lang = document.documentElement.lang === "en" ? "en" : "ro";
+
+  fetch("_shared/data/meta.json").then(function (r) { return r.json(); }).then(function (m) {
+
+    var foot = document.querySelector(".nav-footer-center");
+
+    if (!foot || !m.data_day) return;
+
+    var fmt = function (iso) {
+
+      return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ro-RO",
+
+        {day: "numeric", month: "long", year: "numeric"}).format(new Date(iso + "T12:00:00"));
+
+    };
+
+    var p = document.createElement("div");
+
+    p.className = "updated-note";
+
+    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+
+      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+
+    foot.appendChild(p);
+
+  }).catch(function () {});
 
 })();
 
@@ -632,7 +668,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>ROPI · Mircea Comșa, Universitatea Babeș-Bolyai · Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Universitatea Babeș-Bolyai · Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

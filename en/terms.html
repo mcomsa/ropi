@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -100,10 +100,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="All terms">
 <meta property="og:description" content="Vote intention since 2016, by parliamentary term, from published polls.">
+<meta property="og:image" content="https://mcomsa.github.io/ropi/en/_shared/og.png">
 <meta property="og:site_name" content="ROPI">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="All terms">
 <meta name="twitter:description" content="Vote intention since 2016, by parliamentary term, from published polls.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mcomsa.github.io/ropi/en/_shared/og.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -338,7 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="what-changes-from-one-term-to-the-next" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="what-changes-from-one-term-to-the-next">What changes from one term to the next</h2>
-<p>The parties tracked are those with their own series of polls in that term; the others are counted under “Others”. Some parties appear or disappear between terms (for example AUR, which entered Parliament in 2020, or POT, in 2024). The names in the chart are those used in the model; an electoral alliance is treated as its main party.</p>
+<p>Each term has its own list of parties; the others are counted under “Others”. In 2016–2020 the parties tracked are those that won seats in 2016. In the later terms, only the parties with seats are tracked at the start, and the others enter once they appear often enough in polls (the rule is on the <a href="./method.html">Method</a> page). This is why some parties appear or disappear between terms: AUR stays in “Others” in 2016–2020, and POT, which entered Parliament in 2024, stays in “Others” in 2020–2024. Some parties are merged: PLUS with USR and ALDE with PRO Romania in 2016–2020, Force of the Right with PMP in 2020–2024. The USR–PMP–Force of the Right alliance of 2024 is not merged into USR.</p>
 
 
 <div class="ojs-auto-generated hidden">
@@ -384,6 +390,36 @@ eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNv
     document.head.appendChild(link);
 
   });
+
+  // "updated on" note in the footer of every page, from the exported data
+
+  var lang = document.documentElement.lang === "en" ? "en" : "ro";
+
+  fetch("_shared/data/meta.json").then(function (r) { return r.json(); }).then(function (m) {
+
+    var foot = document.querySelector(".nav-footer-center");
+
+    if (!foot || !m.data_day) return;
+
+    var fmt = function (iso) {
+
+      return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ro-RO",
+
+        {day: "numeric", month: "long", year: "numeric"}).format(new Date(iso + "T12:00:00"));
+
+    };
+
+    var p = document.createElement("div");
+
+    p.className = "updated-note";
+
+    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+
+      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+
+    foot.appendChild(p);
+
+  }).catch(function () {});
 
 })();
 
@@ -800,7 +836,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>ROPI · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

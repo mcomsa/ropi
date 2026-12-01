@@ -41,7 +41,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="/ropi/en/site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="/ropi/en/site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="/ropi/en/site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="/ropi/en/site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="/ropi/en/site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -61,11 +61,17 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Page not found">
-<meta property="og:description" content="Romanian parliamentary voting intentions, from published polls">
+<meta property="og:description" content="Romanian Polling Indicator (ROPI): Romanian parliamentary voting intentions, from published polls">
+<meta property="og:image" content="https://mcomsa.github.io/ropi/en/_shared/og.png">
 <meta property="og:site_name" content="ROPI">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Page not found">
-<meta name="twitter:description" content="Romanian parliamentary voting intentions, from published polls">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:description" content="Romanian Polling Indicator (ROPI): Romanian parliamentary voting intentions, from published polls">
+<meta name="twitter:image" content="https://mcomsa.github.io/ropi/en/_shared/og.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -183,6 +189,36 @@ ul.task-list li input[type="checkbox"] {
     document.head.appendChild(link);
 
   });
+
+  // "updated on" note in the footer of every page, from the exported data
+
+  var lang = document.documentElement.lang === "en" ? "en" : "ro";
+
+  fetch("_shared/data/meta.json").then(function (r) { return r.json(); }).then(function (m) {
+
+    var foot = document.querySelector(".nav-footer-center");
+
+    if (!foot || !m.data_day) return;
+
+    var fmt = function (iso) {
+
+      return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ro-RO",
+
+        {day: "numeric", month: "long", year: "numeric"}).format(new Date(iso + "T12:00:00"));
+
+    };
+
+    var p = document.createElement("div");
+
+    p.className = "updated-note";
+
+    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+
+      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+
+    foot.appendChild(p);
+
+  }).catch(function () {});
 
 })();
 
@@ -588,7 +624,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>ROPI · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

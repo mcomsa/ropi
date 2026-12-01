@@ -3,10 +3,31 @@
     "window": 30,
     "n_origins": 28,
     "n_polls": 86,
-    "coverage_target": 0.929,
-    "coverage_origin": 0.898
+    "coverage_target": 0.926,
+    "coverage_origin": 0.894,
+    "robust_includes_zero": true
   },
-  "built": "2026-11-24",
+  "eval_notes": {
+    "2020": {
+      "mae_named": 2.678,
+      "mae_named_last3": 1.903,
+      "other_err": -9.13,
+      "other_err_last3": -7.74,
+      "hand": {}
+    },
+    "2024": {
+      "mae_named": 1.817,
+      "mae_named_last3": 1.829,
+      "other_err": -5.35,
+      "other_err_last3": -9.73,
+      "hand": {
+        "mae": 2.283,
+        "mae_last3": 2.283,
+        "mae_main": 1.999
+      }
+    }
+  },
+  "built": "2026-12-01",
   "data_day": "2026-11-16",
   "source": "article",
   "interval": 90,
@@ -537,7 +558,7 @@
       "firms": ["Avangarde", "CURS", "Inscop", "Other", "Sociopol"],
       "first_poll": "2020-12-20",
       "last_poll": "2024-11-28",
-      "parties": ["PSD", "PNL", "USR", "AUR", "UDMR", "PMP", "PRORO", "SOSRO"]
+      "parties": ["PSD", "PNL", "USR", "AUR", "UDMR", "REPER", "PUSL", "PMP", "PRORO", "SOSRO"]
     },
     {
       "term": 2024,

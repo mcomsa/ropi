@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c8d3c097e1d40e89764cf590bef22f64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -100,10 +100,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Despre">
 <meta property="og:description" content="Despre ROPI, un proiect academic care rezumă sondajele de intenție de vot pentru alegerile parlamentare din România.">
+<meta property="og:image" content="https://mcomsa.github.io/ropi/ro/_shared/og.png">
 <meta property="og:site_name" content="ROPI">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Despre">
 <meta name="twitter:description" content="Despre ROPI, un proiect academic care rezumă sondajele de intenție de vot pentru alegerile parlamentare din România.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mcomsa.github.io/ropi/ro/_shared/og.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -225,7 +231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>ROPI pornește de la Irish Polling Indicator, dezvoltat de Tom Louwerse (Universitatea din Leiden) și continuat de Stefan Müller (University College Dublin). Modelul e adaptat la un sistem de partide care se schimbă repede, cu partide noi apărute în timpul ciclului electoral și cu mai puține sondaje decât în alte țări. Modelul și evaluarea sunt descrise pe paginile <a href="./method.html">Metodă</a> și <a href="./evaluation.html">Evaluare</a> și într-un articol aflat în evaluare la o revistă.</p>
+<p>ROPI pornește de la Irish Polling Indicator, dezvoltat de Tom Louwerse (Universitatea din Leiden) și continuat de Stefan Müller (University College Dublin). Modelul e adaptat la trei condiții: puține sondaje, partide care apar și dispar în timpul ciclului electoral și firme care nu spun mereu câți respondenți au dat un răspuns valid. Modelul și evaluarea sunt descrise pe paginile <a href="./method.html">Metodă</a> și <a href="./evaluation.html">Evaluare</a> și într-un articol în pregătire pentru trimiterea la o revistă.</p>
 <section id="autor" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="autor">Autor</h2>
 <p><strong>Mircea Comșa</strong>, Departamentul de Sociologie, Universitatea Babeș-Bolyai, Cluj-Napoca.</p>
@@ -290,6 +296,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     document.head.appendChild(link);
 
   });
+
+  // "updated on" note in the footer of every page, from the exported data
+
+  var lang = document.documentElement.lang === "en" ? "en" : "ro";
+
+  fetch("_shared/data/meta.json").then(function (r) { return r.json(); }).then(function (m) {
+
+    var foot = document.querySelector(".nav-footer-center");
+
+    if (!foot || !m.data_day) return;
+
+    var fmt = function (iso) {
+
+      return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ro-RO",
+
+        {day: "numeric", month: "long", year: "numeric"}).format(new Date(iso + "T12:00:00"));
+
+    };
+
+    var p = document.createElement("div");
+
+    p.className = "updated-note";
+
+    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+
+      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+
+    foot.appendChild(p);
+
+  }).catch(function () {});
 
 })();
 
@@ -706,7 +742,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>ROPI · Mircea Comșa, Universitatea Babeș-Bolyai · Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Universitatea Babeș-Bolyai · Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

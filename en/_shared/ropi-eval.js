@@ -2,18 +2,21 @@
 import { color, textColor, label, pct, signed } from "./ropi.js";
 
 export const METHODS = {
-  model:             { ro: "ROPI",                                   en: "ROPI" },
-  model_house_avail: { ro: "ROPI + efectul de casă al firmei de sondaje", en: "ROPI + the pollster's house effect" },
+  model:             { ro: "ROPI (estimarea publicată)",             en: "ROPI (published estimate)" },
+  model_house_avail: { ro: "ROPI ajustat pentru firma sondajului", en: "ROPI adjusted for the poll's pollster" },
   last_poll:         { ro: "Ultimul sondaj",                          en: "Last poll" },
   last3:             { ro: "Media ultimelor 3 sondaje",               en: "Mean of the last 3 polls" },
   mean30:            { ro: "Media pe 30 de zile",                     en: "30-day mean" },
-  wmean30:           { ro: "Media pe 30 de zile, ponderată",          en: "30-day mean, weighted" },
+  wmean30:           { ro: "Media pe 30 de zile, ponderată cu răspunsurile valide", en: "30-day mean, weighted by valid answers" },
   mean60:            { ro: "Media pe 60 de zile",                     en: "60-day mean" },
-  firm_last60:       { ro: "Ultimul sondaj al fiecărei firme",    en: "Last poll of each pollster" },
+  firm_last60:       { ro: "Media ultimelor sondaje ale firmelor (60 de zile)", en: "Mean of each pollster's last poll (60 days)" },
   mean60_firm:       { ro: "Media pe 60 de zile + abaterea firmei", en: "60-day mean + the pollster's offset" },
-  loess:             { ro: "Regresie locală (loess)",                 en: "Local regression (loess)" }
+  loess:             { ro: "Regresie locală (loess)",                 en: "Local regression (loess)" },
+  ewma:              { ro: "Media ponderată exponențial (EWMA, 14 zile)", en: "Exponentially weighted mean (EWMA, 14 days)" }
 };
 export function method(m, lang) { return METHODS[m]?.[lang] ?? m; }
+// left margin wide enough for the longest method name (about 7 px per character at 13 px)
+const labelMargin = labs => Math.min(380, 24 + 7 * Math.max(...labs.map(l => l.length)));
 
 const ACCENT = "#c8102e", GREY = "#9aa3b2", GREY_TEXT = "#6b7385", GREEN = "#1b7f5b";
 
@@ -24,7 +27,7 @@ export function maeChart(Plot, rows, { lang, width }) {
   const narrow = width < 560;
   // on a narrow screen the method names go above the bars, so they are not cut
   return Plot.plot({
-    width, height: (narrow ? 48 : 32) * data.length + 66, marginBottom: 46, marginLeft: narrow ? 8 : 260, marginRight: 50,
+    width, height: (narrow ? 48 : 32) * data.length + 66, marginBottom: 46, marginLeft: narrow ? 8 : labelMargin(data.map(d => d.lab)), marginRight: 50,
     marginTop: narrow ? 16 : 20,
     x: { label: lang === "ro" ? "Eroarea absolută medie (puncte procentuale)" : "Mean absolute error (percentage points)",
          labelAnchor: "left", labelOffset: 40, grid: true, nice: true, tickFormat: d => pct(d, lang, 1) },
@@ -34,7 +37,7 @@ export function maeChart(Plot, rows, { lang, width }) {
       Plot.barX(data, { y: "lab", x: "mae", fill: d => d.own ? ACCENT : "#c9cfd9", insetTop: narrow ? 0 : 6, insetBottom: narrow ? 0 : 6 }),
       narrow ? Plot.text(data, { y: "lab", text: "lab", frameAnchor: "left", dy: -19, textAnchor: "start",
                                  fontWeight: d => d.own ? 700 : 400 }) : null,
-      Plot.text(data, { y: "lab", x: "mae", text: d => pct(d.mae, lang, 2), dx: 6, textAnchor: "start",
+      Plot.text(data, { y: "lab", x: "mae", text: d => pct(d.mae, lang, 1), dx: 6, textAnchor: "start",
                         fontWeight: d => d.own ? 700 : 400 }),
       Plot.ruleX([0])
     ].filter(Boolean)
@@ -53,7 +56,7 @@ export function diffChart(Plot, rows, { lang, width }) {
   const narrow = width < 560;
   const ext = Math.max(...data.map(d => Math.max(Math.abs(d.lo), Math.abs(d.hi)))) * 1.1;
   return Plot.plot({
-    width, height: (narrow ? 50 : 36) * data.length + 72, marginBottom: 46, marginLeft: narrow ? 8 : 260, marginRight: narrow ? 8 : 160,
+    width, height: (narrow ? 50 : 36) * data.length + 72, marginBottom: 46, marginLeft: narrow ? 8 : labelMargin(data.map(d => d.lab)), marginRight: narrow ? 8 : 160,
     marginTop: narrow ? 18 : 20,
     x: { domain: [-ext, ext], grid: true, labelAnchor: "center", labelOffset: 40, tickFormat: d => pct(d, lang, 1),
          label: narrow ? (lang === "ro" ? "← ROPI mai bun · diferența (puncte) · mai slab →" : "← ROPI better · difference (points) · worse →")
