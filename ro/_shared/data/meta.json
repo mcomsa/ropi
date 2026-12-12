@@ -1,6 +1,7 @@
 {
   "validation": {
     "window": 30,
+    "windows_sens": [60, 90],
     "n_origins": 28,
     "n_polls": 86,
     "coverage_target": 0.923,
@@ -17,6 +18,7 @@
     "n_cov_polls": 80,
     "house_gain_lo": -0.226,
     "house_gain_hi": -0.01,
+    "house_gain_side": -1,
     "house_gain_named": true,
     "house_gain_terms_differ": true
   },
@@ -30,6 +32,7 @@
   "rules": {
     "entry_polls": 10,
     "entry_share": 2,
+    "cutoff_days": [7, 30, 60, 90],
     "exit_polls": 10,
     "house_min_polls": 5,
     "ewma_halflife": 14,
@@ -81,6 +84,7 @@
         "change4w": -1.56,
         "change4w_lo": -5.41,
         "change4w_hi": 2.03,
+        "change4w_side": 0,
         "p_up": 0.234,
         "p_threshold": 1
       },
@@ -93,6 +97,7 @@
         "change4w": 1.15,
         "change4w_lo": -0.43,
         "change4w_hi": 2.9,
+        "change4w_side": 0,
         "p_up": 0.886,
         "p_threshold": 1
       },
@@ -105,6 +110,7 @@
         "change4w": -0.57,
         "change4w_lo": -2.95,
         "change4w_hi": 1.48,
+        "change4w_side": 0,
         "p_up": 0.325,
         "p_threshold": 1
       },
@@ -117,6 +123,7 @@
         "change4w": 0.62,
         "change4w_lo": -0.85,
         "change4w_hi": 2.22,
+        "change4w_side": 0,
         "p_up": 0.766,
         "p_threshold": 1
       },
@@ -129,6 +136,7 @@
         "change4w": 0.01,
         "change4w_lo": -0.85,
         "change4w_hi": 0.76,
+        "change4w_side": 0,
         "p_up": 0.51,
         "p_threshold": 0.224
       },
@@ -141,7 +149,9 @@
         "change4w": 0.46,
         "change4w_lo": -0.63,
         "change4w_hi": 1.69,
-        "p_up": 0.771
+        "change4w_side": 0,
+        "p_up": 0.771,
+        "p_threshold": null
       },
       {
         "party": "SENS",
@@ -152,6 +162,7 @@
         "change4w": 0.15,
         "change4w_lo": -0.17,
         "change4w_hi": 0.55,
+        "change4w_side": 0,
         "p_up": 0.809,
         "p_threshold": 0
       },
@@ -164,6 +175,7 @@
         "change4w": -0.06,
         "change4w_lo": -0.64,
         "change4w_hi": 0.5,
+        "change4w_side": 0,
         "p_up": 0.426,
         "p_threshold": 0
       },
@@ -176,6 +188,7 @@
         "change4w": -0.1,
         "change4w_lo": -1.1,
         "change4w_hi": 0.67,
+        "change4w_side": 0,
         "p_up": 0.41,
         "p_threshold": 0
       }
@@ -187,7 +200,9 @@
         "diff": 9.74,
         "lo": 6.14,
         "hi": 13.28,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "AUR",
@@ -195,7 +210,9 @@
         "diff": 17.74,
         "lo": 14.17,
         "hi": 21.34,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "AUR",
@@ -203,7 +220,9 @@
         "diff": 23.62,
         "lo": 20.45,
         "hi": 26.9,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "AUR",
@@ -211,7 +230,9 @@
         "diff": 29.34,
         "lo": 26.51,
         "hi": 32.07,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "AUR",
@@ -219,7 +240,9 @@
         "diff": 31.13,
         "lo": 28.43,
         "hi": 33.72,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "AUR",
@@ -227,7 +250,9 @@
         "diff": 31.92,
         "lo": 29.21,
         "hi": 34.54,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "AUR",
@@ -235,7 +260,9 @@
         "diff": 32.49,
         "lo": 29.72,
         "hi": 35.2,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PSD",
@@ -243,7 +270,9 @@
         "diff": 8.01,
         "lo": 5.48,
         "hi": 10.74,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PSD",
@@ -251,7 +280,9 @@
         "diff": 13.92,
         "lo": 11.76,
         "hi": 16.15,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PSD",
@@ -259,7 +290,9 @@
         "diff": 19.61,
         "lo": 17.8,
         "hi": 21.48,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PSD",
@@ -267,7 +300,9 @@
         "diff": 21.36,
         "lo": 19.83,
         "hi": 23.05,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PSD",
@@ -275,7 +310,9 @@
         "diff": 22.19,
         "lo": 20.44,
         "hi": 23.97,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PSD",
@@ -283,7 +320,9 @@
         "diff": 22.79,
         "lo": 20.88,
         "hi": 24.73,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PNL",
@@ -291,7 +330,9 @@
         "diff": 5.92,
         "lo": 3.48,
         "hi": 8.25,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PNL",
@@ -299,7 +340,9 @@
         "diff": 11.6,
         "lo": 9.59,
         "hi": 13.61,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PNL",
@@ -307,7 +350,9 @@
         "diff": 13.36,
         "lo": 11.43,
         "hi": 15.23,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PNL",
@@ -315,7 +360,9 @@
         "diff": 14.17,
         "lo": 12.25,
         "hi": 16.07,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "PNL",
@@ -323,7 +370,9 @@
         "diff": 14.76,
         "lo": 12.74,
         "hi": 16.8,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "USR",
@@ -331,7 +380,9 @@
         "diff": 5.67,
         "lo": 4.08,
         "hi": 7.32,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "USR",
@@ -339,7 +390,9 @@
         "diff": 7.44,
         "lo": 6.01,
         "hi": 8.94,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "USR",
@@ -347,7 +400,9 @@
         "diff": 8.26,
         "lo": 6.77,
         "hi": 9.78,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "USR",
@@ -355,7 +410,9 @@
         "diff": 8.86,
         "lo": 7.19,
         "hi": 10.5,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "UDMR",
@@ -363,7 +420,9 @@
         "diff": 1.77,
         "lo": 0.77,
         "hi": 2.73,
-        "p_a_ahead": 0.998
+        "side": 1,
+        "p_a_ahead": 0.998,
+        "p_b_ahead": 0.002
       },
       {
         "a": "UDMR",
@@ -371,7 +430,9 @@
         "diff": 2.57,
         "lo": 1.53,
         "hi": 3.59,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "UDMR",
@@ -379,7 +440,9 @@
         "diff": 3.18,
         "lo": 1.94,
         "hi": 4.31,
-        "p_a_ahead": 1
+        "side": 1,
+        "p_a_ahead": 1,
+        "p_b_ahead": 0
       },
       {
         "a": "SENS",
@@ -387,7 +450,9 @@
         "diff": 0.81,
         "lo": 0.02,
         "hi": 1.6,
-        "p_a_ahead": 0.955
+        "side": 1,
+        "p_a_ahead": 0.955,
+        "p_b_ahead": 0.045
       },
       {
         "a": "SENS",
@@ -395,7 +460,9 @@
         "diff": 1.43,
         "lo": 0.37,
         "hi": 2.33,
-        "p_a_ahead": 0.986
+        "side": 1,
+        "p_a_ahead": 0.986,
+        "p_b_ahead": 0.014
       },
       {
         "a": "SOSRO",
@@ -403,7 +470,9 @@
         "diff": 0.61,
         "lo": -0.45,
         "hi": 1.58,
-        "p_a_ahead": 0.836
+        "side": 0,
+        "p_a_ahead": 0.836,
+        "p_b_ahead": 0.164
       }
     ],
     "seats": {
@@ -413,6 +482,8 @@
         "PMPFD": 8
       },
       "always_in": "UDMR",
+      "n_draws": 1000,
+      "n_draws_all": 4800,
       "chambers": {
         "CD": {
           "party": 312,

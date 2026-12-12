@@ -41,7 +41,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="/ropi/en/site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="/ropi/en/site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="/ropi/en/site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="/ropi/en/site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="/ropi/en/site_libs/bootstrap/bootstrap-b68ac8798f4e0c96293ce837456bd415.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -125,7 +125,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="/ropi/en/../ro/index.html"> 
+    <a class="nav-link lang-toggle" href="/ropi/ro/index.html" hreflang="ro" aria-label="Romanian version (RO)"> 
 <span class="menu-text">RO</span></a>
   </li>  
 </ul>
@@ -156,39 +156,11 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script>
 
-// Language switch: send the RO/EN navbar link to the same page in the other language.
+// The RO/EN link and the hreflang alternates are written into every page by build.R (Codex S43), so they
+
+// work without JavaScript; this script only aligns the footer, adds the "updated on" note and names the charts.
 
 (function () {
-
-  var page = location.pathname.split("/").pop() || "index.html";
-
-  document.querySelectorAll(".navbar a.nav-link").forEach(function (a) {
-
-    var t = a.textContent.trim();
-
-    if (t === "EN" || t === "RO") {
-
-      a.classList.add("lang-toggle");
-
-      a.setAttribute("hreflang", t.toLowerCase());
-
-      a.setAttribute("href", "../" + t.toLowerCase() + "/" + page + location.hash);
-
-    }
-
-  });
-
-  // hreflang: this page in both languages
-
-  ["ro", "en"].forEach(function (l) {
-
-    var link = document.createElement("link");
-
-    link.rel = "alternate"; link.hreflang = l; link.href = "../" + l + "/" + page;
-
-    document.head.appendChild(link);
-
-  });
 
   // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
 
@@ -252,7 +224,9 @@ ul.task-list li input[type="checkbox"] {
 
     document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
 
-      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+      // charts with a text alternative (chartBlock in ropi.js) are named by their title, not by the heading
+
+      if (s.getAttribute("aria-label") || s.getAttribute("aria-labelledby") || s.closest("[aria-label=tip]")) return;
 
       var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
 

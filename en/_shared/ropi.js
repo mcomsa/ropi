@@ -153,6 +153,61 @@ export function lcFirst(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
 
 const LOCALE = { ro: "ro-RO", en: "en-GB" };
 
+// One criterion for "the interval includes zero" (Codex S47): the side exported by export_data.R, computed there
+// on the unrounded bounds (1 above zero, -1 below, 0 includes zero); the same rule on the shown bounds otherwise.
+export function sideOf(r, key = "side", lo = "lo", hi = "hi") {
+  const s = r?.[key];
+  if (s === 0 || s === 1 || s === -1) return s;
+  return r[lo] > 0 ? 1 : r[hi] < 0 ? -1 : 0;
+}
+
+// Text alternative of a chart (Codex S45): a title and a description tied to the svg (aria-labelledby and
+// aria-describedby, hidden on screen), then "Chart data" in a collapsible block, with a table built from the
+// same rows as the chart, so it follows the selection. Whether the block is open is kept across redraws.
+const OPEN = {};
+let uid = 0;
+export function chartBlock(chart, { lang, id, title, desc, cols, rows, note }) {
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const wrap = el("div", "chart-block"), k = ++uid;
+  const t = el("p", "visually-hidden", title), d = el("p", "visually-hidden", desc);
+  t.id = `chart-title-${id}-${k}`; d.id = `chart-desc-${id}-${k}`;
+  const svg = chart.tagName?.toLowerCase() === "svg" ? chart : chart.querySelector?.("svg");
+  if (svg) {
+    svg.removeAttribute("aria-label");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-labelledby", t.id);
+    svg.setAttribute("aria-describedby", d.id);
+  }
+  wrap.append(t, d, chart);
+  if (!cols || !rows) return wrap;
+  const det = el("details", "more chart-data");
+  det.open = !!OPEN[id];
+  det.addEventListener("toggle", () => { OPEN[id] = det.open; });
+  det.append(el("summary", null, lang === "en" ? "Chart data" : "Datele graficului"));
+  const tw = el("div", "table-wrap"), tb = el("table", "table table-sm ropi-table chart-table");
+  const cap = el("caption", "visually-hidden", title);
+  const hr = el("tr");
+  cols.forEach(c => { const th = el("th", c.num ? "num" : null, c.label); th.scope = "col"; hr.append(th); });
+  const thead = el("thead"); thead.append(hr);
+  const tbody = el("tbody");
+  rows.forEach(r => {
+    const tr = el("tr");
+    r.forEach((v, i) => { const td = el(i === 0 ? "th" : "td", cols[i].num ? "num" : null, v ?? "–"); if (i === 0) td.scope = "row"; tr.append(td); });
+    tbody.append(tr);
+  });
+  tb.append(cap, thead, tbody); tw.append(tb); det.append(tw);
+  if (note) det.append(el("p", "chart-source", note));
+  wrap.append(det);
+  return wrap;
+}
+
+// A message in place of a chart, when there is nothing to draw (Codex S48).
+export function emptyState(text) {
+  const p = document.createElement("p"); p.className = "empty-state"; p.textContent = text; return p;
+}
+// Line patterns, so the lines differ by more than colour (Codex S45); assigned in the order of the parties shown.
+const DASH = [null, "9,4", "2,3", "12,4,2,4", "5,5", "1,3", "16,4", "6,2,2,2"];
+
 export function toDate(d) { return d instanceof Date ? d : new Date(String(d).slice(0, 10) + "T00:00:00Z"); }
 
 export function date(d, lang, opts = { day: "numeric", month: "long", year: "numeric" }) {
@@ -179,7 +234,7 @@ export function mode(m, lang) { return MODES[lang][m] ?? m ?? ""; }
 
 // Horizontal chart of the latest estimates: dot = median, bar = interval,
 // tick = result of the election that opened the term (none for a party that entered later).
-export function estimatesChart(Plot, rows, { lang, width, elLabel, tipLabel, interval = 90 }) {
+export function estimatesChart(Plot, rows, { lang, width, elLabel, tipLabel, interval = 90, title, id = "estimates" }) {
   const data = rows.map(r => ({ ...r, election: r.election ?? null, lab: label(r.party, lang), col: color(r.party) }));
   const order = data.map(d => d.lab);
   const narrow = width < 560, F = fs(narrow);
@@ -193,13 +248,17 @@ export function estimatesChart(Plot, rows, { lang, width, elLabel, tipLabel, int
   const rowH = 60, off = 19;
   const elec = data.filter(d => d.election != null);
   const halo = { stroke: "white", strokeWidth: 3, paintOrder: "stroke" };
-  return polishTips(Plot.plot({
+  const ro = lang === "ro";
+  const desc = (ro
+    ? `Puncte și bare orizontale pentru ${data.length} categorii: estimarea (mediana) și intervalul de credibilitate de ${interval}%${elec.length ? `; o linie verticală marchează rezultatul (${el})` : ""}. `
+    : `Dots and horizontal bars for ${data.length} categories: the estimate (median) and the ${interval}% credible interval${elec.length ? `; a vertical line marks the result (${el})` : ""}. `) +
+    data.map(d => `${d.lab} ${pct(d.median, lang)}% (${pct(d.lo, lang)}–${pct(d.hi, lang)})${d.election != null ? (ro ? `, rezultat ${pct(d.election, lang)}%` : `, result ${pct(d.election, lang)}%`) : ""}`).join("; ") + ".";
+  const svg = polishTips(Plot.plot({
     width, height: rowH * data.length + 56,
     marginLeft: Math.ceil(Math.max(...data.map(d => textW(d.lab, F.small)))) + 18, marginRight: narrow ? 22 : 28, marginTop: 10, marginBottom: 46,
     x: { label: T.x, labelAnchor: "left", labelOffset: 40, domain: [0, xmax + 2], grid: true, nice: true },
     y: { domain: order, label: null, tickSize: 0, padding: 0 },
     style: { fontSize: `${F.small}px` },
-    ariaLabel: T.x,
     marks: [
       Plot.ruleY(data, { y: "lab", x1: "lo", x2: "hi", stroke: "col", strokeWidth: 14, strokeOpacity: 0.22, strokeLinecap: "round" }),
       Plot.tickX(elec, { y: "lab", x: "election", stroke: "#1b2333", strokeWidth: 2, insetTop: rowH / 2 - 10, insetBottom: rowH / 2 - 10 }),
@@ -213,14 +272,25 @@ export function estimatesChart(Plot, rows, { lang, width, elLabel, tipLabel, int
       }))
     ]
   }), lang);
+  return chartBlock(svg, { lang, id, title: title ?? T.x, desc,
+    cols: [{ label: ro ? "Partid" : "Party" }, { label: `${T.est} (%)`, num: true }, { label: T.int, num: true },
+           ...(elec.length ? [{ label: `${el} (%)`, num: true }] : [])],
+    rows: data.map(d => [d.lab, pct(d.median, lang), `${pct(d.lo, lang)}–${pct(d.hi, lang)}`,
+                         ...(elec.length ? [d.election == null ? "–" : pct(d.election, lang)] : [])]) });
 }
 
 // Weekly estimates with bands; optional poll dots; one tooltip per date listing
 // every shown party. Works on copies: the rows are shared between cells.
-export function trendChart(Plot, d3, trends, polls, { lang, width, parties, showPolls, height = 440, bands = true, elections = [] }) {
+export function trendChart(Plot, d3, trends, polls, { lang, width, parties, showPolls, height = 440, bands = true, elections = [],
+                                                     interval = 90, title, id = "trend" }) {
   const t = trends.filter(d => parties.includes(d.party));
   const p = showPolls ? polls.filter(d => parties.includes(d.party)) : [];
+  const ro = lang === "ro";
+  if (!t.length) return emptyState(trends.length ? (ro ? "Alegeți cel puțin un partid." : "Choose at least one party.")
+                                                 : (ro ? "Nu sunt încă sondaje eligibile în legislatura selectată." : "There are no eligible polls yet in the selected term."));
   const narrow = width < 560, F = fs(narrow);
+  const shownP = parties.filter(q => t.some(d => d.party === q));
+  const dash = q => DASH[shownP.indexOf(q) % DASH.length];
   const last = d3.max(t, d => d.date);
   const byDate = d3.groups(t, d => +d.date).map(([k, rows]) => ({
     date: new Date(k),
@@ -243,7 +313,12 @@ export function trendChart(Plot, d3, trends, polls, { lang, width, parties, show
   ends.forEach((d, i) => { d.ly = i ? Math.max(d.median, ends[i - 1].ly + gap) : d.median; });
   const over = ends.length ? ends.at(-1).ly - (ymax - gap / 2) : 0;
   if (over > 0) ends.forEach(d => { d.ly -= over; });
-  return polishTips(Plot.plot({
+  const first = d3.min(t, d => d.date);
+  const endTxt = [...ends].reverse().map(d => `${label(d.party, lang)} ${pct(d.median, lang)}% (${pct(d.lo, lang)}–${pct(d.hi, lang)})`).join("; ");
+  const desc = ro
+    ? `Grafic cu linii: estimarea săptămânală pentru ${list(shownP.map(q => label(q, lang)), lang)}, de la ${date(first, lang)} la ${date(last, lang)}, cu banda intervalului de credibilitate de ${interval}%${p.length ? ` și ${nr(new Set(p.map(d => d.poll_id)).size, "sondaje")} ca puncte` : ""}; liniile diferă prin culoare și prin model (continuă, întreruptă, punctată). La ${date(last, lang)}: ${endTxt}.`
+    : `Line chart: the weekly estimate for ${list(shownP.map(q => label(q, lang)), lang)}, from ${date(first, lang)} to ${date(last, lang)}, with the band of the ${interval}% credible interval${p.length ? ` and ${new Set(p.map(d => d.poll_id)).size} polls as dots` : ""}; the lines differ in colour and pattern (solid, dashed, dotted). On ${date(last, lang)}: ${endTxt}.`;
+  const svg = polishTips(Plot.plot({
     width, height: h,
     marginRight: Math.ceil(Math.max(30, ...ends.map(d => textW(label(d.party, lang), F.small, 700)))) + 14, marginLeft: 38, marginTop: 16,
     x: { type: "utc", tickFormat: fmtTick, ticks: tickVals, label: null },
@@ -254,7 +329,9 @@ export function trendChart(Plot, d3, trends, polls, { lang, width, parties, show
       Plot.text(elections, { x: "date", text: "label", frameAnchor: "top", dy: 2, dx: 4, textAnchor: "start", fill: "#5b6475" }),
       bands ? Plot.areaY(t, { x: "date", y1: "lo", y2: "hi", z: d => `${d.party}-${d.term}`, fill: d => color(d.party), fillOpacity: 0.14, curve: "monotone-x" }) : null,
       Plot.dot(p, { x: "date", y: "share", fill: d => color(d.party), r: narrow ? 1.8 : 2.4, fillOpacity: 0.5 }),
-      Plot.lineY(t, { x: "date", y: "median", z: d => `${d.party}-${d.term}`, stroke: d => color(d.party), strokeWidth: 2.4, curve: "monotone-x" }),
+      // one mark per party: Plot takes the dash pattern as a constant, not as a channel
+      ...shownP.map(q => Plot.lineY(t.filter(d => d.party === q), { x: "date", y: "median", z: d => `${d.party}-${d.term}`, stroke: color(q),
+                                                                    strokeWidth: 2.4, strokeDasharray: dash(q), curve: "monotone-x" })),
       Plot.text(ends, { x: "date", y: "ly", text: d => label(d.party, lang), fill: d => textColor(d.party), dx: 6, textAnchor: "start", fontWeight: 700,
                          stroke: "white", strokeWidth: 3, paintOrder: "stroke" }),
       Plot.ruleX(byDate, Plot.pointerX({ x: "date", stroke: "#8a93a6", strokeDasharray: "3,3" })),
@@ -265,6 +342,13 @@ export function trendChart(Plot, d3, trends, polls, { lang, width, parties, show
       }))
     ].filter(Boolean)
   }), lang);
+  // chart data: one row per date (the latest first), one column per party: estimate (interval)
+  const rows = [...byDate].sort((a, b) => b.date - a.date).map(g => [date(g.date, lang, { day: "numeric", month: "short", year: "numeric" }),
+    ...shownP.map(q => { const r = g.rows.find(x => x.party === q); return r ? `${pct(r.median, lang)} (${pct(r.lo, lang)}–${pct(r.hi, lang)})` : "–"; })]);
+  return chartBlock(svg, { lang, id, title: title ?? (ro ? "Evoluția intenției de vot" : "Vote intention over time"), desc,
+    cols: [{ label: ro ? "Data" : "Date" }, ...shownP.map(q => ({ label: label(q, lang), num: true }))], rows,
+    note: ro ? `Estimarea (mediana) și, în paranteză, intervalul de credibilitate de ${interval}%, în procente, o dată pe săptămână. Sondajele sunt în fișierul polls.csv (pagina Date).`
+             : `The estimate (median) and, in brackets, the ${interval}% credible interval, in per cent, once a week. The polls are in the file polls.csv (Data page).` });
 }
 
 // Table of the latest polls: one row per poll, one column per party (in `parties` order).

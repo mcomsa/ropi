@@ -1,5 +1,5 @@
 // ROPI site: charts for the evaluation and house-effects pages.
-import { color, label, pct, signed, fs, textW, polishTips } from "./ropi.js";
+import { color, label, pct, signed, fs, textW, polishTips, sideOf, chartBlock } from "./ropi.js";
 
 export const METHODS = {
   model:             { ro: "ROPI",                                    en: "ROPI" },
@@ -29,12 +29,16 @@ const d3range = (a, b, s) => Array.from({ length: Math.floor((b - a) / s) + 1 },
 const ACCENT = "#c8102e", GREY = "#9aa3b2", GREY_TEXT = "#6b7385", GREEN = "#1b7f5b";
 
 // Mean absolute error of the tracker and the benchmarks at one election (bars).
-export function maeChart(Plot, rows, { lang, width, ewma }) {
+export function maeChart(Plot, rows, { lang, width, ewma, title, id = "mae" }) {
   const data = rows.map(r => ({ ...r, lab: method(r.estimator, lang, ewma), own: r.estimator === "model" }))
                    .sort((a, b) => a.mae - b.mae);
   const narrow = width < 560, F = fs(narrow);
+  const ro = lang === "ro", E = ro ? "Eroarea absolută medie" : "Mean absolute error";
+  const desc = (ro ? `Bare orizontale: eroarea absolută medie a ${data.length} metode, în puncte procentuale, de la cea mai mică la cea mai mare; ROPI e bara roșie. `
+                   : `Horizontal bars: the mean absolute error of ${data.length} methods, in percentage points, from the smallest to the largest; ROPI is the red bar. `) +
+    data.map(d => `${d.lab} ${pct(d.mae, lang, 2)}`).join("; ") + ".";
   // on a narrow screen the method names go above the bars, so they are not cut
-  return polishTips(Plot.plot({
+  const svg = polishTips(Plot.plot({
     width, height: (narrow ? 66 : 34) * data.length + 66, marginBottom: 46, marginLeft: narrow ? 14 : labelMargin(data.map(d => d.lab), F.small), marginRight: 56,
     marginTop: narrow ? 40 : 20,
     x: { label: narrow ? (lang === "ro" ? "Eroarea absolută medie (pp)" : "Mean absolute error (pp)")
@@ -55,12 +59,15 @@ export function maeChart(Plot, rows, { lang, width, ewma }) {
         title: d => `${d.lab}\n${lang === "ro" ? "Eroarea absolută medie" : "Mean absolute error"}: ${pct(d.mae, lang, 2)} ${lang === "ro" ? "puncte procentuale" : "percentage points"}` }))
     ].filter(Boolean)
   }), lang);
+  return chartBlock(svg, { lang, id, title: title ?? E, desc,
+    cols: [{ label: ro ? "Metoda" : "Method" }, { label: `${E} (pp)`, num: true }],
+    rows: data.map(d => [d.lab, pct(d.mae, lang, 2)]) });
 }
 
 // Paired difference tracker − benchmark (negative = tracker better), 90% bootstrap interval.
-export function diffChart(Plot, rows, { lang, width, ewma }) {
+export function diffChart(Plot, rows, { lang, width, ewma, interval = 90, title, id = "diff" }) {
   const data = rows.map(r => ({ ...r, lab: method(r.benchmark, lang, ewma),
-      verdict: r.hi < 0 ? "better" : r.lo > 0 ? "worse" : "same" }))
+      verdict: ({ "-1": "better", "1": "worse", "0": "same" })[sideOf(r)] }))
     .sort((a, b) => a.mean_diff - b.mean_diff);
   const col = { better: GREEN, worse: ACCENT, same: GREY_TEXT };
   const V = lang === "ro"
@@ -69,7 +76,11 @@ export function diffChart(Plot, rows, { lang, width, ewma }) {
   const narrow = width < 560, F = fs(narrow);
   const ext = Math.max(...data.map(d => Math.max(Math.abs(d.lo), Math.abs(d.hi)))) * 1.1;
   const vW = Math.ceil(Math.max(...Object.values(V).map(v => textW(v, F.small, 600)))) + 12;
-  return polishTips(Plot.plot({
+  const ro = lang === "ro", D = ro ? "Diferența erorilor (pp)" : "Difference in errors (pp)";
+  const desc = (ro ? `Puncte cu bare orizontale: diferența dintre eroarea ROPI și eroarea fiecăruia dintre cele ${data.length} repere, cu intervalul de ${interval}%; o valoare negativă înseamnă că ROPI e mai aproape. `
+                   : `Dots with horizontal bars: the difference between the error of ROPI and that of each of the ${data.length} benchmarks, with the ${interval}% interval; a negative value means ROPI is closer. `) +
+    data.map(d => `${d.lab}: ${pct(d.mean_diff, lang, 3)} (${pct(d.lo, lang, 3)} … ${pct(d.hi, lang, 3)}), ${V[d.verdict].slice(2)}`).join("; ") + ".";
+  const svg = polishTips(Plot.plot({
     width, height: (narrow ? 74 : 38) * data.length + 72, marginBottom: 46, marginLeft: narrow ? 14 : labelMargin(data.map(d => d.lab), F.small), marginRight: narrow ? 8 : vW + 8,
     marginTop: narrow ? 40 : 20,
     x: { domain: [-ext, ext], grid: true, labelAnchor: "center", labelOffset: 40, tickFormat: d => pct(d, lang, 1),
@@ -92,14 +103,18 @@ ${V[d.verdict]}
 ${lang === "ro" ? "Diferența erorilor (pp)" : "Difference in errors (pp)"}: ${pct(d.mean_diff, lang, 3)} (${pct(d.lo, lang, 3)} … ${pct(d.hi, lang, 3)})` }))
     ].filter(Boolean)
   }), lang);
+  return chartBlock(svg, { lang, id, title: title ?? D, desc,
+    cols: [{ label: ro ? "Reperul" : "Benchmark" }, { label: D, num: true }, { label: ro ? `Interval de ${interval}%` : `${interval}% interval`, num: true },
+           { label: ro ? "Verdict" : "Verdict" }],
+    rows: data.map(d => [d.lab, pct(d.mean_diff, lang, 3), `${pct(d.lo, lang, 3)} … ${pct(d.hi, lang, 3)}`, V[d.verdict].slice(2)]) });
 }
 
 // House effects of the firms for one party (pp), 90% interval.
-export function houseChart(Plot, rows, { lang, width, party }) {
+export function houseChart(Plot, rows, { lang, width, party, interval = 90, title, id = "house" }) {
   const other = lang === "ro" ? "Alte institute" : "Other pollsters";
   const data = rows.filter(d => d.party === party)
     .map(d => ({ ...d, lab: d.company === "Other" ? other : d.company,
-                 verdict: d.lo > 0 ? "up" : d.hi < 0 ? "down" : "same" }))
+                 verdict: ({ "1": "up", "-1": "down", "0": "same" })[sideOf(d)] }))
     .sort((a, b) => b.median - a.median);
   const c = color(party);
   const ext = Math.max(2, ...data.map(d => Math.max(Math.abs(d.lo), Math.abs(d.hi)))) * 1.1;
@@ -113,7 +128,11 @@ export function houseChart(Plot, rows, { lang, width, party }) {
   const VH = lang === "ro"
     ? { up: "dă mai mult decât media", down: "dă mai puțin decât media", same: "nu se distinge de medie" }
     : { up: "gives more than the average", down: "gives less than the average", same: "not distinguishable from the average" };
-  return polishTips(Plot.plot({
+  const ro = lang === "ro", EF = ro ? "Efectul de institut (pp)" : "House effect (pp)";
+  const desc = (ro ? `Puncte cu bare orizontale: efectul de institut pentru ${label(party, lang)}, la ${data.length} institute sau grupuri de institute, în puncte procentuale față de media institutelor, cu intervalul de credibilitate de ${interval}%. `
+                   : `Dots with horizontal bars: the house effect for ${label(party, lang)} of ${data.length} pollsters or groups of pollsters, in percentage points from the average of the pollsters, with the ${interval}% credible interval. `) +
+    data.map(d => `${d.lab} ${signed(d.median, lang)} (${signed(d.lo, lang)} … ${signed(d.hi, lang)}), ${VH[d.verdict]}`).join("; ") + ".";
+  const svg = polishTips(Plot.plot({
     width, height: 52 * data.length + 72, marginBottom: 46, marginLeft: Math.ceil(Math.max(...data.map(d => textW(d.lab, F.small)))) + 14, marginRight: countW,
     x: { domain: [-ext, ext], grid: true, labelAnchor: "center", labelOffset: 40, ticks,
          label: lang === "ro" ? (narrow ? "← mai puțin · puncte · mai mult →" : "← dă mai puțin · puncte procentuale · dă mai mult →")
@@ -135,4 +154,8 @@ export function houseChart(Plot, rows, { lang, width, party }) {
         title: d => `${d.lab} · ${label(party, lang)}\n${signed(d.median, lang)} (${signed(d.lo, lang)} … ${signed(d.hi, lang)})\n${VH[d.verdict]}\n${d.polls} ${P}` }))
     ]
   }), lang);
+  return chartBlock(svg, { lang, id, title: title ?? `${EF} · ${label(party, lang)}`, desc,
+    cols: [{ label: ro ? "Institutul" : "Pollster" }, { label: EF, num: true }, { label: ro ? `Interval de ${interval}%` : `${interval}% interval`, num: true },
+           { label: ro ? "Verdict" : "Verdict" }, { label: ro ? "Sondaje" : "Polls", num: true }],
+    rows: data.map(d => [d.lab, signed(d.median, lang), `${signed(d.lo, lang)} … ${signed(d.hi, lang)}`, VH[d.verdict], String(d.polls)]) });
 }

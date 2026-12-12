@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b68ac8798f4e0c96293ce837456bd415.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -110,6 +110,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ro" href="https://mcomsa.github.io/ropi/ro/about.html">
+<link rel="alternate" hreflang="en" href="https://mcomsa.github.io/ropi/en/about.html">
+<link rel="alternate" hreflang="x-default" href="https://mcomsa.github.io/ropi/en/about.html">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -163,7 +166,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./../en/index.html"> 
+    <a class="nav-link lang-toggle" href="../en/about.html" hreflang="en" aria-label="Versiunea în engleză (EN)"> 
 <span class="menu-text">EN</span></a>
   </li>  
 </ul>
@@ -256,7 +259,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="întrebări-frecvente" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="întrebări-frecvente">Întrebări frecvente</h2>
 <p><strong>De ce diferă ROPI de ultimul sondaj publicat?</strong> ROPI combină toate sondajele publicate, ține cont de vechimea lor și scoate diferențele sistematice dintre institutele de sondare. Un singur sondaj se poate abate de la celelalte din întâmplare sau pentru că institutul dă constant mai mult ori mai puțin unui partid.</p>
-<p><strong>Este o prognoză a alegerilor?</strong> Nu. ROPI arată ce spun sondajele publicate până la data ultimei estimări. Intervalele descriu incertitudinea despre nivelul pe care l-ar măsura institutul mediu, nu despre rezultatul votului. La alegerile din 2020 și 2024 au cuprins rezultatul mult mai rar decât în 90% din cazuri (pagina <a href="./evaluation.html">Evaluare</a>).</p>
+<p><strong>Este o prognoză a alegerilor?</strong> Nu. ROPI arată ce spun sondajele publicate până la data ultimei estimări. Intervalele descriu incertitudinea despre nivelul pe care l-ar măsura institutul mediu, nu despre rezultatul votului. La alegerile din 2020 și 2024 au cuprins rezultatul mult mai rar decât în <span><span id="ojs-element-id-1"></span>%</span> din cazuri (pagina <a href="./evaluation.html">Evaluare</a>).</p>
 <p><strong>Cât de des se actualizează?</strong> Manual, după ce apar sondaje noi; nu există un calendar fix. Data registrului de sondaje e în subsolul fiecărei pagini, iar data ultimei estimări, pe prima pagină și pe pagina <a href="./data.html">Date</a>.</p>
 <p><strong>De ce un partid apare la „Alții”?</strong> La începutul fiecărei legislaturi sunt urmărite separat doar partidele intrate în Parlament. Un partid nou primește serie proprie după ce apare destul de des în sondaje, cu o susținere medie peste un prag. Regulile sunt pe pagina <a href="./method.html">Metodă</a>.</p>
 <p><strong>De ce se schimbă și estimările din săptămânile trecute?</strong> Modelul folosește toate sondajele, inclusiv pe cele de după o anumită zi, ca să estimeze nivelul din acea zi. Un sondaj nou poate deci revizui ușor și estimările recente.</p>
@@ -267,44 +270,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Mulțumesc lui Tom Louwerse și lui Stefan Müller. ROPI se bazează pe munca lor la Irish Polling Indicator, deși varianta folosită aici diferă parțial de a lor, așa cum se arată mai sus și în articolul care prezintă ROPI. Modelul irlandez e descris în Louwerse, T. (2016). Improving opinion poll reporting: the Irish Polling Indicator. <em>Irish Political Studies</em>, 31(4), 541–566. <a href="https://doi.org/10.1080/07907184.2016.1213719">doi:10.1080/07907184.2016.1213719</a></p>
 
 
+<div class="ojs-auto-generated hidden">
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7bWV0YS5pbnRlcnZhbH08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTEifV19
+</script>
+</div>
 </section>
 
 </main> <!-- /main -->
 <script>
 
-// Language switch: send the RO/EN navbar link to the same page in the other language.
+// The RO/EN link and the hreflang alternates are written into every page by build.R (Codex S43), so they
+
+// work without JavaScript; this script only aligns the footer, adds the "updated on" note and names the charts.
 
 (function () {
-
-  var page = location.pathname.split("/").pop() || "index.html";
-
-  document.querySelectorAll(".navbar a.nav-link").forEach(function (a) {
-
-    var t = a.textContent.trim();
-
-    if (t === "EN" || t === "RO") {
-
-      a.classList.add("lang-toggle");
-
-      a.setAttribute("hreflang", t.toLowerCase());
-
-      a.setAttribute("href", "../" + t.toLowerCase() + "/" + page + location.hash);
-
-    }
-
-  });
-
-  // hreflang: this page in both languages
-
-  ["ro", "en"].forEach(function (l) {
-
-    var link = document.createElement("link");
-
-    link.rel = "alternate"; link.hreflang = l; link.href = "../" + l + "/" + page;
-
-    document.head.appendChild(link);
-
-  });
 
   // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
 
@@ -368,7 +348,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
     document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
 
-      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+      // charts with a text alternative (chartBlock in ropi.js) are named by their title, not by the heading
+
+      if (s.getAttribute("aria-label") || s.getAttribute("aria-labelledby") || s.closest("[aria-label=tip]")) return;
 
       var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
 

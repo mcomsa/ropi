@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b68ac8798f4e0c96293ce837456bd415.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -110,6 +110,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ro" href="https://mcomsa.github.io/ropi/ro/data.html">
+<link rel="alternate" hreflang="en" href="https://mcomsa.github.io/ropi/en/data.html">
+<link rel="alternate" hreflang="x-default" href="https://mcomsa.github.io/ropi/en/data.html">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -163,7 +166,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./../ro/index.html"> 
+    <a class="nav-link lang-toggle" href="../ro/data.html" hreflang="ro" aria-label="Romanian version (RO)"> 
 <span class="menu-text">RO</span></a>
   </li>  
 </ul>
@@ -220,7 +223,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="24" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 23;"><span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;Poll register updated on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest estimate: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">date</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Site built on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="24" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 23;"><span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;Poll register updated on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">filter</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">last_poll</span>)<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest estimate: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">date</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Site built on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="expression">
 
@@ -231,19 +234,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="ropi-h" data-anchor-id="files">Files</h2>
 <div class="files">
 <ul>
-<li><a href="_shared/data/trends.csv"><code>trends.csv</code></a> <span class="desc">ROPI’s estimates, once a week, for each term and party. Columns: <code>term</code> (year of the election that opens the term), <code>date</code>, <code>party</code>, <code>median</code>, <code>lo</code> and <code>hi</code> (bounds of the 90% interval). On the first date of each term, the rows give the result of the election that opens it.</span></li>
+<li><a href="_shared/data/trends.csv"><code>trends.csv</code></a> <span class="desc">ROPI’s estimates, once a week, for each term and party. Columns: <code>term</code> (year of the election that opens the term), <code>date</code>, <code>party</code>, <code>median</code>, <code>lo</code> and <code>hi</code> (bounds of the <span><span id="ojs-element-id-1"></span>%</span> credible interval). On the first date of each term, the rows give the result of the election that opens it.</span></li>
 <li><a href="_shared/data/polls.csv"><code>polls.csv</code></a> <span class="desc">The polls used by the model, one row per poll and party. Columns: <code>poll_id</code>, <code>term</code>, <code>date</code> (midpoint of fieldwork), <code>fieldstart</code> and <code>fieldend</code> (start and end of fieldwork), <code>pubdate</code> (publication date, where known; missing for many polls and used neither in the model nor in the evaluation), <code>firm</code> (pollster; “Unknown” when not known), <code>company</code> (group used by the model; “Other” groups the pollsters with few polls), <code>n</code> (published sample), <code>mode</code> (<code>cati</code> phone, <code>f2f</code> face to face, <code>online</code>, <code>rdr</code> random-digit phone, <code>online+cati</code>), <code>party</code>, <code>share</code> (published share, of valid answers, as it enters the model; for OTHER, the remainder to 100 when the poll reports every separately tracked party; otherwise missing). Before a party gets its own series, its share is included in OTHER. The shares of a poll do not always add up to 100, because some pollsters do not publish every party.</span></li>
-<li><a href="_shared/data/house_effects.csv"><code>house_effects.csv</code></a> <span class="desc">House effects, by term, pollster and party. Columns: <code>term</code>, <code>company</code> (“Other” groups the pollsters with few polls and the polls with no identified pollster), <code>party</code>, <code>polls</code> (number of polls), <code>median</code>, <code>lo</code>, <code>hi</code> (in percentage points).</span></li>
-<li><a href="_shared/data/seats_draws.csv"><code>seats_draws.csv</code></a> <span class="desc">The seats calculated for 1,000 model draws at the latest estimate (Seats page). Columns: <code>draw</code>, <code>chamber</code> (<code>CD</code> Chamber of Deputies, <code>S</code> Senate) and one column per party. The summaries, with the allocation rule, are in <code>meta.json</code>, under <code>current.seats</code>.</span></li>
+<li><a href="_shared/data/house_effects.csv"><code>house_effects.csv</code></a> <span class="desc">House effects, by term, pollster and party. Columns: <code>term</code>, <code>company</code> (“Other” groups the pollsters with few polls and the polls with no identified pollster), <code>party</code>, <code>polls</code> (number of polls), <code>median</code>, <code>lo</code>, <code>hi</code> (in percentage points), <code>side</code> (1 when the interval is above zero, −1 when below zero, 0 when it includes zero; computed from the unrounded bounds).</span></li>
+<li><a href="_shared/data/seats_draws.csv"><code>seats_draws.csv</code></a> <span class="desc">The seats calculated for <span><span id="ojs-element-id-2"></span></span> model draws at the latest estimate (Seats page). Columns: <code>draw</code>, <code>chamber</code> (<code>CD</code> Chamber of Deputies, <code>S</code> Senate) and one column per party. The summaries, with the allocation rule, are in <code>meta.json</code>, under <code>current.seats</code>.</span></li>
 <li><a href="_shared/data/seats_validation.csv"><code>seats_validation.csv</code></a> <span class="desc">The check of the allocation rule on the 2016, 2020 and 2024 elections. Columns: <code>year</code>, <code>chamber</code>, <code>party</code>, <code>actual</code> (seats won), <code>pred</code> (seats calculated from the shares over votes cast in Romania), <code>err</code> (calculated minus won).</span></li>
-<li><a href="_shared/data/eval_election.csv"><code>eval_election.csv</code></a> <span class="desc">Comparison with the 2020 and 2024 election results. Columns: <code>election</code>, <code>estimator</code> (method), <code>n_parties</code> (number of evaluated categories, OTHER included), <code>mae</code> (mean absolute error), <code>coverage90</code> (proportion of categories whose result lies in the 90% interval; ROPI only).</span></li>
+<li><a href="_shared/data/eval_election.csv"><code>eval_election.csv</code></a> <span class="desc">Comparison with the 2020 and 2024 election results. Columns: <code>election</code>, <code>estimator</code> (method), <code>n_parties</code> (number of evaluated categories, OTHER included), <code>mae</code> (mean absolute error), <code>rank</code> (the method’s rank by the unrounded error), <code>coverage90</code> (proportion of categories whose result lies in the <span><span id="ojs-element-id-3"></span>%</span> credible interval; ROPI only).</span></li>
 <li><a href="_shared/data/eval_party.csv"><code>eval_party.csv</code></a> <span class="desc">The same comparison, by party. Columns: <code>election</code>, <code>party</code>, <code>est</code>, <code>lo</code>, <code>hi</code>, <code>result</code>, <code>err</code> (estimate minus result), <code>covered</code> (TRUE when the result lies in the interval).</span></li>
-<li><a href="_shared/data/validation_mae.csv"><code>validation_mae.csv</code></a> and <a href="_shared/data/validation_diff.csv"><code>validation_diff.csv</code></a> <span class="desc">Validation on later polls (by fieldwork date; 30-day window). <code>validation_mae.csv</code>: <code>method</code> and <code>mae</code> (mean absolute error). <code>validation_diff.csv</code>: <code>method</code> (the ROPI variant: <code>model</code> or <code>model_house_avail</code>), <code>benchmark</code>, <code>mean_diff</code> (the variant’s error minus the benchmark’s error: a negative value means the variant is closer), <code>lo</code>, <code>hi</code> (90% bootstrap interval), <code>share_better</code> (proportion of polls for which the variant has a lower error).</span></li>
-<li><a href="_shared/data/meta.json"><code>meta.json</code></a> <span class="desc">Build dates, number of polls per term (<code>first_poll</code> and <code>last_poll</code> are the days fieldwork ended), the modelled pollster groups (<code>firms</code>), latest estimate. For the current term: change over four weeks (<code>change4w</code>, with its 90% interval), probability of an increase (<code>p_up</code>), probability that the estimate reaches 5% nationally (<code>p_threshold</code>) and the differences between pairs of parties (<code>pairs</code>, with <code>p_a_ahead</code>), all computed from the model’s posterior draws.</span></li>
+<li><a href="_shared/data/validation_mae.csv"><code>validation_mae.csv</code></a> and <a href="_shared/data/validation_diff.csv"><code>validation_diff.csv</code></a> <span class="desc">Validation on later polls (by fieldwork date; <span><span id="ojs-element-id-4"></span>-day</span> window). <code>validation_mae.csv</code>: <code>method</code> and <code>mae</code> (mean absolute error). <code>validation_diff.csv</code>: <code>method</code> (the ROPI variant: <code>model</code> or <code>model_house_avail</code>), <code>benchmark</code>, <code>mean_diff</code> (the variant’s error minus the benchmark’s error: a negative value means the variant is closer), <code>lo</code>, <code>hi</code> (bootstrap interval of <span><span id="ojs-element-id-5"></span>%),</span> <code>side</code> (as for the house effects), <code>share_better</code> (proportion of polls for which the variant has a lower error).</span></li>
+<li><a href="_shared/data/meta.json"><code>meta.json</code></a> <span class="desc">Build dates, number of polls per term (<code>first_poll</code> and <code>last_poll</code> are the days fieldwork ended), the modelled pollster groups (<code>firms</code>), latest estimate. For the current term: change over four weeks (<code>change4w</code>, with its <span><span id="ojs-element-id-6"></span>%</span> credible interval), probability of an increase (<code>p_up</code>), probability that the estimate reaches <span><span id="ojs-element-id-7"></span>%</span> nationally (<code>p_threshold</code>) and the differences between pairs of parties (<code>pairs</code>, with <code>p_a_ahead</code> and <code>p_b_ahead</code>, the probabilities that the first and the second party, respectively, are ahead), all computed from the model’s posterior draws.</span></li>
 </ul>
 </div>
-<p>Party codes: PSD, PNL, USR (in 2016–2020, with PLUS from <span><span id="ojs-element-id-1"></span>),</span> AUR, UDMR, PMP (in 2020–2024, with Force of the Right added), ALDE (Alliance of Liberals and Democrats, 2016–2020, until its merger with PRO Romania), PLUS (Freedom, Unity and Solidarity Party, 2016–2020, until its merger with USR), PRORO (PRO Romania; in 2016–2020, with ALDE from <span><span id="ojs-element-id-2"></span>),</span> PUSL (Social Liberal Humanist Party), SOSRO (S.O.S. Romania), REPER (Renewing Romania’s European Project), POT (Party of Young People), SENS (Health, Education, Nature, Sustainability Party). In the evaluation files, USRPLUS (USR PLUS Alliance, 2020) and PMPFD (PMP–FD, 2024) are the election results of USR and PMP. OTHER groups the remaining parties. The list of tracked parties differs from one term to another (see the <a href="./method.html">Method</a> page).</p>
-<p>Method codes: <code>model</code> (the ROPI estimate), <code>model_house_avail</code> (ROPI adjusted for the house effect: the house effect of the poll’s pollster is added, where it has enough polls), <code>last_poll</code> (last poll), <code>last3</code> (mean of the last three polls), <code>mean30</code> and <code>mean60</code> (30- and 60-day means), <code>wmean30</code> (30-day mean weighted by valid answers), <code>firm_last60</code> (mean of each pollster’s last poll in 60 days), <code>mean60_firm</code> (60-day mean plus the pollster’s offset), <code>firm_persist</code> (latest share reported for the party by the same pollster; the mean of the pollsters’ latest shares where there is none), <code>loess</code> (local regression), <code>ewma</code> (exponentially weighted mean, <span><span id="ojs-element-id-3"></span>-day</span> half-life).</p>
+<p>Party codes: PSD, PNL, USR (in 2016–2020, with PLUS from <span><span id="ojs-element-id-8"></span>),</span> AUR, UDMR, PMP (in 2020–2024, with Force of the Right added), ALDE (Alliance of Liberals and Democrats, 2016–2020, until its merger with PRO Romania), PLUS (Freedom, Unity and Solidarity Party, 2016–2020, until its merger with USR), PRORO (PRO Romania; in 2016–2020, with ALDE from <span><span id="ojs-element-id-9"></span>),</span> PUSL (Social Liberal Humanist Party), SOSRO (S.O.S. Romania), REPER (Renewing Romania’s European Project), POT (Party of Young People), SENS (Health, Education, Nature, Sustainability Party). In the evaluation files, USRPLUS (USR PLUS Alliance, 2020) and PMPFD (PMP–FD, 2024) are the election results of USR and PMP. OTHER groups the remaining parties. The list of tracked parties differs from one term to another (see the <a href="./method.html">Method</a> page).</p>
+<p>Method codes: <code>model</code> (the ROPI estimate), <code>model_house_avail</code> (ROPI adjusted for the house effect: the house effect of the poll’s pollster is added, where it has enough polls), <code>last_poll</code> (last poll), <code>last3</code> (mean of the last three polls), <code>mean30</code> and <code>mean60</code> (30- and 60-day means), <code>wmean30</code> (30-day mean weighted by valid answers), <code>firm_last60</code> (mean of each pollster’s last poll in 60 days), <code>mean60_firm</code> (60-day mean plus the pollster’s offset), <code>firm_persist</code> (latest share reported for the party by the same pollster; the mean of the pollsters’ latest shares where there is none), <code>loess</code> (local regression), <code>ewma</code> (exponentially weighted mean, <span><span id="ojs-element-id-10"></span>-day</span> half-life).</p>
 </section>
 <section id="updates-and-versions" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="updates-and-versions">Updates and versions</h2>
@@ -276,7 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="ojs-auto-generated hidden">
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7ZmRhdGUobWV0YS5ydWxlcy5tZXJnZV9wbHVzLCBMKX08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTEifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke2ZkYXRlKG1ldGEucnVsZXMubWVyZ2VfYWxkZSwgTCl9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0yIn0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHttZXRhLnJ1bGVzLmV3bWFfaGFsZmxpZmV9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0zIn1dfQ==
+eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7bWV0YS5pbnRlcnZhbH08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTEifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke21ldGEuY3VycmVudC5zZWF0cy5uX2RyYXdzLnRvTG9jYWxlU3RyaW5nKFwiZW4tR0JcIil9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0yIn0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHttZXRhLmludGVydmFsfTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtMyJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7bWV0YS52YWxpZGF0aW9uLndpbmRvd308L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTQifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke21ldGEuaW50ZXJ2YWx9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC01In0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHttZXRhLmludGVydmFsfTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtNiJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7bWV0YS5jdXJyZW50LnRocmVzaG9sZH08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTcifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke2ZkYXRlKG1ldGEucnVsZXMubWVyZ2VfcGx1cywgTCl9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC04In0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHtmZGF0ZShtZXRhLnJ1bGVzLm1lcmdlX2FsZGUsIEwpfTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtOSJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7bWV0YS5ydWxlcy5ld21hX2hhbGZsaWZlfTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtMTAifV19
 </script>
 </div>
 </section>
@@ -284,39 +287,11 @@ eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNv
 </main> <!-- /main -->
 <script>
 
-// Language switch: send the RO/EN navbar link to the same page in the other language.
+// The RO/EN link and the hreflang alternates are written into every page by build.R (Codex S43), so they
+
+// work without JavaScript; this script only aligns the footer, adds the "updated on" note and names the charts.
 
 (function () {
-
-  var page = location.pathname.split("/").pop() || "index.html";
-
-  document.querySelectorAll(".navbar a.nav-link").forEach(function (a) {
-
-    var t = a.textContent.trim();
-
-    if (t === "EN" || t === "RO") {
-
-      a.classList.add("lang-toggle");
-
-      a.setAttribute("hreflang", t.toLowerCase());
-
-      a.setAttribute("href", "../" + t.toLowerCase() + "/" + page + location.hash);
-
-    }
-
-  });
-
-  // hreflang: this page in both languages
-
-  ["ro", "en"].forEach(function (l) {
-
-    var link = document.createElement("link");
-
-    link.rel = "alternate"; link.hreflang = l; link.href = "../" + l + "/" + page;
-
-    document.head.appendChild(link);
-
-  });
 
   // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
 
@@ -380,7 +355,9 @@ eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNv
 
     document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
 
-      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+      // charts with a text alternative (chartBlock in ropi.js) are named by their title, not by the heading
+
+      if (s.getAttribute("aria-label") || s.getAttribute("aria-labelledby") || s.closest("[aria-label=tip]")) return;
 
       var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
 
@@ -399,7 +376,7 @@ eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNv
 </script>
 
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZX0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcclxuTCA9IFwiZW5cIlxyXG5tZXRhID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvbWV0YS5qc29uXCIpLmpzb24oKVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxkaXYgY2xhc3M9XCJtZXRhLXJvd1wiPjxzcGFuPlBvbGwgcmVnaXN0ZXIgdXBkYXRlZCBvbiA8Yj4ke2ZkYXRlKG1ldGEuZGF0YV9kYXksIEwpfTwvYj48L3NwYW4+PHNwYW4+TGF0ZXN0IHBvbGwsIGZpZWxkd29yayBlbmRlZCA8Yj4ke2ZkYXRlKG1ldGEudGVybXMuYXQoLTEpLmxhc3RfcG9sbCwgTCl9PC9iPjwvc3Bhbj48c3Bhbj5MYXRlc3QgZXN0aW1hdGU6IDxiPiR7ZmRhdGUobWV0YS5jdXJyZW50LmRhdGUsIEwpfTwvYj48L3NwYW4+PHNwYW4+U2l0ZSBidWlsdCBvbiA8Yj4ke2ZkYXRlKG1ldGEuYnVpbHQsIEwpfTwvYj48L3NwYW4+PC9kaXY+YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxwPkN1cnJlbnQgdmVyc2lvbjogdGhlIHBvbGwgcmVnaXN0ZXIgb2YgPGI+JHtmZGF0ZShtZXRhLmRhdGFfZGF5LCBMKX08L2I+LCB3aXRoICR7bWV0YS50ZXJtcy5yZWR1Y2UoKHMsIHQpID0+IHMgKyB0LnBvbGxzLCAwKX0gcG9sbHMgaW4gdGhlIG1vZGVsOyB0aGUgZXN0aW1hdGVzIGNvbWUgZnJvbSAke21ldGEuc291cmNlID09PSBcImFydGljbGVcIiA/IFwidGhlIHJ1bnMgdXNlZCBpbiB0aGUgYXJ0aWNsZVwiIDogXCJ0aGUgYXV0b21hdGljIHVwZGF0ZVwifS48L3A+YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxkaXYgY2xhc3M9XCJjaXRlXCI+Q29tyJlhLCBNLiAoMjAyNikuIFJPUEk6IGEgQmF5ZXNpYW4gdHJhY2tlciBvZiBSb21hbmlhbiBwYXJsaWFtZW50YXJ5IHZvdGluZyBpbnRlbnRpb25zLiA8aT5Sb21hbmlhbiBKb3VybmFsIG9mIFBvbGl0aWNhbCBTY2llbmNlPC9pPiwgZm9ydGhjb21pbmcgKERlY2VtYmVyIDIwMjYgaXNzdWUpLjwvZGl2PlxyXG48cD5XaGVuIHlvdSB1c2UgdGhlIGRhdGEgb24gdGhpcyBzaXRlLCBhbHNvIGdpdmUgdGhlIGRhdGUgb2YgdGhlIHJlZ2lzdGVyIHZlcnNpb24gKCR7ZmRhdGUobWV0YS5kYXRhX2RheSwgTCl9KSwgYmVjYXVzZSB0aGUgZmlsZXMgYXJlIHVwZGF0ZWQuPC9wPmBcclxuIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZX0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcclxuTCA9IFwiZW5cIlxyXG5tZXRhID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvbWV0YS5qc29uXCIpLmpzb24oKVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxkaXYgY2xhc3M9XCJtZXRhLXJvd1wiPjxzcGFuPlBvbGwgcmVnaXN0ZXIgdXBkYXRlZCBvbiA8Yj4ke2ZkYXRlKG1ldGEuZGF0YV9kYXksIEwpfTwvYj48L3NwYW4+PHNwYW4+TGF0ZXN0IHBvbGwsIGZpZWxkd29yayBlbmRlZCA8Yj4ke2ZkYXRlKG1ldGEudGVybXMuZmlsdGVyKHQgPT4gdC5sYXN0X3BvbGwpLmF0KC0xKS5sYXN0X3BvbGwsIEwpfTwvYj48L3NwYW4+PHNwYW4+TGF0ZXN0IGVzdGltYXRlOiA8Yj4ke2ZkYXRlKG1ldGEuY3VycmVudC5kYXRlLCBMKX08L2I+PC9zcGFuPjxzcGFuPlNpdGUgYnVpbHQgb24gPGI+JHtmZGF0ZShtZXRhLmJ1aWx0LCBMKX08L2I+PC9zcGFuPjwvZGl2PmBcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8cD5DdXJyZW50IHZlcnNpb246IHRoZSBwb2xsIHJlZ2lzdGVyIG9mIDxiPiR7ZmRhdGUobWV0YS5kYXRhX2RheSwgTCl9PC9iPiwgd2l0aCAke21ldGEudGVybXMucmVkdWNlKChzLCB0KSA9PiBzICsgdC5wb2xscywgMCl9IHBvbGxzIGluIHRoZSBtb2RlbDsgdGhlIGVzdGltYXRlcyBjb21lIGZyb20gJHttZXRhLnNvdXJjZSA9PT0gXCJhcnRpY2xlXCIgPyBcInRoZSBydW5zIHVzZWQgaW4gdGhlIGFydGljbGVcIiA6IFwidGhlIGF1dG9tYXRpYyB1cGRhdGVcIn0uPC9wPmBcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8ZGl2IGNsYXNzPVwiY2l0ZVwiPkNvbciZYSwgTS4gKDIwMjYpLiBST1BJOiBhIEJheWVzaWFuIHRyYWNrZXIgb2YgUm9tYW5pYW4gcGFybGlhbWVudGFyeSB2b3RpbmcgaW50ZW50aW9ucy4gPGk+Um9tYW5pYW4gSm91cm5hbCBvZiBQb2xpdGljYWwgU2NpZW5jZTwvaT4sIGZvcnRoY29taW5nIChEZWNlbWJlciAyMDI2IGlzc3VlKS48L2Rpdj5cclxuPHA+V2hlbiB5b3UgdXNlIHRoZSBkYXRhIG9uIHRoaXMgc2l0ZSwgYWxzbyBnaXZlIHRoZSBkYXRlIG9mIHRoZSByZWdpc3RlciB2ZXJzaW9uICgke2ZkYXRlKG1ldGEuZGF0YV9kYXksIEwpfSksIGJlY2F1c2UgdGhlIGZpbGVzIGFyZSB1cGRhdGVkLjwvcD5gXHJcbiJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
