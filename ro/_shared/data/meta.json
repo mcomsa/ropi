@@ -3,31 +3,65 @@
     "window": 30,
     "n_origins": 28,
     "n_polls": 86,
-    "coverage_target": 0.926,
-    "coverage_origin": 0.894,
-    "robust_includes_zero": true
+    "coverage_target": 0.923,
+    "coverage_origin": 0.888,
+    "robust_includes_zero": true,
+    "by_term_only2016": true,
+    "coverage_origin_prosp": 0.892,
+    "coverage_target_prosp": 0.924,
+    "width_origin": 7.43,
+    "width_target": 8.62,
+    "persist_house_includes_zero": true,
+    "min_firm_polls": 5,
+    "min_polls": 20,
+    "n_cov_polls": 80,
+    "house_gain_lo": -0.226,
+    "house_gain_hi": -0.01,
+    "house_gain_named": true,
+    "house_gain_terms_differ": true
+  },
+  "rule_grid": {
+    "election": 2024,
+    "n": 9,
+    "first": 5,
+    "second": 4,
+    "categories": 8
+  },
+  "rules": {
+    "entry_polls": 10,
+    "entry_share": 2,
+    "exit_polls": 10,
+    "house_min_polls": 5,
+    "ewma_halflife": 14,
+    "merge_plus": "2019-05-26",
+    "merge_alde": "2020-11-08",
+    "large_n": 20000,
+    "polls_model": 324,
+    "imputed_n": 161,
+    "imputed_pct": 50,
+    "coverage_abroad": 3
   },
   "eval_notes": {
     "2020": {
-      "mae_named": 2.678,
+      "mae_named": 2.638,
       "mae_named_last3": 1.903,
-      "other_err": -9.13,
+      "mae_named_last": 3.375,
+      "other_err": -9.07,
       "other_err_last3": -7.74,
-      "hand": {}
+      "other_err_firm": -8.15,
+      "other_err_last": -10.57
     },
     "2024": {
       "mae_named": 1.817,
       "mae_named_last3": 1.829,
+      "mae_named_last": 2.375,
       "other_err": -5.35,
       "other_err_last3": -9.73,
-      "hand": {
-        "mae": 2.283,
-        "mae_last3": 2.283,
-        "mae_main": 1.999
-      }
+      "other_err_firm": -9.13,
+      "other_err_last": -4.7
     }
   },
-  "built": "2026-12-01",
+  "built": "2026-12-12",
   "data_day": "2026-11-16",
   "source": "article",
   "interval": 90,
@@ -549,7 +583,7 @@
       "firms": ["Avangarde", "CURS", "IMAS", "Inscop", "Other", "Sociopol"],
       "first_poll": "2017-01-20",
       "last_poll": "2020-12-03",
-      "parties": ["PSD", "PNL", "USR", "UDMR", "PMP", "PRORO"]
+      "parties": ["PSD", "PNL", "USR", "UDMR", "ALDE", "PMP", "PLUS", "PRORO"]
     },
     {
       "term": 2020,

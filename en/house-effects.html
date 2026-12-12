@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="How differently pollsters measure: the house effects estimated by ROPI, by party and term.">
+<meta name="description" content="How pollsters’ estimates differ: the house effects estimated by ROPI, by party and term.">
 
 <title>Differences between pollsters – ROPI</title>
 <style>
@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -99,13 +99,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="Differences between pollsters">
-<meta property="og:description" content="How differently pollsters measure: the house effects estimated by ROPI, by party and term.">
+<meta property="og:description" content="How pollsters’ estimates differ: the house effects estimated by ROPI, by party and term.">
 <meta property="og:image" content="https://mcomsa.github.io/ropi/en/_shared/og.png">
 <meta property="og:site_name" content="ROPI">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Differences between pollsters">
-<meta name="twitter:description" content="How differently pollsters measure: the house effects estimated by ROPI, by party and term.">
+<meta name="twitter:description" content="How pollsters’ estimates differ: the house effects estimated by ROPI, by party and term.">
 <meta name="twitter:image" content="https://mcomsa.github.io/ropi/en/_shared/og.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {label<span class="op">,</span> fullName<span class="op">,</span> color<span class="op">,</span> textColor<span class="op">,</span> pct<span class="op">,</span> signed} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {label<span class="op">,</span> textColor<span class="op">,</span> words} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {houseChart} <span class="im">from</span> <span class="st">"./_shared/ropi-eval.js"</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"en"</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
@@ -254,8 +254,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="kicker">
 <p>Pollsters</p>
 </div>
-<section id="how-differently-the-pollsters-measure" class="level1">
-<h1>How differently the pollsters measure</h1>
+<section id="how-pollsters-estimates-differ" class="level1">
+<h1>How pollsters’ estimates differ</h1>
 <p>Some pollsters consistently give a party more or less than the others do. The model estimates these differences, called house effects, for each pollster, party and term.</p>
 </section>
 </div>
@@ -271,7 +271,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="38" data-source-offset="-66"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 37;"><span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>lastT <span class="op">=</span> (() <span class="kw">=&gt;</span> { <span class="kw">const</span> t <span class="op">=</span> trends<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">;</span> <span class="kw">const</span> m <span class="op">=</span> d3<span class="op">.</span><span class="fu">max</span>(t<span class="op">,</span> d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">date</span>)<span class="op">;</span> <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Map</span>(t<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">date</span> <span class="op">===</span> m)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> [d<span class="op">.</span><span class="at">party</span><span class="op">,</span> d<span class="op">.</span><span class="at">median</span>]))<span class="op">;</span> })()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="38" data-source-offset="-67"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 37;"><span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>lastT <span class="op">=</span> (() <span class="kw">=&gt;</span> { <span class="kw">const</span> t <span class="op">=</span> trends<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">;</span> <span class="kw">const</span> m <span class="op">=</span> d3<span class="op">.</span><span class="fu">max</span>(t<span class="op">,</span> d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">date</span>)<span class="op">;</span> <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Map</span>(t<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">date</span> <span class="op">===</span> m)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> [d<span class="op">.</span><span class="at">party</span><span class="op">,</span> d<span class="op">.</span><span class="at">median</span>]))<span class="op">;</span> })()</span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>partyList <span class="op">=</span> [<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(he<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span>))]<span class="op">.</span><span class="fu">filter</span>(p <span class="kw">=&gt;</span> p <span class="op">!==</span> <span class="st">"OTHER"</span>)<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> (lastT<span class="op">.</span><span class="fu">get</span>(b) <span class="op">??</span> <span class="dv">0</span>) <span class="op">-</span> (lastT<span class="op">.</span><span class="fu">get</span>(a) <span class="op">??</span> <span class="dv">0</span>))</span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>viewof party <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(partyList<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> partyList[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">format</span><span class="op">:</span> p <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;span style="color:</span><span class="sc">${</span><span class="fu">textColor</span>(p)<span class="sc">}</span><span class="vs">;font-weight:600"&gt;</span><span class="sc">${</span><span class="fu">label</span>(p<span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/span&gt;`</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -307,9 +307,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="47" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 46;"><span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>{</span>
 <span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> he<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">party</span> <span class="op">===</span> party)<span class="op">;</span></span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> up <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">lo</span> <span class="op">&gt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="at">length</span><span class="op">,</span> down <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">hi</span> <span class="op">&lt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="at">length</span><span class="op">;</span></span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;</span><span class="sc">${</span><span class="fu">fullName</span>(party<span class="op">,</span> L)<span class="sc">}</span><span class="vs">, </span><span class="sc">${</span><span class="fu">dash</span>(terms<span class="op">.</span><span class="fu">find</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">.</span><span class="at">label</span>)<span class="sc">}</span><span class="vs"> term. The dot is the estimated effect, the bar the </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">interval</span><span class="sc">}</span><span class="vs">% interval. Of </span><span class="sc">${</span>rows<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> pollsters, </span><span class="sc">${</span>up<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>up <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"gives"</span> <span class="op">:</span> <span class="st">"give"</span><span class="sc">}</span><span class="vs"> the party more than the average and </span><span class="sc">${</span>down<span class="sc">}</span><span class="vs"> less; for the others, the difference cannot be distinguished from zero. "Other pollsters" groups the pollsters with few polls.&lt;/p&gt;`</span></span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> up <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">lo</span> <span class="op">&gt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="at">length</span><span class="op">,</span> down <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">hi</span> <span class="op">&lt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="at">length</span><span class="op">,</span> n <span class="op">=</span> rows<span class="op">.</span><span class="at">length</span><span class="op">,</span> rest <span class="op">=</span> n <span class="op">-</span> up <span class="op">-</span> down<span class="op">;</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> W <span class="op">=</span> k <span class="kw">=&gt;</span> <span class="fu">words</span>(k<span class="op">,</span> <span class="st">"f"</span><span class="op">,</span> L)<span class="op">,</span> vb <span class="op">=</span> k <span class="kw">=&gt;</span> k <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"gives"</span> <span class="op">:</span> <span class="st">"give"</span><span class="op">;</span></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> parts <span class="op">=</span> [up <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">W</span>(up)<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">vb</span>(up)<span class="sc">}</span><span class="vs"> the party more than the average`</span> <span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>                 down <span class="op">?</span> (up <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">W</span>(down)<span class="sc">}</span><span class="vs"> less`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">W</span>(down)<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">vb</span>(down)<span class="sc">}</span><span class="vs"> the party less than the average`</span>) <span class="op">:</span> <span class="kw">null</span>]<span class="op">.</span><span class="fu">filter</span>(<span class="bu">Boolean</span>)<span class="op">;</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> s <span class="op">=</span> parts<span class="op">.</span><span class="at">length</span></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>    <span class="op">?</span> <span class="vs">`Of the </span><span class="sc">${</span><span class="fu">W</span>(n)<span class="sc">}</span><span class="vs"> pollsters or groups of pollsters, </span><span class="sc">${</span>parts<span class="op">.</span><span class="fu">join</span>(<span class="st">" and "</span>)<span class="sc">}${</span>rest <span class="op">?</span> <span class="vs">`; for the </span><span class="sc">${</span>rest <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"other one"</span> <span class="op">:</span> <span class="vs">`other </span><span class="sc">${</span><span class="fu">W</span>(rest)<span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs">, the difference cannot be distinguished from zero`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">.`</span></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> <span class="vs">`For none of the </span><span class="sc">${</span><span class="fu">W</span>(n)<span class="sc">}</span><span class="vs"> pollsters or groups of pollsters can the difference from the average be distinguished from zero.`</span><span class="op">;</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;</span><span class="sc">${</span><span class="fu">label</span>(party<span class="op">,</span> L)<span class="sc">}</span><span class="vs">, </span><span class="sc">${</span><span class="fu">dash</span>(terms<span class="op">.</span><span class="fu">find</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">.</span><span class="at">label</span>)<span class="sc">}</span><span class="vs"> term. The dot is the estimated effect, in percentage points, and the bar the </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">interval</span><span class="sc">}</span><span class="vs">% interval. </span><span class="sc">${</span>s<span class="sc">}</span><span class="vs"> "Other pollsters" covers pollsters with few polls and polls with no identified pollster.&lt;/p&gt;`</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-5" data-nodetype="expression">
 
@@ -317,11 +323,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<section id="how-to-read-them" class="level2 ropi-h">
-<h2 class="ropi-h" data-anchor-id="how-to-read-them">How to read them</h2>
+<section id="how-to-interpret-house-effects" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="how-to-interpret-house-effects">How to interpret house effects</h2>
 <p>An effect of +2 means that the pollster usually gives the party 2 percentage points more than the average of the pollsters at the same moment. The average is weighted by each pollster’s number of polls, so pollsters with many polls count more. The effects are constant within a term.</p>
 <p>A house effect does not say which pollster is right. The reference is the average of the pollsters, not the vote: if all pollsters err in the same direction, the model cannot correct it. Against the vote, the correction did not always help: it raised the error in 2020 and lowered it in 2024. The comparison with election results is on the <a href="./evaluation.html">Evaluation</a> page.</p>
-<p>The estimate on the front page contains no pollster’s house effect. When a pollster publishes a new poll, the value the model expects from it is the estimate adjusted by that pollster’s house effect.</p>
+<p>The estimate on the front page contains no pollster’s house effect. When a pollster publishes a new poll, the value the model expects from it is the estimate adjusted by that pollster’s house effect. In the validation on later polls, this prediction was better than the 60-day mean plus the pollster’s simple offset, but its error could not be distinguished from that of the latest share reported for the party by the same pollster. What the model adds is one common estimate for all pollsters, with its uncertainty.</p>
 
 
 </section>
@@ -363,6 +369,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
   });
 
+  // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
+
+  var alignFooter = function () {
+
+    var main = document.querySelector("main"), foot = document.querySelector(".nav-footer");
+
+    if (!main || !foot) return;
+
+    var m = main.getBoundingClientRect(), f = foot.getBoundingClientRect();
+
+    foot.style.paddingLeft = Math.max(0, m.left - f.left) + "px";
+
+    foot.style.paddingRight = Math.max(0, f.right - m.right) + "px";
+
+  };
+
+  alignFooter();
+
+  window.addEventListener("resize", alignFooter);
+
+  window.addEventListener("load", alignFooter);
+
   // "updated on" note in the footer of every page, from the exported data
 
   var lang = document.documentElement.lang === "en" ? "en" : "ro";
@@ -381,24 +409,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
     };
 
-    var p = document.createElement("div");
+    // three centred lines (author, 11.12): name and author; the dates; the disclaimer
+
+    var p = document.createElement("span");
 
     p.className = "updated-note";
 
-    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+    p.textContent = (lang === "en" ? "Poll register updated on " : "Registrul de sondaje actualizat pe ") + fmt(m.data_day) +
 
-      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+      (m.built ? (lang === "en" ? " · site built on " : " · site generat pe ") + fmt(m.built) : "");
 
-    foot.appendChild(p);
+    var br = foot.querySelector("br");
+
+    if (br) br.after(p, document.createElement("br")); else foot.appendChild(p);
 
   }).catch(function () {});
+
+  // charts: role="img" and a name taken from the section heading (the svg is drawn later by OJS)
+
+  var nameCharts = function () {
+
+    document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
+
+      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+
+      var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
+
+      if (!h) h = document.querySelector("main h1");
+
+      if (h) { s.setAttribute("role", "img"); s.setAttribute("aria-label", h.textContent.trim()); }
+
+    });
+
+  };
+
+  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
 
 })();
 
 </script>
 
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7bGFiZWwsIGZ1bGxOYW1lLCBjb2xvciwgdGV4dENvbG9yLCBwY3QsIHNpZ25lZH0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcbmltcG9ydCB7aG91c2VDaGFydH0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLWV2YWwuanNcIlxuTCA9IFwiZW5cIlxubWV0YSA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL21ldGEuanNvblwiKS5qc29uKClcbmhlID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvaG91c2VfZWZmZWN0cy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXG50cmVuZHMgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS90cmVuZHMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxudGVybXMgPSBtZXRhLnRlcm1zXG5kYXNoID0gcyA9PiBzLnJlcGxhY2UoXCItXCIsIFwi4oCTXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgdGVybSA9IElucHV0cy5yYWRpbyh0ZXJtcy5tYXAodCA9PiB0LnRlcm0pLCB7dmFsdWU6IHRlcm1zLmF0KC0xKS50ZXJtLCBmb3JtYXQ6IHQgPT4gZGFzaCh0ZXJtcy5maW5kKHggPT4geC50ZXJtID09PSB0KS5sYWJlbCl9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gcGFydGllcyBieSB0aGUgbGFzdCBlc3RpbWF0ZSBpbiB0aGUgdGVybSwgYXMgb24gdGhlIGZyb250IHBhZ2Vcbmxhc3RUID0gKCgpID0+IHsgY29uc3QgdCA9IHRyZW5kcy5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0pOyBjb25zdCBtID0gZDMubWF4KHQsIGQgPT4gK2QuZGF0ZSk7IHJldHVybiBuZXcgTWFwKHQuZmlsdGVyKGQgPT4gK2QuZGF0ZSA9PT0gbSkubWFwKGQgPT4gW2QucGFydHksIGQubWVkaWFuXSkpOyB9KSgpXG5wYXJ0eUxpc3QgPSBbLi4ubmV3IFNldChoZS5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0pLm1hcChkID0+IGQucGFydHkpKV0uZmlsdGVyKHAgPT4gcCAhPT0gXCJPVEhFUlwiKS5zb3J0KChhLCBiKSA9PiAobGFzdFQuZ2V0KGIpID8/IDApIC0gKGxhc3RULmdldChhKSA/PyAwKSlcbnZpZXdvZiBwYXJ0eSA9IElucHV0cy5yYWRpbyhwYXJ0eUxpc3QsIHt2YWx1ZTogcGFydHlMaXN0WzBdLCBmb3JtYXQ6IHAgPT4gaHRtbGA8c3BhbiBzdHlsZT1cImNvbG9yOiR7dGV4dENvbG9yKHApfTtmb250LXdlaWdodDo2MDBcIj4ke2xhYmVsKHAsIEwpfTwvc3Bhbj5gfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImhvdXNlQ2hhcnQoUGxvdCwgaGUuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0ZXJtKSwge2xhbmc6IEwsIHdpZHRoOiBNYXRoLm1pbih3aWR0aCwgOTAwKSAtIDI0LCBwYXJ0eX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHJvd3MgPSBoZS5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0gJiYgZC5wYXJ0eSA9PT0gcGFydHkpO1xuICBjb25zdCB1cCA9IHJvd3MuZmlsdGVyKGQgPT4gZC5sbyA+IDApLmxlbmd0aCwgZG93biA9IHJvd3MuZmlsdGVyKGQgPT4gZC5oaSA8IDApLmxlbmd0aDtcbiAgcmV0dXJuIGh0bWxgPHAgY2xhc3M9XCJjaGFydC1zb3VyY2VcIj4ke2Z1bGxOYW1lKHBhcnR5LCBMKX0sICR7ZGFzaCh0ZXJtcy5maW5kKHQgPT4gdC50ZXJtID09PSB0ZXJtKS5sYWJlbCl9IHRlcm0uIFRoZSBkb3QgaXMgdGhlIGVzdGltYXRlZCBlZmZlY3QsIHRoZSBiYXIgdGhlICR7bWV0YS5pbnRlcnZhbH0lIGludGVydmFsLiBPZiAke3Jvd3MubGVuZ3RofSBwb2xsc3RlcnMsICR7dXB9ICR7dXAgPT09IDEgPyBcImdpdmVzXCIgOiBcImdpdmVcIn0gdGhlIHBhcnR5IG1vcmUgdGhhbiB0aGUgYXZlcmFnZSBhbmQgJHtkb3dufSBsZXNzOyBmb3IgdGhlIG90aGVycywgdGhlIGRpZmZlcmVuY2UgY2Fubm90IGJlIGRpc3Rpbmd1aXNoZWQgZnJvbSB6ZXJvLiBcIk90aGVyIHBvbGxzdGVyc1wiIGdyb3VwcyB0aGUgcG9sbHN0ZXJzIHdpdGggZmV3IHBvbGxzLjwvcD5gXG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3Rlcm0nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncGFydHknKSJ9XX0=
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7bGFiZWwsIHRleHRDb2xvciwgd29yZHN9IGZyb20gXCIuL19zaGFyZWQvcm9waS5qc1wiXHJcbmltcG9ydCB7aG91c2VDaGFydH0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLWV2YWwuanNcIlxyXG5MID0gXCJlblwiXHJcbm1ldGEgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9tZXRhLmpzb25cIikuanNvbigpXHJcbmhlID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvaG91c2VfZWZmZWN0cy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXHJcbnRyZW5kcyA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL3RyZW5kcy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXHJcbnRlcm1zID0gbWV0YS50ZXJtc1xyXG5kYXNoID0gcyA9PiBzLnJlcGxhY2UoXCItXCIsIFwi4oCTXCIpXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB0ZXJtID0gSW5wdXRzLnJhZGlvKHRlcm1zLm1hcCh0ID0+IHQudGVybSksIHt2YWx1ZTogdGVybXMuYXQoLTEpLnRlcm0sIGZvcm1hdDogdCA9PiBkYXNoKHRlcm1zLmZpbmQoeCA9PiB4LnRlcm0gPT09IHQpLmxhYmVsKX0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIHBhcnRpZXMgYnkgdGhlIGxhc3QgZXN0aW1hdGUgaW4gdGhlIHRlcm0sIGFzIG9uIHRoZSBmcm9udCBwYWdlXHJcbmxhc3RUID0gKCgpID0+IHsgY29uc3QgdCA9IHRyZW5kcy5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0pOyBjb25zdCBtID0gZDMubWF4KHQsIGQgPT4gK2QuZGF0ZSk7IHJldHVybiBuZXcgTWFwKHQuZmlsdGVyKGQgPT4gK2QuZGF0ZSA9PT0gbSkubWFwKGQgPT4gW2QucGFydHksIGQubWVkaWFuXSkpOyB9KSgpXHJcbnBhcnR5TGlzdCA9IFsuLi5uZXcgU2V0KGhlLmZpbHRlcihkID0+IGQudGVybSA9PT0gdGVybSkubWFwKGQgPT4gZC5wYXJ0eSkpXS5maWx0ZXIocCA9PiBwICE9PSBcIk9USEVSXCIpLnNvcnQoKGEsIGIpID0+IChsYXN0VC5nZXQoYikgPz8gMCkgLSAobGFzdFQuZ2V0KGEpID8/IDApKVxyXG52aWV3b2YgcGFydHkgPSBJbnB1dHMucmFkaW8ocGFydHlMaXN0LCB7dmFsdWU6IHBhcnR5TGlzdFswXSwgZm9ybWF0OiBwID0+IGh0bWxgPHNwYW4gc3R5bGU9XCJjb2xvcjoke3RleHRDb2xvcihwKX07Zm9udC13ZWlnaHQ6NjAwXCI+JHtsYWJlbChwLCBMKX08L3NwYW4+YH0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImhvdXNlQ2hhcnQoUGxvdCwgaGUuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0ZXJtKSwge2xhbmc6IEwsIHdpZHRoOiBNYXRoLm1pbih3aWR0aCwgOTAwKSAtIDI0LCBwYXJ0eX0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcclxuICBjb25zdCByb3dzID0gaGUuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0ZXJtICYmIGQucGFydHkgPT09IHBhcnR5KTtcclxuICBjb25zdCB1cCA9IHJvd3MuZmlsdGVyKGQgPT4gZC5sbyA+IDApLmxlbmd0aCwgZG93biA9IHJvd3MuZmlsdGVyKGQgPT4gZC5oaSA8IDApLmxlbmd0aCwgbiA9IHJvd3MubGVuZ3RoLCByZXN0ID0gbiAtIHVwIC0gZG93bjtcclxuICBjb25zdCBXID0gayA9PiB3b3JkcyhrLCBcImZcIiwgTCksIHZiID0gayA9PiBrID09PSAxID8gXCJnaXZlc1wiIDogXCJnaXZlXCI7XHJcbiAgY29uc3QgcGFydHMgPSBbdXAgPyBgJHtXKHVwKX0gJHt2Yih1cCl9IHRoZSBwYXJ0eSBtb3JlIHRoYW4gdGhlIGF2ZXJhZ2VgIDogbnVsbCxcclxuICAgICAgICAgICAgICAgICBkb3duID8gKHVwID8gYCR7Vyhkb3duKX0gbGVzc2AgOiBgJHtXKGRvd24pfSAke3ZiKGRvd24pfSB0aGUgcGFydHkgbGVzcyB0aGFuIHRoZSBhdmVyYWdlYCkgOiBudWxsXS5maWx0ZXIoQm9vbGVhbik7XHJcbiAgY29uc3QgcyA9IHBhcnRzLmxlbmd0aFxyXG4gICAgPyBgT2YgdGhlICR7VyhuKX0gcG9sbHN0ZXJzIG9yIGdyb3VwcyBvZiBwb2xsc3RlcnMsICR7cGFydHMuam9pbihcIiBhbmQgXCIpfSR7cmVzdCA/IGA7IGZvciB0aGUgJHtyZXN0ID09PSAxID8gXCJvdGhlciBvbmVcIiA6IGBvdGhlciAke1cocmVzdCl9YH0sIHRoZSBkaWZmZXJlbmNlIGNhbm5vdCBiZSBkaXN0aW5ndWlzaGVkIGZyb20gemVyb2AgOiBcIlwifS5gXHJcbiAgICA6IGBGb3Igbm9uZSBvZiB0aGUgJHtXKG4pfSBwb2xsc3RlcnMgb3IgZ3JvdXBzIG9mIHBvbGxzdGVycyBjYW4gdGhlIGRpZmZlcmVuY2UgZnJvbSB0aGUgYXZlcmFnZSBiZSBkaXN0aW5ndWlzaGVkIGZyb20gemVyby5gO1xyXG4gIHJldHVybiBodG1sYDxwIGNsYXNzPVwiY2hhcnQtc291cmNlXCI+JHtsYWJlbChwYXJ0eSwgTCl9LCAke2Rhc2godGVybXMuZmluZCh0ID0+IHQudGVybSA9PT0gdGVybSkubGFiZWwpfSB0ZXJtLiBUaGUgZG90IGlzIHRoZSBlc3RpbWF0ZWQgZWZmZWN0LCBpbiBwZXJjZW50YWdlIHBvaW50cywgYW5kIHRoZSBiYXIgdGhlICR7bWV0YS5pbnRlcnZhbH0lIGludGVydmFsLiAke3N9IFwiT3RoZXIgcG9sbHN0ZXJzXCIgY292ZXJzIHBvbGxzdGVycyB3aXRoIGZldyBwb2xscyBhbmQgcG9sbHMgd2l0aCBubyBpZGVudGlmaWVkIHBvbGxzdGVyLjwvcD5gXHJcbn1cclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd0ZXJtJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3BhcnR5JykifV19
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -808,7 +860,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University<br>The estimates summarise published polls; they are not a forecast.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

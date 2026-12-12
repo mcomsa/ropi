@@ -6,7 +6,7 @@ election,estimator,n_parties,mae,coverage90
 2020,loess,7,3.412,
 2020,mean30,7,3.15,
 2020,mean60,7,3.422,
-2020,model,7,3.599,0.428571428571429
+2020,model,7,3.557,0.428571428571429
 2020,wmean30,7,3.223,
 2024,ewma,9,3.535,
 2024,firm_last60,9,2.718,

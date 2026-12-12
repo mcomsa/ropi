@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {date <span class="im">as</span> fdate} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {date <span class="im">as</span> fdate<span class="op">,</span> words} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"en"</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display hidden">
@@ -223,7 +223,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="24" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 23;"><span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>{</span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> polls <span class="op">=</span> meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> t) <span class="kw">=&gt;</span> s <span class="op">+</span> t<span class="op">.</span><span class="at">polls</span><span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> by <span class="op">=</span> meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>t<span class="op">.</span><span class="at">polls</span><span class="sc">}</span><span class="vs"> in </span><span class="sc">${</span>t<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">replace</span>(<span class="st">"-"</span><span class="op">,</span> <span class="st">"–"</span>)<span class="sc">}${</span>t<span class="op">.</span><span class="at">term</span> <span class="op">===</span> meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">term</span> <span class="op">?</span> <span class="st">" (so far)"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;The site covers </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> parliamentary terms, from </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs"> to today, with </span><span class="sc">${</span>polls<span class="sc">}</span><span class="vs"> polls: </span><span class="sc">${</span>by<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs"> and </span><span class="sc">${</span>by<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="sc">}</span><span class="vs">. These are the polls used by the model, after the filtering rules described on the Method page. The data run to </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;The site covers </span><span class="sc">${</span><span class="fu">words</span>(meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="at">length</span><span class="op">,</span> <span class="st">"f"</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs"> parliamentary terms, from </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">label</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs"> to today, with </span><span class="sc">${</span>polls<span class="sc">}</span><span class="vs"> polls: </span><span class="sc">${</span>by<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs"> and </span><span class="sc">${</span>by<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="sc">}</span><span class="vs">. These are the polls used by the model, after the filtering rules described on the Method page. The poll register was last updated on </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="expression">
@@ -231,7 +231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>ROPI builds on the Irish Polling Indicator, developed by Tom Louwerse (Leiden University) and continued by Stefan Müller (University College Dublin). The model is adapted to three conditions: few polls, parties that appear and disappear within a term, and pollsters that do not always report how many respondents gave a valid answer. The model and its evaluation are described on the <a href="./method.html">Method</a> and <a href="./evaluation.html">Evaluation</a> pages and in an article being prepared for submission to a journal.</p>
+<p>ROPI builds on the <a href="https://pollingindicator.com/">Irish Polling Indicator</a>, the model described by Tom Louwerse (Leiden University) in a 2016 article and now maintained by Stefan Müller (University College Dublin). The ROPI model follows the 2016 specification but differs from it in three places: it computes the precision of each poll from the valid answers, not from the published sample (the 2016 article does not say which base it uses); it starts each party’s series from the result of the election that opens the term; and it uses different priors for three parameters. ROPI also has rules for parties that appear and disappear within a term. These choices respond to Romanian conditions: few polls, new parties, and pollsters that do not always report how many respondents gave a valid answer. The model and its evaluation are described on the <a href="./method.html">Method</a> and <a href="./evaluation.html">Evaluation</a> pages and in the article that presents ROPI, forthcoming in the <em>Romanian Journal of Political Science</em> (December 2026 issue).</p>
 <section id="author" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="author">Author</h2>
 <p><strong>Mircea Comșa</strong>, Department of Sociology, Babeș-Bolyai University, Cluj-Napoca.</p>
@@ -243,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="technical-details" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="technical-details">Technical details</h2>
-<p>The model is written in Stan and estimated from R. The site is built with Quarto and Observable Plot; the charts are computed in the browser from the <a href="./data.html">data files</a>.</p>
+<p>The model is written in the Stan language and estimated with CmdStan, run from R (the cmdstanr package). The site is built with Quarto and Observable Plot; the charts are computed in the browser from the <a href="./data.html">data files</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="48" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 47;"><span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;Site built on </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">. The estimates come from </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">source</span> <span class="op">===</span> <span class="st">"article"</span> <span class="op">?</span> <span class="st">"the runs used in the article"</span> <span class="op">:</span> <span class="st">"the automatic update"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -253,9 +253,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
+<section id="frequently-asked-questions" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Why does ROPI differ from the latest published poll?</strong> ROPI combines all published polls, takes their age into account and removes the systematic differences between pollsters. A single poll can depart from the others by chance, or because the pollster consistently gives a party more or less.</p>
+<p><strong>Is it a forecast of the election?</strong> No.&nbsp;ROPI shows what the polls published up to the latest estimate say. The intervals describe the uncertainty about the level the average pollster would measure, not about the result of the vote. At the 2020 and 2024 elections they contained the result much less often than in 90% of cases (see the <a href="./evaluation.html">Evaluation</a> page).</p>
+<p><strong>How often is it updated?</strong> By hand, after new polls appear; there is no fixed schedule. The date of the poll register is in the footer of every page, and the date of the latest estimate on the front page and on the <a href="./data.html">Data</a> page.</p>
+<p><strong>Why is a party counted under “Others”?</strong> At the start of each term, only the parties that entered Parliament are tracked separately. A new party gets its own series once it appears often enough in polls, with mean support above a threshold. The rules are on the <a href="./method.html">Method</a> page.</p>
+<p><strong>Why do the estimates for past weeks change too?</strong> The model uses all polls, including those after a given day, to estimate the level on that day. A new poll can therefore slightly revise recent estimates as well.</p>
+<p><strong>How can I report a missing poll or an error?</strong> Write to the address above.</p>
+</section>
 <section id="acknowledgements" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="acknowledgements">Acknowledgements</h2>
-<p>The project builds on the work of Tom Louwerse and Stefan Müller, who published the code and data of the Irish Polling Indicator.</p>
+<p>I thank Tom Louwerse and Stefan Müller. ROPI builds on their work on the Irish Polling Indicator, although the version used here partly differs from theirs, as shown above and in the article that presents ROPI. The Irish model is described in Louwerse, T. (2016). Improving opinion poll reporting: the Irish Polling Indicator. <em>Irish Political Studies</em>, 31(4), 541–566. <a href="https://doi.org/10.1080/07907184.2016.1213719">doi:10.1080/07907184.2016.1213719</a></p>
 
 
 </section>
@@ -297,6 +306,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
   });
 
+  // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
+
+  var alignFooter = function () {
+
+    var main = document.querySelector("main"), foot = document.querySelector(".nav-footer");
+
+    if (!main || !foot) return;
+
+    var m = main.getBoundingClientRect(), f = foot.getBoundingClientRect();
+
+    foot.style.paddingLeft = Math.max(0, m.left - f.left) + "px";
+
+    foot.style.paddingRight = Math.max(0, f.right - m.right) + "px";
+
+  };
+
+  alignFooter();
+
+  window.addEventListener("resize", alignFooter);
+
+  window.addEventListener("load", alignFooter);
+
   // "updated on" note in the footer of every page, from the exported data
 
   var lang = document.documentElement.lang === "en" ? "en" : "ro";
@@ -315,24 +346,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
     };
 
-    var p = document.createElement("div");
+    // three centred lines (author, 11.12): name and author; the dates; the disclaimer
+
+    var p = document.createElement("span");
 
     p.className = "updated-note";
 
-    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+    p.textContent = (lang === "en" ? "Poll register updated on " : "Registrul de sondaje actualizat pe ") + fmt(m.data_day) +
 
-      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+      (m.built ? (lang === "en" ? " · site built on " : " · site generat pe ") + fmt(m.built) : "");
 
-    foot.appendChild(p);
+    var br = foot.querySelector("br");
+
+    if (br) br.after(p, document.createElement("br")); else foot.appendChild(p);
 
   }).catch(function () {});
+
+  // charts: role="img" and a name taken from the section heading (the svg is drawn later by OJS)
+
+  var nameCharts = function () {
+
+    document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
+
+      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+
+      var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
+
+      if (!h) h = document.querySelector("main h1");
+
+      if (h) { s.setAttribute("role", "img"); s.setAttribute("aria-label", h.textContent.trim()); }
+
+    });
+
+  };
+
+  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
 
 })();
 
 </script>
 
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZX0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcbkwgPSBcImVuXCJcbm1ldGEgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9tZXRhLmpzb25cIikuanNvbigpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHBvbGxzID0gbWV0YS50ZXJtcy5yZWR1Y2UoKHMsIHQpID0+IHMgKyB0LnBvbGxzLCAwKTtcbiAgY29uc3QgYnkgPSBtZXRhLnRlcm1zLm1hcCh0ID0+IGAke3QucG9sbHN9IGluICR7dC5sYWJlbC5yZXBsYWNlKFwiLVwiLCBcIuKAk1wiKX0ke3QudGVybSA9PT0gbWV0YS5jdXJyZW50LnRlcm0gPyBcIiAoc28gZmFyKVwiIDogXCJcIn1gKTtcbiAgcmV0dXJuIGh0bWxgPHA+VGhlIHNpdGUgY292ZXJzICR7bWV0YS50ZXJtcy5sZW5ndGh9IHBhcmxpYW1lbnRhcnkgdGVybXMsIGZyb20gJHttZXRhLnRlcm1zWzBdLmxhYmVsLnNsaWNlKDAsIDQpfSB0byB0b2RheSwgd2l0aCAke3BvbGxzfSBwb2xsczogJHtieS5zbGljZSgwLCAtMSkuam9pbihcIiwgXCIpfSBhbmQgJHtieS5hdCgtMSl9LiBUaGVzZSBhcmUgdGhlIHBvbGxzIHVzZWQgYnkgdGhlIG1vZGVsLCBhZnRlciB0aGUgZmlsdGVyaW5nIHJ1bGVzIGRlc2NyaWJlZCBvbiB0aGUgTWV0aG9kIHBhZ2UuIFRoZSBkYXRhIHJ1biB0byAke2ZkYXRlKG1ldGEuZGF0YV9kYXksIEwpfS48L3A+YFxufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8cCBjbGFzcz1cImNoYXJ0LXNvdXJjZVwiPlNpdGUgYnVpbHQgb24gJHtmZGF0ZShtZXRhLmJ1aWx0LCBMKX0uIFRoZSBlc3RpbWF0ZXMgY29tZSBmcm9tICR7bWV0YS5zb3VyY2UgPT09IFwiYXJ0aWNsZVwiID8gXCJ0aGUgcnVucyB1c2VkIGluIHRoZSBhcnRpY2xlXCIgOiBcInRoZSBhdXRvbWF0aWMgdXBkYXRlXCJ9LjwvcD5gXG4ifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZSwgd29yZHN9IGZyb20gXCIuL19zaGFyZWQvcm9waS5qc1wiXHJcbkwgPSBcImVuXCJcclxubWV0YSA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL21ldGEuanNvblwiKS5qc29uKClcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xyXG4gIGNvbnN0IHBvbGxzID0gbWV0YS50ZXJtcy5yZWR1Y2UoKHMsIHQpID0+IHMgKyB0LnBvbGxzLCAwKTtcclxuICBjb25zdCBieSA9IG1ldGEudGVybXMubWFwKHQgPT4gYCR7dC5wb2xsc30gaW4gJHt0LmxhYmVsLnJlcGxhY2UoXCItXCIsIFwi4oCTXCIpfSR7dC50ZXJtID09PSBtZXRhLmN1cnJlbnQudGVybSA/IFwiIChzbyBmYXIpXCIgOiBcIlwifWApO1xyXG4gIHJldHVybiBodG1sYDxwPlRoZSBzaXRlIGNvdmVycyAke3dvcmRzKG1ldGEudGVybXMubGVuZ3RoLCBcImZcIiwgTCl9IHBhcmxpYW1lbnRhcnkgdGVybXMsIGZyb20gJHttZXRhLnRlcm1zWzBdLmxhYmVsLnNsaWNlKDAsIDQpfSB0byB0b2RheSwgd2l0aCAke3BvbGxzfSBwb2xsczogJHtieS5zbGljZSgwLCAtMSkuam9pbihcIiwgXCIpfSBhbmQgJHtieS5hdCgtMSl9LiBUaGVzZSBhcmUgdGhlIHBvbGxzIHVzZWQgYnkgdGhlIG1vZGVsLCBhZnRlciB0aGUgZmlsdGVyaW5nIHJ1bGVzIGRlc2NyaWJlZCBvbiB0aGUgTWV0aG9kIHBhZ2UuIFRoZSBwb2xsIHJlZ2lzdGVyIHdhcyBsYXN0IHVwZGF0ZWQgb24gJHtmZGF0ZShtZXRhLmRhdGFfZGF5LCBMKX0uPC9wPmBcclxufVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxwIGNsYXNzPVwiY2hhcnQtc291cmNlXCI+U2l0ZSBidWlsdCBvbiAke2ZkYXRlKG1ldGEuYnVpbHQsIEwpfS4gVGhlIGVzdGltYXRlcyBjb21lIGZyb20gJHttZXRhLnNvdXJjZSA9PT0gXCJhcnRpY2xlXCIgPyBcInRoZSBydW5zIHVzZWQgaW4gdGhlIGFydGljbGVcIiA6IFwidGhlIGF1dG9tYXRpYyB1cGRhdGVcIn0uPC9wPmBcclxuIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -742,7 +797,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University<br>The estimates summarise published polls; they are not a forecast.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

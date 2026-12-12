@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Vote intention since 2016, by parliamentary term, from published polls.">
+<meta name="description" content="Vote intention from 2016 to the latest estimate, by parliamentary term, from published polls.">
 
 <title>All terms – ROPI</title>
 <style>
@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -99,13 +99,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="All terms">
-<meta property="og:description" content="Vote intention since 2016, by parliamentary term, from published polls.">
+<meta property="og:description" content="Vote intention from 2016 to the latest estimate, by parliamentary term, from published polls.">
 <meta property="og:image" content="https://mcomsa.github.io/ropi/en/_shared/og.png">
 <meta property="og:site_name" content="ROPI">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="All terms">
-<meta name="twitter:description" content="Vote intention since 2016, by parliamentary term, from published polls.">
+<meta name="twitter:description" content="Vote intention from 2016 to the latest estimate, by parliamentary term, from published polls.">
 <meta name="twitter:image" content="https://mcomsa.github.io/ropi/en/_shared/og.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {trendChart<span class="op">,</span> pct<span class="op">,</span> date <span class="im">as</span> fdate<span class="op">,</span> label<span class="op">,</span> color<span class="op">,</span> textColor} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {trendChart<span class="op">,</span> words<span class="op">,</span> date <span class="im">as</span> fdate<span class="op">,</span> label<span class="op">,</span> textColor} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"en"</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>trends <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/trends.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
@@ -254,8 +254,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="kicker">
 <p>All terms</p>
 </div>
-<section id="vote-intention-from-2016-to-today" class="level1">
-<h1>Vote intention from 2016 to today</h1>
+<section id="vote-intention-from-2016-to-the-latest-estimate" class="level1">
+<h1>Vote intention from 2016 to the latest estimate</h1>
 <p>Three parliamentary terms, each estimated separately. Each starts from the result of the election that opened it and stops at the next election.</p>
 </section>
 </div>
@@ -274,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>partyList <span class="op">=</span> [<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(tData<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span>))]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> a <span class="op">===</span> <span class="st">"OTHER"</span> <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> b <span class="op">===</span> <span class="st">"OTHER"</span> <span class="op">?</span> <span class="op">-</span><span class="dv">1</span> <span class="op">:</span> d3<span class="op">.</span><span class="fu">max</span>(tData<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span> <span class="op">===</span> b <span class="op">?</span> d<span class="op">.</span><span class="at">median</span> <span class="op">:</span> <span class="dv">0</span>) <span class="op">-</span> d3<span class="op">.</span><span class="fu">max</span>(tData<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span> <span class="op">===</span> a <span class="op">?</span> d<span class="op">.</span><span class="at">median</span> <span class="op">:</span> <span class="dv">0</span>))</span>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>sel</span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;&lt;b&gt;</span><span class="sc">${</span>sel<span class="op">.</span><span class="at">polls</span><span class="sc">}</span><span class="vs"> polls&lt;/b&gt; in the model&lt;/span&gt;&lt;span&gt;First poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(sel<span class="op">.</span><span class="at">first_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(sel<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;&lt;b&gt;</span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">sum</span>(terms<span class="op">,</span> t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">polls</span>)<span class="sc">}</span><span class="vs"> polls&lt;/b&gt; in the model, across </span><span class="sc">${</span>terms<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> terms&lt;/span&gt;&lt;span&gt;Latest poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(terms<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;&lt;b&gt;</span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">sum</span>(terms<span class="op">,</span> t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">polls</span>)<span class="sc">}</span><span class="vs"> polls&lt;/b&gt; in the model, across </span><span class="sc">${</span><span class="fu">words</span>(terms<span class="op">.</span><span class="at">length</span><span class="op">,</span> <span class="st">"f"</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs"> terms&lt;/span&gt;&lt;span&gt;Latest poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(terms<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-3-1" data-nodetype="declaration">
@@ -339,17 +339,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="chart-source">
-<p>Line: weekly estimate; band: <span><span id="ojs-element-id-1"></span>%</span> interval; dots: published polls. At each election, the model starts again from the result. Source: ROPI.</p>
+<p>Line: the estimate, once a week; band: <span><span id="ojs-element-id-1"></span>%</span> interval; dots: published polls (turn on “Polls” to show them). Smaller parties can be added from the list above the chart. At each election, the model starts again from the result. The line can run apart from a pollster’s dots, because the systematic differences between pollsters are removed from the estimate.</p>
 </div>
 </div>
 <section id="what-changes-from-one-term-to-the-next" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="what-changes-from-one-term-to-the-next">What changes from one term to the next</h2>
-<p>Each term has its own list of parties; the others are counted under “Others”. In 2016–2020 the parties tracked are those that won seats in 2016. In the later terms, only the parties with seats are tracked at the start, and the others enter once they appear often enough in polls (the rule is on the <a href="./method.html">Method</a> page). This is why some parties appear or disappear between terms: AUR stays in “Others” in 2016–2020, and POT, which entered Parliament in 2024, stays in “Others” in 2020–2024. Some parties are merged: PLUS with USR and ALDE with PRO Romania in 2016–2020, Force of the Right with PMP in 2020–2024. The USR–PMP–Force of the Right alliance of 2024 is not merged into USR.</p>
+<p>Each term has its own list of parties; the others are counted under “Others”. At the start of each term only the parties with seats are tracked, and the others enter once they appear often enough in polls (the rules are on the <a href="./method.html">Method</a> page). This is why some parties appear or disappear between terms: AUR stays in “Others” in 2016–2020, and POT, which entered Parliament in 2024, stays in “Others” in 2020–2024. When two tracked parties merge or run on a joint list, the series of the one that joins stops and its share passes to its partner: PLUS to USR from <span><span id="ojs-element-id-2"></span></span> (their joint list in the European Parliament election), ALDE to PRO Romania from <span><span id="ojs-element-id-3"></span>.</span> Force of the Right is added to PMP in 2020–2024. When a 2024 poll reports only the joint share of the USR–PMP–Force of the Right alliance, the USR, PMP and Others series have no value for that poll.</p>
 
 
 <div class="ojs-auto-generated hidden">
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7bWV0YS5pbnRlcnZhbH08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTEifV19
+eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7bWV0YS5pbnRlcnZhbH08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTEifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke2ZkYXRlKG1ldGEucnVsZXMubWVyZ2VfcGx1cywgXCJlblwiKX08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTIifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke2ZkYXRlKG1ldGEucnVsZXMubWVyZ2VfYWxkZSwgXCJlblwiKX08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTMifV19
 </script>
 </div>
 </section>
@@ -391,6 +391,28 @@ eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNv
 
   });
 
+  // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
+
+  var alignFooter = function () {
+
+    var main = document.querySelector("main"), foot = document.querySelector(".nav-footer");
+
+    if (!main || !foot) return;
+
+    var m = main.getBoundingClientRect(), f = foot.getBoundingClientRect();
+
+    foot.style.paddingLeft = Math.max(0, m.left - f.left) + "px";
+
+    foot.style.paddingRight = Math.max(0, f.right - m.right) + "px";
+
+  };
+
+  alignFooter();
+
+  window.addEventListener("resize", alignFooter);
+
+  window.addEventListener("load", alignFooter);
+
   // "updated on" note in the footer of every page, from the exported data
 
   var lang = document.documentElement.lang === "en" ? "en" : "ro";
@@ -409,24 +431,48 @@ eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNv
 
     };
 
-    var p = document.createElement("div");
+    // three centred lines (author, 11.12): name and author; the dates; the disclaimer
+
+    var p = document.createElement("span");
 
     p.className = "updated-note";
 
-    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+    p.textContent = (lang === "en" ? "Poll register updated on " : "Registrul de sondaje actualizat pe ") + fmt(m.data_day) +
 
-      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+      (m.built ? (lang === "en" ? " · site built on " : " · site generat pe ") + fmt(m.built) : "");
 
-    foot.appendChild(p);
+    var br = foot.querySelector("br");
+
+    if (br) br.after(p, document.createElement("br")); else foot.appendChild(p);
 
   }).catch(function () {});
+
+  // charts: role="img" and a name taken from the section heading (the svg is drawn later by OJS)
+
+  var nameCharts = function () {
+
+    document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
+
+      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+
+      var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
+
+      if (!h) h = document.querySelector("main h1");
+
+      if (h) { s.setAttribute("role", "img"); s.setAttribute("aria-label", h.textContent.trim()); }
+
+    });
+
+  };
+
+  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
 
 })();
 
 </script>
 
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7dHJlbmRDaGFydCwgcGN0LCBkYXRlIGFzIGZkYXRlLCBsYWJlbCwgY29sb3IsIHRleHRDb2xvcn0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcbkwgPSBcImVuXCJcbm1ldGEgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9tZXRhLmpzb25cIikuanNvbigpXG50cmVuZHMgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS90cmVuZHMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxucG9sbHMgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9wb2xscy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXG50ZXJtcyA9IG1ldGEudGVybXNcbmVsZWN0aW9ucyA9IHRlcm1zLm1hcCh0ID0+ICh7ZGF0ZTogZDMubWluKHRyZW5kcy5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHQudGVybSksIGQgPT4gZC5kYXRlKSwgbGFiZWw6IGAke3QubGFiZWwuc2xpY2UoMCwgNCl9IGVsZWN0aW9uYH0pKVxuZGFzaCA9IHMgPT4gcy5yZXBsYWNlKFwiLVwiLCBcIuKAk1wiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHRlcm0gPSBJbnB1dHMucmFkaW8oW1wiYWxsXCIsIC4uLnRlcm1zLm1hcCh0ID0+IHQudGVybSldLCB7dmFsdWU6IFwiYWxsXCIsIGZvcm1hdDogdCA9PiB0ID09PSBcImFsbFwiID8gYEFsbCAoJHt0ZXJtc1swXS5sYWJlbC5zbGljZSgwLCA0KX3igJMke21ldGEuY3VycmVudC5kYXRlLnNsaWNlKDAsIDQpfSlgIDogZGFzaCh0ZXJtcy5maW5kKHggPT4geC50ZXJtID09PSB0KS5sYWJlbCl9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic2VsID0gdGVybSA9PT0gXCJhbGxcIiA/IG51bGwgOiB0ZXJtcy5maW5kKHQgPT4gdC50ZXJtID09PSB0ZXJtKVxudERhdGEgPSB0ZXJtID09PSBcImFsbFwiID8gdHJlbmRzIDogdHJlbmRzLmZpbHRlcihkID0+IGQudGVybSA9PT0gdGVybSlcbnBEYXRhID0gdGVybSA9PT0gXCJhbGxcIiA/IHBvbGxzIDogcG9sbHMuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0ZXJtKVxucGFydHlMaXN0ID0gWy4uLm5ldyBTZXQodERhdGEubWFwKGQgPT4gZC5wYXJ0eSkpXS5zb3J0KChhLCBiKSA9PiBhID09PSBcIk9USEVSXCIgPyAxIDogYiA9PT0gXCJPVEhFUlwiID8gLTEgOiBkMy5tYXgodERhdGEsIGQgPT4gZC5wYXJ0eSA9PT0gYiA/IGQubWVkaWFuIDogMCkgLSBkMy5tYXgodERhdGEsIGQgPT4gZC5wYXJ0eSA9PT0gYSA/IGQubWVkaWFuIDogMCkpXG5zZWxcbiAgPyBodG1sYDxkaXYgY2xhc3M9XCJtZXRhLXJvd1wiPjxzcGFuPjxiPiR7c2VsLnBvbGxzfSBwb2xsczwvYj4gaW4gdGhlIG1vZGVsPC9zcGFuPjxzcGFuPkZpcnN0IHBvbGwsIGZpZWxkd29yayBlbmRlZCA8Yj4ke2ZkYXRlKHNlbC5maXJzdF9wb2xsLCBMKX08L2I+PC9zcGFuPjxzcGFuPkxhdGVzdCBwb2xsLCBmaWVsZHdvcmsgZW5kZWQgPGI+JHtmZGF0ZShzZWwubGFzdF9wb2xsLCBMKX08L2I+PC9zcGFuPjwvZGl2PmBcbiAgOiBodG1sYDxkaXYgY2xhc3M9XCJtZXRhLXJvd1wiPjxzcGFuPjxiPiR7ZDMuc3VtKHRlcm1zLCB0ID0+IHQucG9sbHMpfSBwb2xsczwvYj4gaW4gdGhlIG1vZGVsLCBhY3Jvc3MgJHt0ZXJtcy5sZW5ndGh9IHRlcm1zPC9zcGFuPjxzcGFuPkxhdGVzdCBwb2xsLCBmaWVsZHdvcmsgZW5kZWQgPGI+JHtmZGF0ZSh0ZXJtcy5hdCgtMSkubGFzdF9wb2xsLCBMKX08L2I+PC9zcGFuPjwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBzaG93biA9IElucHV0cy5jaGVja2JveChwYXJ0eUxpc3QsIHt2YWx1ZTogcGFydHlMaXN0LmZpbHRlcihwID0+IHAgIT09IFwiT1RIRVJcIiAmJiAodGVybSAhPT0gXCJhbGxcIiB8fCBkMy5tYXgodERhdGEsIGQgPT4gZC5wYXJ0eSA9PT0gcCA/IGQubWVkaWFuIDogMCkgPj0gNSkpLCBmb3JtYXQ6IHAgPT4gaHRtbGA8c3BhbiBzdHlsZT1cImNvbG9yOiR7dGV4dENvbG9yKHApfTtmb250LXdlaWdodDo2MDBcIj4ke2xhYmVsKHAsIEwpfTwvc3Bhbj5gfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBzaG93UG9sbHMgPSBJbnB1dHMudG9nZ2xlKHtsYWJlbDogXCJQb2xsc1wiLCB2YWx1ZTogdGVybSAhPT0gXCJhbGxcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0cmVuZENoYXJ0KFBsb3QsIGQzLCB0RGF0YSwgcERhdGEsIHtsYW5nOiBMLCB3aWR0aDogd2lkdGggLSAyNCwgcGFydGllczogc2hvd24sIHNob3dQb2xscywgaGVpZ2h0OiA1MDAsIGVsZWN0aW9uczogdGVybSA9PT0gXCJhbGxcIiA/IGVsZWN0aW9ucy5zbGljZSgxKSA6IFtdfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndGVybScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzaG93bicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzaG93UG9sbHMnKSJ9XX0=
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7dHJlbmRDaGFydCwgd29yZHMsIGRhdGUgYXMgZmRhdGUsIGxhYmVsLCB0ZXh0Q29sb3J9IGZyb20gXCIuL19zaGFyZWQvcm9waS5qc1wiXHJcbkwgPSBcImVuXCJcclxubWV0YSA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL21ldGEuanNvblwiKS5qc29uKClcclxudHJlbmRzID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvdHJlbmRzLmNzdlwiKS5jc3Yoe3R5cGVkOiB0cnVlfSlcclxucG9sbHMgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS9wb2xscy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXHJcbnRlcm1zID0gbWV0YS50ZXJtc1xyXG5lbGVjdGlvbnMgPSB0ZXJtcy5tYXAodCA9PiAoe2RhdGU6IGQzLm1pbih0cmVuZHMuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0LnRlcm0pLCBkID0+IGQuZGF0ZSksIGxhYmVsOiBgJHt0LmxhYmVsLnNsaWNlKDAsIDQpfSBlbGVjdGlvbmB9KSlcclxuZGFzaCA9IHMgPT4gcy5yZXBsYWNlKFwiLVwiLCBcIuKAk1wiKVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgdGVybSA9IElucHV0cy5yYWRpbyhbXCJhbGxcIiwgLi4udGVybXMubWFwKHQgPT4gdC50ZXJtKV0sIHt2YWx1ZTogXCJhbGxcIiwgZm9ybWF0OiB0ID0+IHQgPT09IFwiYWxsXCIgPyBgQWxsICgke3Rlcm1zWzBdLmxhYmVsLnNsaWNlKDAsIDQpfeKAkyR7bWV0YS5jdXJyZW50LmRhdGUuc2xpY2UoMCwgNCl9KWAgOiBkYXNoKHRlcm1zLmZpbmQoeCA9PiB4LnRlcm0gPT09IHQpLmxhYmVsKX0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNlbCA9IHRlcm0gPT09IFwiYWxsXCIgPyBudWxsIDogdGVybXMuZmluZCh0ID0+IHQudGVybSA9PT0gdGVybSlcclxudERhdGEgPSB0ZXJtID09PSBcImFsbFwiID8gdHJlbmRzIDogdHJlbmRzLmZpbHRlcihkID0+IGQudGVybSA9PT0gdGVybSlcclxucERhdGEgPSB0ZXJtID09PSBcImFsbFwiID8gcG9sbHMgOiBwb2xscy5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0pXHJcbnBhcnR5TGlzdCA9IFsuLi5uZXcgU2V0KHREYXRhLm1hcChkID0+IGQucGFydHkpKV0uc29ydCgoYSwgYikgPT4gYSA9PT0gXCJPVEhFUlwiID8gMSA6IGIgPT09IFwiT1RIRVJcIiA/IC0xIDogZDMubWF4KHREYXRhLCBkID0+IGQucGFydHkgPT09IGIgPyBkLm1lZGlhbiA6IDApIC0gZDMubWF4KHREYXRhLCBkID0+IGQucGFydHkgPT09IGEgPyBkLm1lZGlhbiA6IDApKVxyXG5zZWxcclxuICA/IGh0bWxgPGRpdiBjbGFzcz1cIm1ldGEtcm93XCI+PHNwYW4+PGI+JHtzZWwucG9sbHN9IHBvbGxzPC9iPiBpbiB0aGUgbW9kZWw8L3NwYW4+PHNwYW4+Rmlyc3QgcG9sbCwgZmllbGR3b3JrIGVuZGVkIDxiPiR7ZmRhdGUoc2VsLmZpcnN0X3BvbGwsIEwpfTwvYj48L3NwYW4+PHNwYW4+TGF0ZXN0IHBvbGwsIGZpZWxkd29yayBlbmRlZCA8Yj4ke2ZkYXRlKHNlbC5sYXN0X3BvbGwsIEwpfTwvYj48L3NwYW4+PC9kaXY+YFxyXG4gIDogaHRtbGA8ZGl2IGNsYXNzPVwibWV0YS1yb3dcIj48c3Bhbj48Yj4ke2QzLnN1bSh0ZXJtcywgdCA9PiB0LnBvbGxzKX0gcG9sbHM8L2I+IGluIHRoZSBtb2RlbCwgYWNyb3NzICR7d29yZHModGVybXMubGVuZ3RoLCBcImZcIiwgTCl9IHRlcm1zPC9zcGFuPjxzcGFuPkxhdGVzdCBwb2xsLCBmaWVsZHdvcmsgZW5kZWQgPGI+JHtmZGF0ZSh0ZXJtcy5hdCgtMSkubGFzdF9wb2xsLCBMKX08L2I+PC9zcGFuPjwvZGl2PmBcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHNob3duID0gSW5wdXRzLmNoZWNrYm94KHBhcnR5TGlzdCwge3ZhbHVlOiBwYXJ0eUxpc3QuZmlsdGVyKHAgPT4gcCAhPT0gXCJPVEhFUlwiICYmICh0ZXJtICE9PSBcImFsbFwiIHx8IGQzLm1heCh0RGF0YSwgZCA9PiBkLnBhcnR5ID09PSBwID8gZC5tZWRpYW4gOiAwKSA+PSA1KSksIGZvcm1hdDogcCA9PiBodG1sYDxzcGFuIHN0eWxlPVwiY29sb3I6JHt0ZXh0Q29sb3IocCl9O2ZvbnQtd2VpZ2h0OjYwMFwiPiR7bGFiZWwocCwgTCl9PC9zcGFuPmB9KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygc2hvd1BvbGxzID0gSW5wdXRzLnRvZ2dsZSh7bGFiZWw6IFwiUG9sbHNcIiwgdmFsdWU6IHRlcm0gIT09IFwiYWxsXCJ9KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0cmVuZENoYXJ0KFBsb3QsIGQzLCB0RGF0YSwgcERhdGEsIHtsYW5nOiBMLCB3aWR0aDogd2lkdGggLSAyNCwgcGFydGllczogc2hvd24sIHNob3dQb2xscywgaGVpZ2h0OiA1MDAsIGVsZWN0aW9uczogdGVybSA9PT0gXCJhbGxcIiA/IGVsZWN0aW9ucy5zbGljZSgxKSA6IFtdfSlcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd0ZXJtJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3Nob3duJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3Nob3dQb2xscycpIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -836,7 +882,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University<br>The estimates summarise published polls; they are not a forecast.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

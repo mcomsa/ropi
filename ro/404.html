@@ -41,7 +41,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="/ropi/ro/site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="/ropi/ro/site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="/ropi/ro/site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="/ropi/ro/site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="/ropi/ro/site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -96,7 +96,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="/ropi/ro/terms.html"> 
-<span class="menu-text">Cicluri</span></a>
+<span class="menu-text">Legislaturi</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="/ropi/ro/seats.html"> 
@@ -104,7 +104,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="/ropi/ro/house-effects.html"> 
-<span class="menu-text">Firme de sondaje</span></a>
+<span class="menu-text">Institute de sondare</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="/ropi/ro/evaluation.html"> 
@@ -190,6 +190,28 @@ ul.task-list li input[type="checkbox"] {
 
   });
 
+  // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
+
+  var alignFooter = function () {
+
+    var main = document.querySelector("main"), foot = document.querySelector(".nav-footer");
+
+    if (!main || !foot) return;
+
+    var m = main.getBoundingClientRect(), f = foot.getBoundingClientRect();
+
+    foot.style.paddingLeft = Math.max(0, m.left - f.left) + "px";
+
+    foot.style.paddingRight = Math.max(0, f.right - m.right) + "px";
+
+  };
+
+  alignFooter();
+
+  window.addEventListener("resize", alignFooter);
+
+  window.addEventListener("load", alignFooter);
+
   // "updated on" note in the footer of every page, from the exported data
 
   var lang = document.documentElement.lang === "en" ? "en" : "ro";
@@ -208,17 +230,41 @@ ul.task-list li input[type="checkbox"] {
 
     };
 
-    var p = document.createElement("div");
+    // three centred lines (author, 11.12): name and author; the dates; the disclaimer
+
+    var p = document.createElement("span");
 
     p.className = "updated-note";
 
-    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+    p.textContent = (lang === "en" ? "Poll register updated on " : "Registrul de sondaje actualizat pe ") + fmt(m.data_day) +
 
-      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+      (m.built ? (lang === "en" ? " · site built on " : " · site generat pe ") + fmt(m.built) : "");
 
-    foot.appendChild(p);
+    var br = foot.querySelector("br");
+
+    if (br) br.after(p, document.createElement("br")); else foot.appendChild(p);
 
   }).catch(function () {});
+
+  // charts: role="img" and a name taken from the section heading (the svg is drawn later by OJS)
+
+  var nameCharts = function () {
+
+    document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
+
+      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+
+      var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
+
+      if (!h) h = document.querySelector("main h1");
+
+      if (h) { s.setAttribute("role", "img"); s.setAttribute("aria-label", h.textContent.trim()); }
+
+    });
+
+  };
+
+  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
 
 })();
 
@@ -624,7 +670,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Universitatea Babeș-Bolyai · Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Universitatea Babeș-Bolyai<br>Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

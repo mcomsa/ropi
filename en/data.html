@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -216,11 +216,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-data-behind-the-charts" class="level1">
 <h1>The data behind the charts</h1>
-<p>Every number on the site comes from the files below, in CSV format (comma separator, decimal point, UTF-8 encoding). Shares are in percentage points.</p>
+<p>Every number on the site comes from the files below, in CSV format (comma separator, decimal point, UTF-8 encoding). Party shares are percentages (0–100), and differences and errors are in percentage points; <code>coverage90</code>, <code>share_better</code> and the probabilities are proportions from 0 to 1.</p>
 </section>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="24" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 23;"><span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;Data up to: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest estimate: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">date</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Site built: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="24" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 23;"><span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;Poll register updated on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest estimate: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">date</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Site built on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="expression">
 
@@ -231,37 +231,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="ropi-h" data-anchor-id="files">Files</h2>
 <div class="files">
 <ul>
-<li><a href="_shared/data/trends.csv"><code>trends.csv</code></a> <span class="desc">ROPI’s estimates, once a week, for each term and party. Columns: <code>term</code> (year of the election that opens the term), <code>date</code>, <code>party</code>, <code>median</code>, <code>lo</code> and <code>hi</code> (bounds of the 90% interval). The first row of each term is the election result.</span></li>
-<li><a href="_shared/data/polls.csv"><code>polls.csv</code></a> <span class="desc">The polls used by the model, one row per poll and party. Columns: <code>poll_id</code>, <code>term</code>, <code>date</code> (midpoint of fieldwork), <code>fieldstart</code> and <code>fieldend</code> (start and end of fieldwork), <code>pubdate</code> (publication date, where known), <code>firm</code> (pollster; “Unknown” when not known), <code>company</code> (group used by the model; “Other” groups the pollsters with few polls), <code>n</code> (published sample), <code>mode</code> (<code>cati</code> phone, <code>f2f</code> face to face, <code>online</code>, <code>rdr</code> random-digit phone, <code>online+cati</code>), <code>party</code>, <code>share</code> (published share, of valid answers, as it enters the model; for OTHER, 100 minus the named parties). Before a party gets its own series, its share is included in OTHER. The shares of a poll do not always add up to 100, because some pollsters do not publish every party.</span></li>
-<li><a href="_shared/data/house_effects.csv"><code>house_effects.csv</code></a> <span class="desc">House effects, by term, pollster and party. Columns: <code>term</code>, <code>company</code> (“Other” groups the pollsters with few polls), <code>party</code>, <code>polls</code> (number of polls), <code>median</code>, <code>lo</code>, <code>hi</code>.</span></li>
+<li><a href="_shared/data/trends.csv"><code>trends.csv</code></a> <span class="desc">ROPI’s estimates, once a week, for each term and party. Columns: <code>term</code> (year of the election that opens the term), <code>date</code>, <code>party</code>, <code>median</code>, <code>lo</code> and <code>hi</code> (bounds of the 90% interval). On the first date of each term, the rows give the result of the election that opens it.</span></li>
+<li><a href="_shared/data/polls.csv"><code>polls.csv</code></a> <span class="desc">The polls used by the model, one row per poll and party. Columns: <code>poll_id</code>, <code>term</code>, <code>date</code> (midpoint of fieldwork), <code>fieldstart</code> and <code>fieldend</code> (start and end of fieldwork), <code>pubdate</code> (publication date, where known; missing for many polls and used neither in the model nor in the evaluation), <code>firm</code> (pollster; “Unknown” when not known), <code>company</code> (group used by the model; “Other” groups the pollsters with few polls), <code>n</code> (published sample), <code>mode</code> (<code>cati</code> phone, <code>f2f</code> face to face, <code>online</code>, <code>rdr</code> random-digit phone, <code>online+cati</code>), <code>party</code>, <code>share</code> (published share, of valid answers, as it enters the model; for OTHER, the remainder to 100 when the poll reports every separately tracked party; otherwise missing). Before a party gets its own series, its share is included in OTHER. The shares of a poll do not always add up to 100, because some pollsters do not publish every party.</span></li>
+<li><a href="_shared/data/house_effects.csv"><code>house_effects.csv</code></a> <span class="desc">House effects, by term, pollster and party. Columns: <code>term</code>, <code>company</code> (“Other” groups the pollsters with few polls and the polls with no identified pollster), <code>party</code>, <code>polls</code> (number of polls), <code>median</code>, <code>lo</code>, <code>hi</code> (in percentage points).</span></li>
 <li><a href="_shared/data/seats_draws.csv"><code>seats_draws.csv</code></a> <span class="desc">The seats calculated for 1,000 model draws at the latest estimate (Seats page). Columns: <code>draw</code>, <code>chamber</code> (<code>CD</code> Chamber of Deputies, <code>S</code> Senate) and one column per party. The summaries, with the allocation rule, are in <code>meta.json</code>, under <code>current.seats</code>.</span></li>
-<li><a href="_shared/data/seats_validation.csv"><code>seats_validation.csv</code></a> <span class="desc">The check of the allocation rule on the 2016, 2020 and 2024 elections. Columns: <code>year</code>, <code>chamber</code>, <code>party</code>, <code>actual</code> (seats won), <code>pred</code> (seats calculated from the shares without the diaspora vote), <code>err</code>.</span></li>
-<li><a href="_shared/data/eval_election.csv"><code>eval_election.csv</code></a> <span class="desc">Comparison with the 2020 and 2024 election results. Columns: <code>election</code>, <code>estimator</code> (method), <code>n_parties</code>, <code>mae</code> (mean absolute error), <code>coverage90</code> (share of parties whose result lies in the 90% interval; ROPI only).</span></li>
-<li><a href="_shared/data/eval_party.csv"><code>eval_party.csv</code></a> <span class="desc">The same comparison, by party. Columns: <code>election</code>, <code>party</code>, <code>est</code>, <code>lo</code>, <code>hi</code>, <code>result</code>, <code>err</code> (estimate minus result), <code>covered</code>.</span></li>
-<li><a href="_shared/data/validation_mae.csv"><code>validation_mae.csv</code></a> and <a href="_shared/data/validation_diff.csv"><code>validation_diff.csv</code></a> <span class="desc">Validation on later polls (30-day window). Mean error of each method and its difference from ROPI. Columns: <code>method</code> (<code>model</code> or <code>model_house_avail</code>), <code>benchmark</code>, <code>mean_diff</code> (ROPI’s error minus the benchmark’s error: a negative value means ROPI is closer), <code>lo</code>, <code>hi</code> (90% bootstrap interval), <code>share_better</code> (share of polls for which ROPI is closer).</span></li>
-<li><a href="_shared/data/meta.json"><code>meta.json</code></a> <span class="desc">Build dates, number of polls and pollsters per term (<code>first_poll</code> and <code>last_poll</code> are the days fieldwork ended), latest estimate. For the current term: change over 4 weeks (<code>change4w</code>, with its 90% interval), probability of an increase (<code>p_up</code>), probability of being above the 5% threshold (<code>p_threshold</code>) and the differences between pairs of parties (<code>pairs</code>, with <code>p_a_ahead</code>), all computed from the model’s posterior draws.</span></li>
+<li><a href="_shared/data/seats_validation.csv"><code>seats_validation.csv</code></a> <span class="desc">The check of the allocation rule on the 2016, 2020 and 2024 elections. Columns: <code>year</code>, <code>chamber</code>, <code>party</code>, <code>actual</code> (seats won), <code>pred</code> (seats calculated from the shares over votes cast in Romania), <code>err</code> (calculated minus won).</span></li>
+<li><a href="_shared/data/eval_election.csv"><code>eval_election.csv</code></a> <span class="desc">Comparison with the 2020 and 2024 election results. Columns: <code>election</code>, <code>estimator</code> (method), <code>n_parties</code> (number of evaluated categories, OTHER included), <code>mae</code> (mean absolute error), <code>coverage90</code> (proportion of categories whose result lies in the 90% interval; ROPI only).</span></li>
+<li><a href="_shared/data/eval_party.csv"><code>eval_party.csv</code></a> <span class="desc">The same comparison, by party. Columns: <code>election</code>, <code>party</code>, <code>est</code>, <code>lo</code>, <code>hi</code>, <code>result</code>, <code>err</code> (estimate minus result), <code>covered</code> (TRUE when the result lies in the interval).</span></li>
+<li><a href="_shared/data/validation_mae.csv"><code>validation_mae.csv</code></a> and <a href="_shared/data/validation_diff.csv"><code>validation_diff.csv</code></a> <span class="desc">Validation on later polls (by fieldwork date; 30-day window). <code>validation_mae.csv</code>: <code>method</code> and <code>mae</code> (mean absolute error). <code>validation_diff.csv</code>: <code>method</code> (the ROPI variant: <code>model</code> or <code>model_house_avail</code>), <code>benchmark</code>, <code>mean_diff</code> (the variant’s error minus the benchmark’s error: a negative value means the variant is closer), <code>lo</code>, <code>hi</code> (90% bootstrap interval), <code>share_better</code> (proportion of polls for which the variant has a lower error).</span></li>
+<li><a href="_shared/data/meta.json"><code>meta.json</code></a> <span class="desc">Build dates, number of polls per term (<code>first_poll</code> and <code>last_poll</code> are the days fieldwork ended), the modelled pollster groups (<code>firms</code>), latest estimate. For the current term: change over four weeks (<code>change4w</code>, with its 90% interval), probability of an increase (<code>p_up</code>), probability that the estimate reaches 5% nationally (<code>p_threshold</code>) and the differences between pairs of parties (<code>pairs</code>, with <code>p_a_ahead</code>), all computed from the model’s posterior draws.</span></li>
 </ul>
 </div>
-<p>Party codes: PSD, PNL, USR (in 2016–2020, with PLUS added), AUR, UDMR, PMP (in 2020–2024, with Force of the Right added), PRORO (PRO Romania; in 2016–2020, with ALDE added), PUSL (Social Liberal Humanist Party), SOSRO (S.O.S. Romania), REPER (Renewing Romania’s European Project), POT (Party of Young People), SENS (Health, Education, Nature, Sustainability Party). In the evaluation files, USRPLUS (USR PLUS Alliance, 2020) and PMPFD (PMP–FD, 2024) are the election results of USR and PMP. OTHER groups the remaining parties. The list of tracked parties differs from one term to another (see the <a href="./method.html">Method</a> page).</p>
-<p>Method codes: <code>model</code> (the ROPI estimate), <code>model_house_avail</code> (ROPI with the pollster’s house effect, where available), <code>last_poll</code> (last poll), <code>last3</code> (mean of the last 3 polls), <code>mean30</code> and <code>mean60</code> (30- and 60-day means), <code>wmean30</code> (30-day mean weighted by valid answers), <code>firm_last60</code> (mean of each pollster’s last poll in 60 days), <code>mean60_firm</code> (60-day mean plus the pollster’s offset), <code>loess</code> (local regression), <code>ewma</code> (exponentially weighted mean, 14-day half-life).</p>
+<p>Party codes: PSD, PNL, USR (in 2016–2020, with PLUS from <span><span id="ojs-element-id-1"></span>),</span> AUR, UDMR, PMP (in 2020–2024, with Force of the Right added), ALDE (Alliance of Liberals and Democrats, 2016–2020, until its merger with PRO Romania), PLUS (Freedom, Unity and Solidarity Party, 2016–2020, until its merger with USR), PRORO (PRO Romania; in 2016–2020, with ALDE from <span><span id="ojs-element-id-2"></span>),</span> PUSL (Social Liberal Humanist Party), SOSRO (S.O.S. Romania), REPER (Renewing Romania’s European Project), POT (Party of Young People), SENS (Health, Education, Nature, Sustainability Party). In the evaluation files, USRPLUS (USR PLUS Alliance, 2020) and PMPFD (PMP–FD, 2024) are the election results of USR and PMP. OTHER groups the remaining parties. The list of tracked parties differs from one term to another (see the <a href="./method.html">Method</a> page).</p>
+<p>Method codes: <code>model</code> (the ROPI estimate), <code>model_house_avail</code> (ROPI adjusted for the house effect: the house effect of the poll’s pollster is added, where it has enough polls), <code>last_poll</code> (last poll), <code>last3</code> (mean of the last three polls), <code>mean30</code> and <code>mean60</code> (30- and 60-day means), <code>wmean30</code> (30-day mean weighted by valid answers), <code>firm_last60</code> (mean of each pollster’s last poll in 60 days), <code>mean60_firm</code> (60-day mean plus the pollster’s offset), <code>firm_persist</code> (latest share reported for the party by the same pollster; the mean of the pollsters’ latest shares where there is none), <code>loess</code> (local regression), <code>ewma</code> (exponentially weighted mean, <span><span id="ojs-element-id-3"></span>-day</span> half-life).</p>
 </section>
-<section id="how-to-cite" class="level2 ropi-h">
-<h2 class="ropi-h" data-anchor-id="how-to-cite">How to cite</h2>
+<section id="updates-and-versions" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="updates-and-versions">Updates and versions</h2>
+<p>The site is updated by hand, after new polls appear, with no fixed schedule. At each update the model is re-estimated with the new polls and the files above are replaced. The version is given by the date of the poll register. Earlier versions of the files can be recovered from the history of the GitHub repository that publishes the site.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="48" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 47;"><span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="cite"&gt;Comșa, M. (</span><span class="sc">${</span>meta<span class="op">.</span><span class="at">built</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs">). &lt;i&gt;Romanian Polling Indicator (ROPI): Romanian parliamentary voting intentions&lt;/i&gt; [dataset and website]. Data up to </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">. https://mcomsa.github.io/ropi/&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="50" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 49;"><span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Current version: the poll register of &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;, with </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> t) <span class="kw">=&gt;</span> s <span class="op">+</span> t<span class="op">.</span><span class="at">polls</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs"> polls in the model; the estimates come from </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">source</span> <span class="op">===</span> <span class="st">"article"</span> <span class="op">?</span> <span class="st">"the runs used in the article"</span> <span class="op">:</span> <span class="st">"the automatic update"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
 </div>
 </div>
 </div>
-<p>The article describing the model and its evaluation is in preparation; the reference will be added here after publication. The model builds on the Irish Polling Indicator: Louwerse, T. (2016). Improving opinion poll reporting: the Irish Polling Indicator. <em>Irish Political Studies</em>, 31(4), 541–566. <a href="https://doi.org/10.1080/07907184.2016.1213719">doi:10.1080/07907184.2016.1213719</a></p>
+</section>
+<section id="how-to-cite" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="how-to-cite">How to cite</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="56" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 55;"><span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="cite"&gt;Comșa, M. (2026). ROPI: a Bayesian tracker of Romanian parliamentary voting intentions. &lt;i&gt;Romanian Journal of Political Science&lt;/i&gt;, forthcoming (December 2026 issue).&lt;/div&gt;</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p&gt;When you use the data on this site, also give the date of the register version (</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">), because the files are updated.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
 </section>
 <section id="licence" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="licence">Licence</h2>
-<p>The data on this site (estimates, house effects, polls and evaluation tables) are published under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. You may use them, including commercially, provided you cite the source as above.</p>
+<p>The data on this site (estimates, house effects, polls and evaluation tables) are published under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. You may reuse them, including commercially, with attribution: cite the article above, link to the licence and indicate whether you changed them.</p>
 
 
+<div class="ojs-auto-generated hidden">
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7ZmRhdGUobWV0YS5ydWxlcy5tZXJnZV9wbHVzLCBMKX08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTEifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke2ZkYXRlKG1ldGEucnVsZXMubWVyZ2VfYWxkZSwgTCl9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0yIn0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHttZXRhLnJ1bGVzLmV3bWFfaGFsZmxpZmV9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0zIn1dfQ==
+</script>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -301,6 +318,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
   });
 
+  // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
+
+  var alignFooter = function () {
+
+    var main = document.querySelector("main"), foot = document.querySelector(".nav-footer");
+
+    if (!main || !foot) return;
+
+    var m = main.getBoundingClientRect(), f = foot.getBoundingClientRect();
+
+    foot.style.paddingLeft = Math.max(0, m.left - f.left) + "px";
+
+    foot.style.paddingRight = Math.max(0, f.right - m.right) + "px";
+
+  };
+
+  alignFooter();
+
+  window.addEventListener("resize", alignFooter);
+
+  window.addEventListener("load", alignFooter);
+
   // "updated on" note in the footer of every page, from the exported data
 
   var lang = document.documentElement.lang === "en" ? "en" : "ro";
@@ -319,24 +358,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
     };
 
-    var p = document.createElement("div");
+    // three centred lines (author, 11.12): name and author; the dates; the disclaimer
+
+    var p = document.createElement("span");
 
     p.className = "updated-note";
 
-    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+    p.textContent = (lang === "en" ? "Poll register updated on " : "Registrul de sondaje actualizat pe ") + fmt(m.data_day) +
 
-      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+      (m.built ? (lang === "en" ? " · site built on " : " · site generat pe ") + fmt(m.built) : "");
 
-    foot.appendChild(p);
+    var br = foot.querySelector("br");
+
+    if (br) br.after(p, document.createElement("br")); else foot.appendChild(p);
 
   }).catch(function () {});
+
+  // charts: role="img" and a name taken from the section heading (the svg is drawn later by OJS)
+
+  var nameCharts = function () {
+
+    document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
+
+      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+
+      var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
+
+      if (!h) h = document.querySelector("main h1");
+
+      if (h) { s.setAttribute("role", "img"); s.setAttribute("aria-label", h.textContent.trim()); }
+
+    });
+
+  };
+
+  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
 
 })();
 
 </script>
 
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZX0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcclxuTCA9IFwiZW5cIlxyXG5tZXRhID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvbWV0YS5qc29uXCIpLmpzb24oKVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxkaXYgY2xhc3M9XCJtZXRhLXJvd1wiPjxzcGFuPkRhdGEgdXAgdG86IDxiPiR7ZmRhdGUobWV0YS5kYXRhX2RheSwgTCl9PC9iPjwvc3Bhbj48c3Bhbj5MYXRlc3QgZXN0aW1hdGU6IDxiPiR7ZmRhdGUobWV0YS5jdXJyZW50LmRhdGUsIEwpfTwvYj48L3NwYW4+PHNwYW4+U2l0ZSBidWlsdDogPGI+JHtmZGF0ZShtZXRhLmJ1aWx0LCBMKX08L2I+PC9zcGFuPjwvZGl2PmBcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8ZGl2IGNsYXNzPVwiY2l0ZVwiPkNvbciZYSwgTS4gKCR7bWV0YS5idWlsdC5zbGljZSgwLCA0KX0pLiA8aT5Sb21hbmlhbiBQb2xsaW5nIEluZGljYXRvciAoUk9QSSk6IFJvbWFuaWFuIHBhcmxpYW1lbnRhcnkgdm90aW5nIGludGVudGlvbnM8L2k+IFtkYXRhc2V0IGFuZCB3ZWJzaXRlXS4gRGF0YSB1cCB0byAke2ZkYXRlKG1ldGEuZGF0YV9kYXksIEwpfS4gaHR0cHM6Ly9tY29tc2EuZ2l0aHViLmlvL3JvcGkvPC9kaXY+YFxyXG4ifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZX0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcclxuTCA9IFwiZW5cIlxyXG5tZXRhID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvbWV0YS5qc29uXCIpLmpzb24oKVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxkaXYgY2xhc3M9XCJtZXRhLXJvd1wiPjxzcGFuPlBvbGwgcmVnaXN0ZXIgdXBkYXRlZCBvbiA8Yj4ke2ZkYXRlKG1ldGEuZGF0YV9kYXksIEwpfTwvYj48L3NwYW4+PHNwYW4+TGF0ZXN0IHBvbGwsIGZpZWxkd29yayBlbmRlZCA8Yj4ke2ZkYXRlKG1ldGEudGVybXMuYXQoLTEpLmxhc3RfcG9sbCwgTCl9PC9iPjwvc3Bhbj48c3Bhbj5MYXRlc3QgZXN0aW1hdGU6IDxiPiR7ZmRhdGUobWV0YS5jdXJyZW50LmRhdGUsIEwpfTwvYj48L3NwYW4+PHNwYW4+U2l0ZSBidWlsdCBvbiA8Yj4ke2ZkYXRlKG1ldGEuYnVpbHQsIEwpfTwvYj48L3NwYW4+PC9kaXY+YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxwPkN1cnJlbnQgdmVyc2lvbjogdGhlIHBvbGwgcmVnaXN0ZXIgb2YgPGI+JHtmZGF0ZShtZXRhLmRhdGFfZGF5LCBMKX08L2I+LCB3aXRoICR7bWV0YS50ZXJtcy5yZWR1Y2UoKHMsIHQpID0+IHMgKyB0LnBvbGxzLCAwKX0gcG9sbHMgaW4gdGhlIG1vZGVsOyB0aGUgZXN0aW1hdGVzIGNvbWUgZnJvbSAke21ldGEuc291cmNlID09PSBcImFydGljbGVcIiA/IFwidGhlIHJ1bnMgdXNlZCBpbiB0aGUgYXJ0aWNsZVwiIDogXCJ0aGUgYXV0b21hdGljIHVwZGF0ZVwifS48L3A+YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxkaXYgY2xhc3M9XCJjaXRlXCI+Q29tyJlhLCBNLiAoMjAyNikuIFJPUEk6IGEgQmF5ZXNpYW4gdHJhY2tlciBvZiBSb21hbmlhbiBwYXJsaWFtZW50YXJ5IHZvdGluZyBpbnRlbnRpb25zLiA8aT5Sb21hbmlhbiBKb3VybmFsIG9mIFBvbGl0aWNhbCBTY2llbmNlPC9pPiwgZm9ydGhjb21pbmcgKERlY2VtYmVyIDIwMjYgaXNzdWUpLjwvZGl2PlxyXG48cD5XaGVuIHlvdSB1c2UgdGhlIGRhdGEgb24gdGhpcyBzaXRlLCBhbHNvIGdpdmUgdGhlIGRhdGUgb2YgdGhlIHJlZ2lzdGVyIHZlcnNpb24gKCR7ZmRhdGUobWV0YS5kYXRhX2RheSwgTCl9KSwgYmVjYXVzZSB0aGUgZmlsZXMgYXJlIHVwZGF0ZWQuPC9wPmBcclxuIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -746,7 +809,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University<br>The estimates summarise published polls; they are not a forecast.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

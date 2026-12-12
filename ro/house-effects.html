@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Cât de diferit măsoară firmele de sondaje: efectele de casă estimate de ROPI, pe partide și cicluri electorale.">
+<meta name="description" content="Cum diferă estimările institutelor de sondare: efectele de institut estimate de ROPI, pe partide și legislaturi.">
 
-<title>Diferențele dintre firmele de sondaje – ROPI</title>
+<title>Diferențele dintre institutele de sondare – ROPI</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -98,14 +98,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
-<meta property="og:title" content="Diferențele dintre firmele de sondaje">
-<meta property="og:description" content="Cât de diferit măsoară firmele de sondaje: efectele de casă estimate de ROPI, pe partide și cicluri electorale.">
+<meta property="og:title" content="Diferențele dintre institutele de sondare">
+<meta property="og:description" content="Cum diferă estimările institutelor de sondare: efectele de institut estimate de ROPI, pe partide și legislaturi.">
 <meta property="og:image" content="https://mcomsa.github.io/ropi/ro/_shared/og.png">
 <meta property="og:site_name" content="ROPI">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="Diferențele dintre firmele de sondaje">
-<meta name="twitter:description" content="Cât de diferit măsoară firmele de sondaje: efectele de casă estimate de ROPI, pe partide și cicluri electorale.">
+<meta name="twitter:title" content="Diferențele dintre institutele de sondare">
+<meta name="twitter:description" content="Cum diferă estimările institutelor de sondare: efectele de institut estimate de ROPI, pe partide și legislaturi.">
 <meta name="twitter:image" content="https://mcomsa.github.io/ropi/ro/_shared/og.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
@@ -134,7 +134,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./terms.html"> 
-<span class="menu-text">Cicluri</span></a>
+<span class="menu-text">Legislaturi</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./seats.html"> 
@@ -142,7 +142,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./house-effects.html" aria-current="page"> 
-<span class="menu-text">Firme de sondaje</span></a>
+<span class="menu-text">Institute de sondare</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./evaluation.html"> 
@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {label<span class="op">,</span> fullName<span class="op">,</span> color<span class="op">,</span> textColor<span class="op">,</span> pct<span class="op">,</span> signed} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {label<span class="op">,</span> textColor<span class="op">,</span> words <span class="im">as</span> cuv} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {houseChart} <span class="im">from</span> <span class="st">"./_shared/ropi-eval.js"</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"ro"</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
@@ -252,11 +252,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="ropi-hero ropi-hero-sm">
 <div class="kicker">
-<p>Firmele de sondaje</p>
+<p>Institutele de sondare</p>
 </div>
-<section id="cât-de-diferit-măsoară-firmele-de-sondaje" class="level1">
-<h1>Cât de diferit măsoară firmele de sondaje</h1>
-<p>Unele firme de sondaje dau constant mai mult sau mai puțin unui partid decât celelalte. Modelul estimează aceste diferențe, numite efecte de casă (house effects), pentru fiecare firmă, partid și ciclu electoral.</p>
+<section id="cum-diferă-estimările-institutelor-de-sondare" class="level1">
+<h1>Cum diferă estimările institutelor de sondare</h1>
+<p>Unele institute de sondare dau constant mai mult sau mai puțin unui partid decât celelalte. Modelul estimează aceste diferențe, numite efecte de institut (house effects), pentru fiecare institut, partid și legislatură.</p>
 </section>
 </div>
 <div class="chart-card">
@@ -271,7 +271,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="38" data-source-offset="-64"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 37;"><span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>lastT <span class="op">=</span> (() <span class="kw">=&gt;</span> { <span class="kw">const</span> t <span class="op">=</span> trends<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">;</span> <span class="kw">const</span> m <span class="op">=</span> d3<span class="op">.</span><span class="fu">max</span>(t<span class="op">,</span> d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">date</span>)<span class="op">;</span> <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Map</span>(t<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">date</span> <span class="op">===</span> m)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> [d<span class="op">.</span><span class="at">party</span><span class="op">,</span> d<span class="op">.</span><span class="at">median</span>]))<span class="op">;</span> })()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="38" data-source-offset="-71"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 37;"><span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>lastT <span class="op">=</span> (() <span class="kw">=&gt;</span> { <span class="kw">const</span> t <span class="op">=</span> trends<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">;</span> <span class="kw">const</span> m <span class="op">=</span> d3<span class="op">.</span><span class="fu">max</span>(t<span class="op">,</span> d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">date</span>)<span class="op">;</span> <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Map</span>(t<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">date</span> <span class="op">===</span> m)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> [d<span class="op">.</span><span class="at">party</span><span class="op">,</span> d<span class="op">.</span><span class="at">median</span>]))<span class="op">;</span> })()</span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>partyList <span class="op">=</span> [<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(he<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">party</span>))]<span class="op">.</span><span class="fu">filter</span>(p <span class="kw">=&gt;</span> p <span class="op">!==</span> <span class="st">"OTHER"</span>)<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> (lastT<span class="op">.</span><span class="fu">get</span>(b) <span class="op">??</span> <span class="dv">0</span>) <span class="op">-</span> (lastT<span class="op">.</span><span class="fu">get</span>(a) <span class="op">??</span> <span class="dv">0</span>))</span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>viewof party <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(partyList<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> partyList[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">format</span><span class="op">:</span> p <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;span style="color:</span><span class="sc">${</span><span class="fu">textColor</span>(p)<span class="sc">}</span><span class="vs">;font-weight:600"&gt;</span><span class="sc">${</span><span class="fu">label</span>(p<span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/span&gt;`</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -307,9 +307,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="47" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 46;"><span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>{</span>
 <span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> he<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">party</span> <span class="op">===</span> party)<span class="op">;</span></span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> up <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">lo</span> <span class="op">&gt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="at">length</span><span class="op">,</span> down <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">hi</span> <span class="op">&lt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="at">length</span><span class="op">;</span></span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;</span><span class="sc">${</span><span class="fu">fullName</span>(party<span class="op">,</span> L)<span class="sc">}</span><span class="vs">, ciclul electoral </span><span class="sc">${</span><span class="fu">dash</span>(terms<span class="op">.</span><span class="fu">find</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">.</span><span class="at">label</span>)<span class="sc">}</span><span class="vs">. Punctul e efectul estimat, bara, intervalul de </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">interval</span><span class="sc">}</span><span class="vs">%. Din </span><span class="sc">${</span>rows<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> firme, </span><span class="sc">${</span>up<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>up <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"dă"</span> <span class="op">:</span> <span class="st">"dau"</span><span class="sc">}</span><span class="vs"> partidului mai mult decât media și </span><span class="sc">${</span>down<span class="sc">}</span><span class="vs"> mai puțin; la celelalte, diferența nu se distinge de zero. „Alte firme” grupează firmele cu puține sondaje.&lt;/p&gt;`</span></span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> up <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">lo</span> <span class="op">&gt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="at">length</span><span class="op">,</span> down <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">hi</span> <span class="op">&lt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="at">length</span><span class="op">,</span> n <span class="op">=</span> rows<span class="op">.</span><span class="at">length</span><span class="op">,</span> rest <span class="op">=</span> n <span class="op">-</span> up <span class="op">-</span> down<span class="op">;</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> vb <span class="op">=</span> k <span class="kw">=&gt;</span> k <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"dă"</span> <span class="op">:</span> <span class="st">"dau"</span><span class="op">;</span></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> un <span class="op">=</span> k <span class="kw">=&gt;</span> k <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"unul"</span> <span class="op">:</span> <span class="fu">cuv</span>(k)<span class="op">;</span>   <span class="co">// institut e neutru: unul, două</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> parts <span class="op">=</span> [up <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">un</span>(up)<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">vb</span>(up)<span class="sc">}</span><span class="vs"> partidului mai mult decât media`</span> <span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>                 down <span class="op">?</span> (up <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">un</span>(down)<span class="sc">}</span><span class="vs"> mai puțin`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">un</span>(down)<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">vb</span>(down)<span class="sc">}</span><span class="vs"> partidului mai puțin decât media`</span>) <span class="op">:</span> <span class="kw">null</span>]<span class="op">.</span><span class="fu">filter</span>(<span class="bu">Boolean</span>)<span class="op">;</span></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> s <span class="op">=</span> parts<span class="op">.</span><span class="at">length</span></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>    <span class="op">?</span> <span class="vs">`Din cele </span><span class="sc">${</span><span class="fu">cuv</span>(n)<span class="sc">}</span><span class="vs"> institute sau grupuri de institute, </span><span class="sc">${</span>parts<span class="op">.</span><span class="fu">join</span>(<span class="st">", iar "</span>)<span class="sc">}${</span>rest <span class="op">?</span> <span class="vs">`; la </span><span class="sc">${</span>rest <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"celălalt"</span> <span class="op">:</span> <span class="vs">`celelalte </span><span class="sc">${</span><span class="fu">cuv</span>(rest)<span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs">, diferența nu se distinge de zero`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">.`</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> <span class="vs">`La niciunul dintre cele </span><span class="sc">${</span><span class="fu">cuv</span>(n)<span class="sc">}</span><span class="vs"> institute sau grupuri de institute, diferența față de medie nu se distinge de zero.`</span><span class="op">;</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;</span><span class="sc">${</span><span class="fu">label</span>(party<span class="op">,</span> L)<span class="sc">}</span><span class="vs">, legislatura </span><span class="sc">${</span><span class="fu">dash</span>(terms<span class="op">.</span><span class="fu">find</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">term</span> <span class="op">===</span> term)<span class="op">.</span><span class="at">label</span>)<span class="sc">}</span><span class="vs">. Punctul e efectul estimat, în puncte procentuale, iar bara, intervalul de </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">interval</span><span class="sc">}</span><span class="vs">%. </span><span class="sc">${</span>s<span class="sc">}</span><span class="vs"> „Alte institute” cuprinde institutele cu puține sondaje și sondajele fără institut identificat.&lt;/p&gt;`</span></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-5" data-nodetype="expression">
 
@@ -317,11 +324,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<section id="cum-se-citesc" class="level2 ropi-h">
-<h2 class="ropi-h" data-anchor-id="cum-se-citesc">Cum se citesc</h2>
-<p>Un efect de +2 înseamnă că firma dă de obicei partidului cu 2 puncte procentuale mai mult decât media firmelor, în același moment. Media e ponderată cu numărul de sondaje al fiecărei firme, deci firmele cu multe sondaje contează mai mult. Efectele sunt constante într-un ciclu electoral.</p>
-<p>Un efect de casă nu spune care firmă are dreptate. Reperul e media firmelor, nu votul: dacă toate firmele greșesc în aceeași direcție, modelul nu poate corecta. Față de vot, corecția nu a ajutat mereu: a mărit eroarea în 2020 și a micșorat-o în 2024. Comparația cu rezultatele alegerilor e pe pagina <a href="./evaluation.html">Evaluare</a>.</p>
-<p>Estimarea de pe prima pagină nu conține efectul de casă al niciunei firme. Când o firmă publică un sondaj nou, valoarea pe care modelul o așteaptă de la el e estimarea ajustată cu efectul lui de casă.</p>
+<section id="cum-se-interpretează-efectele-de-institut" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="cum-se-interpretează-efectele-de-institut">Cum se interpretează efectele de institut</h2>
+<p>Un efect de +2 înseamnă că institutul dă de obicei partidului cu 2 puncte procentuale mai mult decât media institutelor, în același moment. Media e ponderată cu numărul de sondaje al fiecărui institut, deci institutele cu multe sondaje contează mai mult. Efectele sunt constante într-o legislatură.</p>
+<p>Un efect de institut nu spune care institut are dreptate. Reperul e media institutelor, nu votul: dacă toate institutele greșesc în aceeași direcție, modelul nu poate corecta. Față de vot, corecția nu a ajutat mereu: a mărit eroarea în 2020 și a micșorat-o în 2024. Comparația cu rezultatele alegerilor e pe pagina <a href="./evaluation.html">Evaluare</a>.</p>
+<p>Estimarea de pe prima pagină nu conține efectul niciunui institut. Când un institut publică un sondaj nou, modelul se așteaptă ca sondajul să arate estimarea ajustată cu efectul acelui institut. În validarea pe sondaje, această predicție a fost mai bună decât media pe 60 de zile plus abaterea simplă a institutului, dar eroarea ei nu s-a distins de cea a ultimului procent raportat pentru partid de același institut. Ce adaugă modelul e o estimare comună pentru toate institutele, cu incertitudinea ei.</p>
 
 
 </section>
@@ -363,6 +370,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
   });
 
+  // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
+
+  var alignFooter = function () {
+
+    var main = document.querySelector("main"), foot = document.querySelector(".nav-footer");
+
+    if (!main || !foot) return;
+
+    var m = main.getBoundingClientRect(), f = foot.getBoundingClientRect();
+
+    foot.style.paddingLeft = Math.max(0, m.left - f.left) + "px";
+
+    foot.style.paddingRight = Math.max(0, f.right - m.right) + "px";
+
+  };
+
+  alignFooter();
+
+  window.addEventListener("resize", alignFooter);
+
+  window.addEventListener("load", alignFooter);
+
   // "updated on" note in the footer of every page, from the exported data
 
   var lang = document.documentElement.lang === "en" ? "en" : "ro";
@@ -381,24 +410,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
     };
 
-    var p = document.createElement("div");
+    // three centred lines (author, 11.12): name and author; the dates; the disclaimer
+
+    var p = document.createElement("span");
 
     p.className = "updated-note";
 
-    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+    p.textContent = (lang === "en" ? "Poll register updated on " : "Registrul de sondaje actualizat pe ") + fmt(m.data_day) +
 
-      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+      (m.built ? (lang === "en" ? " · site built on " : " · site generat pe ") + fmt(m.built) : "");
 
-    foot.appendChild(p);
+    var br = foot.querySelector("br");
+
+    if (br) br.after(p, document.createElement("br")); else foot.appendChild(p);
 
   }).catch(function () {});
+
+  // charts: role="img" and a name taken from the section heading (the svg is drawn later by OJS)
+
+  var nameCharts = function () {
+
+    document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
+
+      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+
+      var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
+
+      if (!h) h = document.querySelector("main h1");
+
+      if (h) { s.setAttribute("role", "img"); s.setAttribute("aria-label", h.textContent.trim()); }
+
+    });
+
+  };
+
+  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
 
 })();
 
 </script>
 
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7bGFiZWwsIGZ1bGxOYW1lLCBjb2xvciwgdGV4dENvbG9yLCBwY3QsIHNpZ25lZH0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLmpzXCJcbmltcG9ydCB7aG91c2VDaGFydH0gZnJvbSBcIi4vX3NoYXJlZC9yb3BpLWV2YWwuanNcIlxuTCA9IFwicm9cIlxubWV0YSA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL21ldGEuanNvblwiKS5qc29uKClcbmhlID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvaG91c2VfZWZmZWN0cy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXG50cmVuZHMgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS90cmVuZHMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxudGVybXMgPSBtZXRhLnRlcm1zXG5kYXNoID0gcyA9PiBzLnJlcGxhY2UoXCItXCIsIFwi4oCTXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgdGVybSA9IElucHV0cy5yYWRpbyh0ZXJtcy5tYXAodCA9PiB0LnRlcm0pLCB7dmFsdWU6IHRlcm1zLmF0KC0xKS50ZXJtLCBmb3JtYXQ6IHQgPT4gZGFzaCh0ZXJtcy5maW5kKHggPT4geC50ZXJtID09PSB0KS5sYWJlbCl9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gcGFydGlkZWxlIGR1cMSDIHVsdGltYSBlc3RpbWFyZSBkaW4gY2ljbHUsIGNhIHBlIHByaW1hIHBhZ2luxINcbmxhc3RUID0gKCgpID0+IHsgY29uc3QgdCA9IHRyZW5kcy5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0pOyBjb25zdCBtID0gZDMubWF4KHQsIGQgPT4gK2QuZGF0ZSk7IHJldHVybiBuZXcgTWFwKHQuZmlsdGVyKGQgPT4gK2QuZGF0ZSA9PT0gbSkubWFwKGQgPT4gW2QucGFydHksIGQubWVkaWFuXSkpOyB9KSgpXG5wYXJ0eUxpc3QgPSBbLi4ubmV3IFNldChoZS5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0pLm1hcChkID0+IGQucGFydHkpKV0uZmlsdGVyKHAgPT4gcCAhPT0gXCJPVEhFUlwiKS5zb3J0KChhLCBiKSA9PiAobGFzdFQuZ2V0KGIpID8/IDApIC0gKGxhc3RULmdldChhKSA/PyAwKSlcbnZpZXdvZiBwYXJ0eSA9IElucHV0cy5yYWRpbyhwYXJ0eUxpc3QsIHt2YWx1ZTogcGFydHlMaXN0WzBdLCBmb3JtYXQ6IHAgPT4gaHRtbGA8c3BhbiBzdHlsZT1cImNvbG9yOiR7dGV4dENvbG9yKHApfTtmb250LXdlaWdodDo2MDBcIj4ke2xhYmVsKHAsIEwpfTwvc3Bhbj5gfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImhvdXNlQ2hhcnQoUGxvdCwgaGUuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0ZXJtKSwge2xhbmc6IEwsIHdpZHRoOiBNYXRoLm1pbih3aWR0aCwgOTAwKSAtIDI0LCBwYXJ0eX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHJvd3MgPSBoZS5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0gJiYgZC5wYXJ0eSA9PT0gcGFydHkpO1xuICBjb25zdCB1cCA9IHJvd3MuZmlsdGVyKGQgPT4gZC5sbyA+IDApLmxlbmd0aCwgZG93biA9IHJvd3MuZmlsdGVyKGQgPT4gZC5oaSA8IDApLmxlbmd0aDtcbiAgcmV0dXJuIGh0bWxgPHAgY2xhc3M9XCJjaGFydC1zb3VyY2VcIj4ke2Z1bGxOYW1lKHBhcnR5LCBMKX0sIGNpY2x1bCBlbGVjdG9yYWwgJHtkYXNoKHRlcm1zLmZpbmQodCA9PiB0LnRlcm0gPT09IHRlcm0pLmxhYmVsKX0uIFB1bmN0dWwgZSBlZmVjdHVsIGVzdGltYXQsIGJhcmEsIGludGVydmFsdWwgZGUgJHttZXRhLmludGVydmFsfSUuIERpbiAke3Jvd3MubGVuZ3RofSBmaXJtZSwgJHt1cH0gJHt1cCA9PT0gMSA/IFwiZMSDXCIgOiBcImRhdVwifSBwYXJ0aWR1bHVpIG1haSBtdWx0IGRlY8OidCBtZWRpYSDImWkgJHtkb3dufSBtYWkgcHXIm2luOyBsYSBjZWxlbGFsdGUsIGRpZmVyZW7Im2EgbnUgc2UgZGlzdGluZ2UgZGUgemVyby4g4oCeQWx0ZSBmaXJtZeKAnSBncnVwZWF6xIMgZmlybWVsZSBjdSBwdcibaW5lIHNvbmRhamUuPC9wPmBcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndGVybScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwYXJ0eScpIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7bGFiZWwsIHRleHRDb2xvciwgd29yZHMgYXMgY3V2fSBmcm9tIFwiLi9fc2hhcmVkL3JvcGkuanNcIlxyXG5pbXBvcnQge2hvdXNlQ2hhcnR9IGZyb20gXCIuL19zaGFyZWQvcm9waS1ldmFsLmpzXCJcclxuTCA9IFwicm9cIlxyXG5tZXRhID0gRmlsZUF0dGFjaG1lbnQoXCJfc2hhcmVkL2RhdGEvbWV0YS5qc29uXCIpLmpzb24oKVxyXG5oZSA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL2hvdXNlX2VmZmVjdHMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxyXG50cmVuZHMgPSBGaWxlQXR0YWNobWVudChcIl9zaGFyZWQvZGF0YS90cmVuZHMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxyXG50ZXJtcyA9IG1ldGEudGVybXNcclxuZGFzaCA9IHMgPT4gcy5yZXBsYWNlKFwiLVwiLCBcIuKAk1wiKVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgdGVybSA9IElucHV0cy5yYWRpbyh0ZXJtcy5tYXAodCA9PiB0LnRlcm0pLCB7dmFsdWU6IHRlcm1zLmF0KC0xKS50ZXJtLCBmb3JtYXQ6IHQgPT4gZGFzaCh0ZXJtcy5maW5kKHggPT4geC50ZXJtID09PSB0KS5sYWJlbCl9KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBwYXJ0aWRlbGUgZHVwxIMgdWx0aW1hIGVzdGltYXJlIGRpbiBsZWdpc2xhdHVyxIMsIGNhIHBlIHByaW1hIHBhZ2luxINcclxubGFzdFQgPSAoKCkgPT4geyBjb25zdCB0ID0gdHJlbmRzLmZpbHRlcihkID0+IGQudGVybSA9PT0gdGVybSk7IGNvbnN0IG0gPSBkMy5tYXgodCwgZCA9PiArZC5kYXRlKTsgcmV0dXJuIG5ldyBNYXAodC5maWx0ZXIoZCA9PiArZC5kYXRlID09PSBtKS5tYXAoZCA9PiBbZC5wYXJ0eSwgZC5tZWRpYW5dKSk7IH0pKClcclxucGFydHlMaXN0ID0gWy4uLm5ldyBTZXQoaGUuZmlsdGVyKGQgPT4gZC50ZXJtID09PSB0ZXJtKS5tYXAoZCA9PiBkLnBhcnR5KSldLmZpbHRlcihwID0+IHAgIT09IFwiT1RIRVJcIikuc29ydCgoYSwgYikgPT4gKGxhc3RULmdldChiKSA/PyAwKSAtIChsYXN0VC5nZXQoYSkgPz8gMCkpXHJcbnZpZXdvZiBwYXJ0eSA9IElucHV0cy5yYWRpbyhwYXJ0eUxpc3QsIHt2YWx1ZTogcGFydHlMaXN0WzBdLCBmb3JtYXQ6IHAgPT4gaHRtbGA8c3BhbiBzdHlsZT1cImNvbG9yOiR7dGV4dENvbG9yKHApfTtmb250LXdlaWdodDo2MDBcIj4ke2xhYmVsKHAsIEwpfTwvc3Bhbj5gfSlcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaG91c2VDaGFydChQbG90LCBoZS5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0pLCB7bGFuZzogTCwgd2lkdGg6IE1hdGgubWluKHdpZHRoLCA5MDApIC0gMjQsIHBhcnR5fSlcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xyXG4gIGNvbnN0IHJvd3MgPSBoZS5maWx0ZXIoZCA9PiBkLnRlcm0gPT09IHRlcm0gJiYgZC5wYXJ0eSA9PT0gcGFydHkpO1xyXG4gIGNvbnN0IHVwID0gcm93cy5maWx0ZXIoZCA9PiBkLmxvID4gMCkubGVuZ3RoLCBkb3duID0gcm93cy5maWx0ZXIoZCA9PiBkLmhpIDwgMCkubGVuZ3RoLCBuID0gcm93cy5sZW5ndGgsIHJlc3QgPSBuIC0gdXAgLSBkb3duO1xyXG4gIGNvbnN0IHZiID0gayA9PiBrID09PSAxID8gXCJkxINcIiA6IFwiZGF1XCI7XHJcbiAgY29uc3QgdW4gPSBrID0+IGsgPT09IDEgPyBcInVudWxcIiA6IGN1dihrKTsgICAvLyBpbnN0aXR1dCBlIG5ldXRydTogdW51bCwgZG91xINcclxuICBjb25zdCBwYXJ0cyA9IFt1cCA/IGAke3VuKHVwKX0gJHt2Yih1cCl9IHBhcnRpZHVsdWkgbWFpIG11bHQgZGVjw6J0IG1lZGlhYCA6IG51bGwsXHJcbiAgICAgICAgICAgICAgICAgZG93biA/ICh1cCA/IGAke3VuKGRvd24pfSBtYWkgcHXIm2luYCA6IGAke3VuKGRvd24pfSAke3ZiKGRvd24pfSBwYXJ0aWR1bHVpIG1haSBwdcibaW4gZGVjw6J0IG1lZGlhYCkgOiBudWxsXS5maWx0ZXIoQm9vbGVhbik7XHJcbiAgY29uc3QgcyA9IHBhcnRzLmxlbmd0aFxyXG4gICAgPyBgRGluIGNlbGUgJHtjdXYobil9IGluc3RpdHV0ZSBzYXUgZ3J1cHVyaSBkZSBpbnN0aXR1dGUsICR7cGFydHMuam9pbihcIiwgaWFyIFwiKX0ke3Jlc3QgPyBgOyBsYSAke3Jlc3QgPT09IDEgPyBcImNlbMSDbGFsdFwiIDogYGNlbGVsYWx0ZSAke2N1dihyZXN0KX1gfSwgZGlmZXJlbsibYSBudSBzZSBkaXN0aW5nZSBkZSB6ZXJvYCA6IFwiXCJ9LmBcclxuICAgIDogYExhIG5pY2l1bnVsIGRpbnRyZSBjZWxlICR7Y3V2KG4pfSBpbnN0aXR1dGUgc2F1IGdydXB1cmkgZGUgaW5zdGl0dXRlLCBkaWZlcmVuyJthIGZhyJvEgyBkZSBtZWRpZSBudSBzZSBkaXN0aW5nZSBkZSB6ZXJvLmA7XHJcbiAgcmV0dXJuIGh0bWxgPHAgY2xhc3M9XCJjaGFydC1zb3VyY2VcIj4ke2xhYmVsKHBhcnR5LCBMKX0sIGxlZ2lzbGF0dXJhICR7ZGFzaCh0ZXJtcy5maW5kKHQgPT4gdC50ZXJtID09PSB0ZXJtKS5sYWJlbCl9LiBQdW5jdHVsIGUgZWZlY3R1bCBlc3RpbWF0LCDDrm4gcHVuY3RlIHByb2NlbnR1YWxlLCBpYXIgYmFyYSwgaW50ZXJ2YWx1bCBkZSAke21ldGEuaW50ZXJ2YWx9JS4gJHtzfSDigJ5BbHRlIGluc3RpdHV0ZeKAnSBjdXByaW5kZSBpbnN0aXR1dGVsZSBjdSBwdcibaW5lIHNvbmRhamUgyJlpIHNvbmRhamVsZSBmxINyxIMgaW5zdGl0dXQgaWRlbnRpZmljYXQuPC9wPmBcclxufVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3Rlcm0nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncGFydHknKSJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -808,7 +861,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Universitatea Babeș-Bolyai · Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Universitatea Babeș-Bolyai<br>Estimările sunt un rezumat al sondajelor publicate, nu o prognoză.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

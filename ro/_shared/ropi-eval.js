@@ -1,115 +1,138 @@
 // ROPI site: charts for the evaluation and house-effects pages.
-import { color, textColor, label, pct, signed } from "./ropi.js";
+import { color, label, pct, signed, fs, textW, polishTips } from "./ropi.js";
 
 export const METHODS = {
-  model:             { ro: "ROPI (estimarea publicată)",             en: "ROPI (published estimate)" },
-  model_house_avail: { ro: "ROPI ajustat pentru firma sondajului", en: "ROPI adjusted for the poll's pollster" },
+  model:             { ro: "ROPI",                                    en: "ROPI" },
+  model_house_avail: { ro: "ROPI ajustat pentru efectul de institut",   en: "ROPI adjusted for the house effect" },
   last_poll:         { ro: "Ultimul sondaj",                          en: "Last poll" },
-  last3:             { ro: "Media ultimelor 3 sondaje",               en: "Mean of the last 3 polls" },
+  last3:             { ro: "Media ultimelor trei sondaje",            en: "Mean of the last three polls" },
   mean30:            { ro: "Media pe 30 de zile",                     en: "30-day mean" },
-  wmean30:           { ro: "Media pe 30 de zile, ponderată cu răspunsurile valide", en: "30-day mean, weighted by valid answers" },
+  wmean30:           { ro: "Media ponderată pe 30 de zile",           en: "Weighted 30-day mean" },
   mean60:            { ro: "Media pe 60 de zile",                     en: "60-day mean" },
-  firm_last60:       { ro: "Media ultimelor sondaje ale firmelor (60 de zile)", en: "Mean of each pollster's last poll (60 days)" },
-  mean60_firm:       { ro: "Media pe 60 de zile + abaterea firmei", en: "60-day mean + the pollster's offset" },
+  firm_last60:       { ro: "Media ultimelor sondaje ale institutelor (60 de zile)", en: "Mean of each pollster's last poll (60 days)" },
+  mean60_firm:       { ro: "Media pe 60 de zile + abaterea institutului", en: "60-day mean + the pollster's offset" },
+  firm_persist:      { ro: "Ultimul sondaj al aceluiași institut",    en: "Latest poll by the same pollster" },
   loess:             { ro: "Regresie locală (loess)",                 en: "Local regression (loess)" },
-  ewma:              { ro: "Media ponderată exponențial (EWMA, 14 zile)", en: "Exponentially weighted mean (EWMA, 14 days)" }
+  ewma:              { ro: "Media ponderată exponențial (EWMA)",     en: "Exponentially weighted mean (EWMA)" }
 };
-export function method(m, lang) { return METHODS[m]?.[lang] ?? m; }
-// left margin wide enough for the longest method name (about 7 px per character at 13 px)
-const labelMargin = labs => Math.min(380, 24 + 7 * Math.max(...labs.map(l => l.length)));
+// h: the EWMA half-life in days (meta.rules.ewma_halflife), written into the EWMA label when given
+export function method(m, lang, h) {
+  const s = METHODS[m]?.[lang] ?? m;
+  return m === "ewma" && h ? s.replace("(EWMA)", lang === "ro" ? `(EWMA, ${h} zile)` : `(EWMA, ${h} days)`) : s;
+}
+// left margin wide enough for the longest method name, measured in the site font
+const labelMargin = (labs, size) => Math.ceil(Math.max(...labs.map(l => textW(l, size, 700)))) + 16;
+
+// evenly spaced numbers from a to b (inclusive), without d3
+const d3range = (a, b, s) => Array.from({ length: Math.floor((b - a) / s) + 1 }, (_, i) => a + i * s);
 
 const ACCENT = "#c8102e", GREY = "#9aa3b2", GREY_TEXT = "#6b7385", GREEN = "#1b7f5b";
 
 // Mean absolute error of the tracker and the benchmarks at one election (bars).
-export function maeChart(Plot, rows, { lang, width }) {
-  const data = rows.map(r => ({ ...r, lab: method(r.estimator, lang), own: r.estimator === "model" }))
+export function maeChart(Plot, rows, { lang, width, ewma }) {
+  const data = rows.map(r => ({ ...r, lab: method(r.estimator, lang, ewma), own: r.estimator === "model" }))
                    .sort((a, b) => a.mae - b.mae);
-  const narrow = width < 560;
+  const narrow = width < 560, F = fs(narrow);
   // on a narrow screen the method names go above the bars, so they are not cut
-  return Plot.plot({
-    width, height: (narrow ? 48 : 32) * data.length + 66, marginBottom: 46, marginLeft: narrow ? 8 : labelMargin(data.map(d => d.lab)), marginRight: 50,
-    marginTop: narrow ? 16 : 20,
-    x: { label: lang === "ro" ? "Eroarea absolută medie (puncte procentuale)" : "Mean absolute error (percentage points)",
+  return polishTips(Plot.plot({
+    width, height: (narrow ? 66 : 34) * data.length + 66, marginBottom: 46, marginLeft: narrow ? 14 : labelMargin(data.map(d => d.lab), F.small), marginRight: 56,
+    marginTop: narrow ? 40 : 20,
+    x: { label: narrow ? (lang === "ro" ? "Eroarea absolută medie (pp)" : "Mean absolute error (pp)")
+                       : (lang === "ro" ? "Eroarea absolută medie (puncte procentuale)" : "Mean absolute error (percentage points)"),
          labelAnchor: "left", labelOffset: 40, grid: true, nice: true, tickFormat: d => pct(d, lang, 1) },
-    y: { domain: data.map(d => d.lab), label: null, tickSize: 0, axis: narrow ? null : "left", paddingInner: narrow ? 0.45 : 0.1 },
-    style: { fontSize: narrow ? "11.5px" : "13px" },
+    y: { domain: data.map(d => d.lab), label: null, tickSize: 0, axis: narrow ? null : "left", paddingInner: narrow ? 0.5 : 0.1 },
+    style: { fontSize: `${F.small}px` },
     marks: [
-      Plot.barX(data, { y: "lab", x: "mae", fill: d => d.own ? ACCENT : "#c9cfd9", insetTop: narrow ? 0 : 6, insetBottom: narrow ? 0 : 6 }),
-      narrow ? Plot.text(data, { y: "lab", text: "lab", frameAnchor: "left", dy: -19, textAnchor: "start",
+      Plot.barX(data, { y: "lab", x: "mae", fill: d => d.own ? ACCENT : "#c9cfd9", insetTop: 6, insetBottom: 6 }),
+      // on a narrow screen the name goes above the bar, on two lines if needed
+      narrow ? Plot.text(data, { y: "lab", text: "lab", frameAnchor: "left", dy: -17, lineAnchor: "bottom", textAnchor: "start",
+                                 lineWidth: (width - 40) / F.small,
                                  fontWeight: d => d.own ? 700 : 400 }) : null,
       Plot.text(data, { y: "lab", x: "mae", text: d => pct(d.mae, lang, 1), dx: 6, textAnchor: "start",
                         fontWeight: d => d.own ? 700 : 400 }),
-      Plot.ruleX([0])
+      Plot.ruleX([0]),
+      Plot.tip(data, Plot.pointerY({ y: "lab", x: "mae", fontSize: F.small,
+        title: d => `${d.lab}\n${lang === "ro" ? "Eroarea absolută medie" : "Mean absolute error"}: ${pct(d.mae, lang, 2)} ${lang === "ro" ? "puncte procentuale" : "percentage points"}` }))
     ].filter(Boolean)
-  });
+  }), lang);
 }
 
 // Paired difference tracker − benchmark (negative = tracker better), 90% bootstrap interval.
-export function diffChart(Plot, rows, { lang, width }) {
-  const data = rows.map(r => ({ ...r, lab: method(r.benchmark, lang),
+export function diffChart(Plot, rows, { lang, width, ewma }) {
+  const data = rows.map(r => ({ ...r, lab: method(r.benchmark, lang, ewma),
       verdict: r.hi < 0 ? "better" : r.lo > 0 ? "worse" : "same" }))
     .sort((a, b) => a.mean_diff - b.mean_diff);
   const col = { better: GREEN, worse: ACCENT, same: GREY_TEXT };
   const V = lang === "ro"
     ? { better: "✓ ROPI e mai bun", worse: "✗ ROPI e mai slab", same: "– nu se distinge" }
     : { better: "✓ ROPI is better", worse: "✗ ROPI is worse", same: "– not distinguishable" };
-  const narrow = width < 560;
+  const narrow = width < 560, F = fs(narrow);
   const ext = Math.max(...data.map(d => Math.max(Math.abs(d.lo), Math.abs(d.hi)))) * 1.1;
-  return Plot.plot({
-    width, height: (narrow ? 50 : 36) * data.length + 72, marginBottom: 46, marginLeft: narrow ? 8 : labelMargin(data.map(d => d.lab)), marginRight: narrow ? 8 : 160,
-    marginTop: narrow ? 18 : 20,
+  const vW = Math.ceil(Math.max(...Object.values(V).map(v => textW(v, F.small, 600)))) + 12;
+  return polishTips(Plot.plot({
+    width, height: (narrow ? 74 : 38) * data.length + 72, marginBottom: 46, marginLeft: narrow ? 14 : labelMargin(data.map(d => d.lab), F.small), marginRight: narrow ? 8 : vW + 8,
+    marginTop: narrow ? 40 : 20,
     x: { domain: [-ext, ext], grid: true, labelAnchor: "center", labelOffset: 40, tickFormat: d => pct(d, lang, 1),
-         label: narrow ? (lang === "ro" ? "← ROPI mai bun · diferența (puncte) · mai slab →" : "← ROPI better · difference (points) · worse →")
+         label: narrow ? (lang === "ro" ? "← ROPI mai bun · pp · mai slab →" : "← ROPI better · pp · worse →")
                        : (lang === "ro" ? "← ROPI mai bun · diferența de eroare (puncte) · ROPI mai slab →"
                                         : "← ROPI better · difference in error (points) · ROPI worse →") },
     y: { domain: data.map(d => d.lab), label: null, tickSize: 0, axis: narrow ? null : "left" },
-    style: { fontSize: narrow ? "11.5px" : "13px" },
+    style: { fontSize: `${F.small}px` },
     marks: [
       Plot.ruleX([0], { stroke: "#1b2333" }),
       Plot.ruleY(data, { y: "lab", x1: "lo", x2: "hi", stroke: d => col[d.verdict], strokeWidth: 3 }),
       Plot.dot(data, { y: "lab", x: "mean_diff", fill: d => col[d.verdict], r: 6 }),
-      narrow ? Plot.text(data, { y: "lab", text: "lab", frameAnchor: "left", dy: -15, textAnchor: "start" }) : null,
-      Plot.text(data, { y: "lab", frameAnchor: "right", text: d => V[d.verdict], dx: narrow ? 0 : 156, dy: narrow ? 14 : 0,
+      narrow ? Plot.text(data, { y: "lab", text: "lab", frameAnchor: "left", dy: -12, lineAnchor: "bottom", textAnchor: "start",
+                                 lineWidth: (width - 40) / F.small, stroke: "white", strokeWidth: 6, strokeLinejoin: "round", paintOrder: "stroke" }) : null,
+      Plot.text(data, { y: "lab", frameAnchor: "right", text: d => V[d.verdict], dx: narrow ? 0 : vW + 4, dy: narrow ? 15 : 0,
                         textAnchor: "end", fill: d => col[d.verdict], fontWeight: 600 }),
-      Plot.tip(data, Plot.pointerY({ y: "lab", x: "mean_diff",
+      Plot.tip(data, Plot.pointerY({ y: "lab", x: "mean_diff", fontSize: F.small,
         title: d => `${d.lab}
 ${V[d.verdict]}
-${pct(d.mean_diff, lang, 2)} (${pct(d.lo, lang, 2)} … ${pct(d.hi, lang, 2)})` }))
+${lang === "ro" ? "Diferența erorilor (pp)" : "Difference in errors (pp)"}: ${pct(d.mean_diff, lang, 3)} (${pct(d.lo, lang, 3)} … ${pct(d.hi, lang, 3)})` }))
     ].filter(Boolean)
-  });
+  }), lang);
 }
 
 // House effects of the firms for one party (pp), 90% interval.
 export function houseChart(Plot, rows, { lang, width, party }) {
-  const other = lang === "ro" ? "Alte firme" : "Other pollsters";
+  const other = lang === "ro" ? "Alte institute" : "Other pollsters";
   const data = rows.filter(d => d.party === party)
     .map(d => ({ ...d, lab: d.company === "Other" ? other : d.company,
                  verdict: d.lo > 0 ? "up" : d.hi < 0 ? "down" : "same" }))
     .sort((a, b) => b.median - a.median);
   const c = color(party);
   const ext = Math.max(2, ...data.map(d => Math.max(Math.abs(d.lo), Math.abs(d.hi)))) * 1.1;
-  const narrow = width < 560;
+  const narrow = width < 560, F = fs(narrow);
   const P = lang === "ro" ? "sondaje" : "polls";
+  // whole-point ticks on both sides of zero, so a narrow chart never shows zero alone
+  const k = Math.floor(ext), step = Math.max(1, Math.ceil(k / (narrow ? 2 : 4)));
+  const ticks = d3range(-Math.floor(k / step) * step, k + 1e-9, step);
+  const countW = Math.ceil(Math.max(...data.map(d => textW(`${d.polls} ${P}`, F.small)))) + 16;   // right margin: the number of polls, clear of the bars
+  const halo = { stroke: "white", strokeWidth: 6, strokeLinejoin: "round", paintOrder: "stroke" };
   const VH = lang === "ro"
     ? { up: "dă mai mult decât media", down: "dă mai puțin decât media", same: "nu se distinge de medie" }
     : { up: "gives more than the average", down: "gives less than the average", same: "not distinguishable from the average" };
-  return Plot.plot({
-    width, height: 40 * data.length + 72, marginBottom: 46, marginLeft: narrow ? 92 : 120, marginRight: narrow ? 56 : 84,
-    x: { domain: [-ext, ext], grid: true, labelAnchor: "center", labelOffset: 40,
+  return polishTips(Plot.plot({
+    width, height: 52 * data.length + 72, marginBottom: 46, marginLeft: Math.ceil(Math.max(...data.map(d => textW(d.lab, F.small)))) + 14, marginRight: countW,
+    x: { domain: [-ext, ext], grid: true, labelAnchor: "center", labelOffset: 40, ticks,
          label: lang === "ro" ? (narrow ? "← mai puțin · puncte · mai mult →" : "← dă mai puțin · puncte procentuale · dă mai mult →")
                             : (narrow ? "← less · points · more →" : "← gives less · percentage points · gives more →"),
          tickFormat: d => signed(d, lang, 0) },
     y: { domain: data.map(d => d.lab), label: null, tickSize: 0 },
-    style: { fontSize: narrow ? "11px" : "13px" },
+    style: { fontSize: `${F.small}px` },
     marks: [
       Plot.ruleX([0], { stroke: "#1b2333" }),
       Plot.ruleY(data, { y: "lab", x1: "lo", x2: "hi", stroke: d => d.verdict === "same" ? GREY : c,
                          strokeWidth: 10, strokeOpacity: 0.3, strokeLinecap: "round" }),
       Plot.dot(data, { y: "lab", x: "median", fill: d => d.verdict === "same" ? GREY : c, r: 6, stroke: "white" }),
-      Plot.text(data, { y: "lab", frameAnchor: "right", text: d => `${d.verdict === "same" ? "" : "● "}${d.polls} ${P}`, dx: narrow ? 52 : 80,
-                        textAnchor: "end", fill: "#5b6475", fontSize: 11 }),
-      Plot.tip(data, Plot.pointerY({ y: "lab", x: "median",
+      // the effect, in points, above the dot (author, 11.12)
+      Plot.text(data, { y: "lab", x: "median", text: d => signed(d.median, lang), dy: -15, fontWeight: 700, fontSize: F.big,
+                        fill: d => d.verdict === "same" ? GREY_TEXT : "#1b2333", ...halo }),
+      Plot.text(data, { y: "lab", frameAnchor: "right", text: d => `${d.polls} ${P}`, dx: countW - 4,
+                        textAnchor: "end", fill: "#5b6475" }),
+      Plot.tip(data, Plot.pointerY({ y: "lab", x: "median", fontSize: F.small,
         title: d => `${d.lab} · ${label(party, lang)}\n${signed(d.median, lang)} (${signed(d.lo, lang)} … ${signed(d.hi, lang)})\n${VH[d.verdict]}\n${d.polls} ${P}` }))
     ]
-  });
+  }), lang);
 }

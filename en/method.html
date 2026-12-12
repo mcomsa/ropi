@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -42,7 +77,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f80f2518e80ecbb91ac1899aa4e212de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a8c5526c52586752fd8edc3d177f2cbb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -59,6 +94,8 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
 <meta property="og:title" content="Method">
@@ -147,6 +184,56 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {date <span class="im">as</span> fdate<span class="op">,</span> words} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"en"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> meta<span class="op">.</span><span class="at">rules</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> meta<span class="op">.</span><span class="at">validation</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> meta<span class="op">.</span><span class="at">rule_grid</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
 <div class="ropi-hero ropi-hero-sm">
 <div class="kicker">
 <p>Method</p>
@@ -159,42 +246,60 @@ ul.task-list li input[type="checkbox"] {
 <section id="what-goes-into-the-model" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="what-goes-into-the-model">What goes into the model</h2>
 <p>ROPI uses national voting-intention polls for parliamentary elections from pollster releases and media reports. Each poll is dated at the midpoint of its fieldwork.</p>
-<p>Four rules filter the polls. Polls fielded on election day are left out. When a pollster publishes two sets of shares from the same survey, one for all respondents with a vote intention and one for those also certain to vote, only the first is kept. Polls with a very large published sample are left out, because one of them would outweigh dozens of regular polls. Every poll must have a verifiable primary source: the pollster, the client or a media outlet that published it.</p>
-<p>Romanian pollsters compute party shares only over respondents who state a vote intention. The precision of a poll therefore depends on the number of valid answers, not on the published sample, and ROPI uses the valid answers. When a pollster does not report their share, it is estimated from the pollster, the survey mode, the term, the published sample and the fieldwork date, using only the polls available on that date.</p>
-<p>Each term has its own list of parties. The rest goes into “Others” (OTHER), computed in each poll as 100 minus the named parties, so it groups different small parties in different polls. In 2016–2020 the series are those of the parties that won seats in 2016. In 2020–2024 and 2024–2028, only the parties that won seats in the election that opens the term have a series at the start. Any other party gets its own series once at least 10 polls report it separately and its mean over the last 10 is at least 2% (the threshold rule). The rule uses only the polls completed by the day of the estimate. This is how PMP, PRO Romania, PUSL, SOS Romania and REPER entered in 2020–2024, and SENS in 2024–2028. A party goes back into OTHER when none of the last 10 polls reports it (the exit rule). This is how PRO Romania and PUSL left before the 2024 election. The threshold rule was fixed after the evaluation on the 2020 and 2024 elections (see Limits).</p>
+<details class="more">
+<summary>
+Details: selection rules, valid answers and the list of parties
+</summary>
+<p>Four rules filter the polls. Polls whose fieldwork includes election day are left out. When a pollster publishes two sets of shares from the same survey, one for all respondents with a vote intention and one for those also certain to vote, only the first is kept; when it publishes only the shares of those certain to vote, these are used. Polls with a published sample of at least <span><span id="ojs-element-id-1"></span></span> respondents are left out, because one of them would outweigh dozens of regular polls. Every poll must have a verifiable primary source: the pollster, the client or a media outlet that published it.</p>
+<p>Romanian pollsters compute party shares only over respondents who state a vote intention. The precision of a poll therefore depends on the number of valid answers, not on the published sample, and ROPI uses the valid answers. When a pollster does not report their share, it is estimated by a linear regression on the pollster, the survey mode, the term, the published sample and the fieldwork date, using only the polls whose fieldwork had ended by the date of the estimate. The share is estimated for <span><span id="ojs-element-id-2"></span></span> of the <span><span id="ojs-element-id-3"></span></span> polls used by the model, that is, for <span><span id="ojs-element-id-4"></span>%</span> of them.</p>
+<p>Each term has its own list of parties. The rest goes into “Others” (OTHER), computed as the remainder to 100 when the poll reports every separately tracked party, so it groups different small parties in different polls. In every term, only the parties that won seats in the election that opens the term have a series at the start. Any other party gets its own series once at least <span><span id="ojs-element-id-5"></span></span> polls report it separately and the mean of its last <span><span id="ojs-element-id-6"></span></span> reported shares in that term is at least <span><span id="ojs-element-id-7"></span>%</span> (the threshold rule). The rule uses only the polls completed by the day of the estimate. This is how PLUS and PRO Romania entered in 2016–2020, PMP, PRO Romania, PUSL, SOS Romania and REPER in 2020–2024, and SENS in 2024–2028. A party goes back into OTHER when none of the last <span><span id="ojs-element-id-8"></span></span> polls reports it (the exit rule). This is how PRO Romania and PUSL left before the 2024 election. When two parties with their own series merge or run on a joint list, the series of the party that joins the other closes, and from the documented date its share passes to its partner, not to OTHER (the merger rule). This happened twice, both in 2016–2020: PLUS joined USR from <span><span id="ojs-element-id-9"></span>,</span> and ALDE joined PRO Romania from <span><span id="ojs-element-id-10"></span>.</span></p>
+</details>
 </section>
 <section id="the-model" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="the-model">The model</h2>
-<p>ROPI treats each published share as a noisy measurement of support on the poll date. Support for each party changes gradually from day to day. Between polls, uncertainty grows with the length of the gap. The shares of all parties, OTHER included, are always positive and add up to 100%.</p>
-<p>Each term is modelled separately: 2016–2020, 2020–2024 and 2024–2028. The starting point is the result of the election that opens the term, counted over votes cast in the country. This anchor matters most early in the term, when polls are few, and its weight declines as polls accumulate. ROPI is therefore not a pure average of polls. A party that ran in the election that opens the term starts from its result, even if it gets its series later. A party with no result in that election starts without an anchor, and its first polls set its level.</p>
-<p>Pollsters differ systematically. The model estimates a house effect for each pollster and party, constant within a term. These effects are measured relative to the average pollster, and a pollster with more polls counts more in that average. A bias shared by all pollsters is therefore not corrected, because the reference is the industry average, not the electorate. Small pollsters are grouped in a single “Other” house, with one house effect for the whole group.</p>
-<p>Polls scatter around the series by more than sampling error explains. The model estimates one factor per term that widens the sampling error of every poll by the same amount.</p>
+<p>ROPI treats each published share as a noisy measurement of support on the poll date. Support for each party changes gradually from day to day. Between polls, uncertainty grows with the length of the gap. The shares of all parties, OTHER included, are always positive and add up to 100% in each model draw; the medians published for each party, computed separately, may add up to a slightly different total.</p>
+<p>Each term is modelled separately: 2016–2020, 2020–2024 and 2024–2028. The starting point is the result of the election that opens the term, counted over votes cast in the country. This anchor matters most early in the term, when polls are few, and its weight declines as polls accumulate. ROPI is therefore not a pure average of polls. A party that ran in the election that opens the term starts from its result, even if it gets its series later. A party with no result in that election starts from a weakly informative prior, and its level is set by the polls.</p>
+<p>Pollsters differ systematically. The model estimates a house effect for each pollster and party, constant within a term. These effects are measured relative to the average pollster, and a pollster with more polls counts more in that average. A bias shared by all pollsters is therefore not corrected, because the reference is the industry average, not the electorate. Pollsters with few polls and polls with no identified pollster are grouped in a single “Other pollsters” category, with one house effect for the whole group.</p>
+<p>Polls scatter around the series by more than sampling error explains. The model estimates one factor per term that multiplies the sampling error of every poll.</p>
 </section>
 <section id="what-the-site-shows" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="what-the-site-shows">What the site shows</h2>
-<p>The site publishes the estimate net of house effects, that is, support relative to the average pollster. For each party, the site shows the posterior median, the middle of the estimate, and a 90% interval, once a week (the model estimates every day; the site shows every seventh day and the last day with data). The interval describes uncertainty about the average of the polls. It is not an interval for the election result.</p>
+<p>The site publishes the estimate net of house effects, that is, the level the average pollster would measure. For each party, the site shows the median of the plausible values produced by the model (the posterior distribution), that is, the middle value, and a 90% interval, once a week (the model estimates every day; the site shows every seventh day and the last day with data). The interval shows where, according to the model, the level the average pollster would measure lies. It is not an interval for the election result. New polls can also revise the estimates for past weeks of the current term.</p>
 </section>
 <section id="how-it-was-evaluated" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="how-it-was-evaluated">How it was evaluated</h2>
-<p>The evaluation follows a protocol written down before the final runs; later changes are listed, with their dates, in the supplement of the article. ROPI was compared with the results of the 2020 and 2024 elections, which close the first two terms. The result at the end of a term is never used in estimation. The main estimate is the one on the last day with polls before the election. It is compared with benchmarks built from the same polls: the last poll, the mean of the last three polls, the 30-day mean (plain and weighted by valid answers), the 60-day mean, the mean of each pollster’s last poll in the last 60 days, a smooth trend line (loess), and a mean in which a poll’s weight halves every 14 days of its age (EWMA). The last benchmark was added after the protocol, before its results were seen. The comparison is repeated using only polls completed at fixed distances before the election. We also check how often the 90% intervals contain the result, and how much the model’s choices matter, such as the correction for house effects.</p>
-<p>The second evaluation uses later polls as targets, in all three terms. At the start of each quarter, the model is refitted on the polls available up to that day. The model and the benchmarks are then compared with the polls of the following 30 days. The main measure is the estimate published on the site, net of house effects. The secondary measure adds the house effect of the pollster that made the target poll, so it predicts that pollster’s polls, not support. This shows how well each method summarizes the polls, not how close it is to the vote. The results are on the <a href="./evaluation.html">Evaluation</a> page.</p>
+<p>ROPI was compared with the results of the 2020 and 2024 elections, which close the first two terms. The result at the end of a term is never used in estimation. The main estimate is the one on the last day with polls before the election. It is compared with benchmarks built from the same polls: the last poll, the mean of the last three polls, the 30-day mean (plain and weighted by valid answers), the 60-day mean, the mean of each pollster’s last poll in the last 60 days, a smooth trend line (loess), and a mean in which a poll’s weight halves every <span><span id="ojs-element-id-11"></span></span> days of its age (EWMA). The validation on polls adds two benchmarks that know the pollster of the target poll: the 60-day mean plus the pollster’s offset, and the latest share reported for the party by the same pollster (where there is none, the mean of the pollsters’ latest shares). The comparison is repeated using only polls completed at least 7, 30, 60 and 90 days before the election. We also check how often the 90% intervals contain the result, and how much the model’s choices matter, such as the correction for house effects.</p>
+<details class="more">
+<summary>
+Details: validation on later polls
+</summary>
+<p>The second evaluation uses later polls as targets, in all three terms. At the start of each quarter, once at least <span><span id="ojs-element-id-12"></span></span> polls of the term have ended, the model is refitted only with the polls whose fieldwork ended before that day. The model and the benchmarks are then compared with the shares of the separately tracked parties in the polls whose fieldwork midpoint falls in the following 30 days. The validation is retrospective: it uses fieldwork dates, not publication dates. The main measure is the estimate published on the site, net of house effects. The secondary measure adds the house effect of the pollster that made the target poll, so it predicts that pollster’s polls, not support. This shows how well each method summarizes the polls, not how close it is to the vote. The results are on the <a href="./evaluation.html">Evaluation</a> page.</p>
+</details>
 </section>
 <section id="limits" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="limits">Limits</h2>
 <ul>
 <li><strong>Few polls.</strong> Romania has few polls, clustered before elections, and few pollsters poll regularly.</li>
 <li><strong>Volatile parties.</strong> A new party that appears in very few polls cannot be tracked. It stays in OTHER and ROPI misses it.</li>
+<li><strong>The Others category.</strong> Every method underestimated Others in both elections. The category included AUR in 2020 and POT in 2024.</li>
 <li><strong>Estimated valid answers.</strong> Where the share of valid answers is estimated, its uncertainty does not enter the model.</li>
 <li><strong>Intervals and the vote.</strong> The model has no term for the error all polls share at an election, so its intervals cover the result for far fewer than 90% of the parties.</li>
-<li><strong>Data rules.</strong> Which polls are kept, and when a party enters or leaves, affect the results. The threshold rule was fixed after the evaluation; in 2024 it lowers the error against the vote.</li>
+<li><strong>Uncertain house effects.</strong> Few pollsters poll regularly, and the intervals of many house effects include zero.</li>
+<li><strong>Data rules.</strong> Which polls are kept, and when a party enters or leaves, affect the results, in 2024 more than the model variants do. Two rules were chosen after the results were known: the thresholds of the rule for new parties and the exclusion of polls without a verifiable primary source. Both apply in the same way to all terms. With other thresholds, on the same <span><span id="ojs-element-id-14"></span></span> categories, ROPI ranks second in <span><span id="ojs-element-id-13"></span></span> in <span><span id="ojs-element-id-15"></span></span> of <span><span id="ojs-element-id-16"></span></span> combinations.</li>
+<li><strong>What the validation measures.</strong> Its targets are polls, which can share errors with the polls used for estimation, and the evidence comes from one country.</li>
 <li><strong>Not a forecast.</strong> ROPI is a documented summary of the polls. It does not predict the election result.</li>
 </ul>
 </section>
 <section id="more-details" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="more-details">More details</h2>
-<p>The full description of the data, the model and the evaluation is in the article that presents ROPI, being prepared for submission to a journal, and in its supplement.</p>
+<p>The full description of the data, the model and the evaluation is in the article that presents ROPI, forthcoming in the <em>Romanian Journal of Political Science</em> (December 2026 issue), and in its supplement.</p>
 
 
+<div class="ojs-auto-generated hidden">
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7Ui5sYXJnZV9uLnRvTG9jYWxlU3RyaW5nKFwiZW4tR0JcIil9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0xIn0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHtSLmltcHV0ZWRfbn08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTIifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke1IucG9sbHNfbW9kZWx9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0zIn0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHtSLmltcHV0ZWRfcGN0fTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtNCJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7Ui5lbnRyeV9wb2xsc308L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTUifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke1IuZW50cnlfcG9sbHN9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC02In0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHtSLmVudHJ5X3NoYXJlfTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtNyJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7Ui5leGl0X3BvbGxzfTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtOCJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7ZmRhdGUoUi5tZXJnZV9wbHVzLCBMKX08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTkifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke2ZkYXRlKFIubWVyZ2VfYWxkZSwgTCl9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0xMCJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7Ui5ld21hX2hhbGZsaWZlfTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtMTEifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke1YubWluX3BvbGxzfTwvc3Bhbj5gIiwgImNlbGxOYW1lIjoib2pzLWVsZW1lbnQtaWQtMTIifSwgIHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImlubGluZSI6InRydWUiLCJzb3VyY2UiOiJodGwuaHRtbGA8c3Bhbj4ke0cuZWxlY3Rpb259PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0xMyJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7d29yZHMoRy5jYXRlZ29yaWVzLCBcImZcIiwgTCl9PC9zcGFuPmAiLCAiY2VsbE5hbWUiOiJvanMtZWxlbWVudC1pZC0xNCJ9LCAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNvdXJjZSI6Imh0bC5odG1sYDxzcGFuPiR7d29yZHMoRy5zZWNvbmQsIFwiZlwiLCBMKX08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTE1In0sICB7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJpbmxpbmUiOiJ0cnVlIiwic291cmNlIjoiaHRsLmh0bWxgPHNwYW4+JHt3b3JkcyhHLm4sIFwiZlwiLCBMKX08L3NwYW4+YCIsICJjZWxsTmFtZSI6Im9qcy1lbGVtZW50LWlkLTE2In1dfQ==
+</script>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -234,6 +339,28 @@ ul.task-list li input[type="checkbox"] {
 
   });
 
+  // footer aligned with the content column (Quarto's default is three equal columns, text centred in the middle one)
+
+  var alignFooter = function () {
+
+    var main = document.querySelector("main"), foot = document.querySelector(".nav-footer");
+
+    if (!main || !foot) return;
+
+    var m = main.getBoundingClientRect(), f = foot.getBoundingClientRect();
+
+    foot.style.paddingLeft = Math.max(0, m.left - f.left) + "px";
+
+    foot.style.paddingRight = Math.max(0, f.right - m.right) + "px";
+
+  };
+
+  alignFooter();
+
+  window.addEventListener("resize", alignFooter);
+
+  window.addEventListener("load", alignFooter);
+
   // "updated on" note in the footer of every page, from the exported data
 
   var lang = document.documentElement.lang === "en" ? "en" : "ro";
@@ -252,22 +379,57 @@ ul.task-list li input[type="checkbox"] {
 
     };
 
-    var p = document.createElement("div");
+    // three centred lines (author, 11.12): name and author; the dates; the disclaimer
+
+    var p = document.createElement("span");
 
     p.className = "updated-note";
 
-    p.textContent = (lang === "en" ? "Polls up to " : "Sondaje până la ") + fmt(m.data_day) +
+    p.textContent = (lang === "en" ? "Poll register updated on " : "Registrul de sondaje actualizat pe ") + fmt(m.data_day) +
 
-      (m.built ? (lang === "en" ? " · updated " : " · actualizat la ") + fmt(m.built) : "");
+      (m.built ? (lang === "en" ? " · site built on " : " · site generat pe ") + fmt(m.built) : "");
 
-    foot.appendChild(p);
+    var br = foot.querySelector("br");
+
+    if (br) br.after(p, document.createElement("br")); else foot.appendChild(p);
 
   }).catch(function () {});
+
+  // charts: role="img" and a name taken from the section heading (the svg is drawn later by OJS)
+
+  var nameCharts = function () {
+
+    document.querySelectorAll("main svg[class^=plot]").forEach(function (s) {
+
+      if (s.getAttribute("aria-label") || s.closest("[aria-label=tip]")) return;
+
+      var sec = s.closest("section"), h = sec && sec.querySelector("h1, h2, h3");
+
+      if (!h) h = document.querySelector("main h1");
+
+      if (h) { s.setAttribute("role", "img"); s.setAttribute("aria-label", h.textContent.trim()); }
+
+    });
+
+  };
+
+  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
 
 })();
 
 </script>
 
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZGF0ZSBhcyBmZGF0ZSwgd29yZHN9IGZyb20gXCIuL19zaGFyZWQvcm9waS5qc1wiXHJcbkwgPSBcImVuXCJcclxubWV0YSA9IEZpbGVBdHRhY2htZW50KFwiX3NoYXJlZC9kYXRhL21ldGEuanNvblwiKS5qc29uKClcclxuUiA9IG1ldGEucnVsZXNcclxuViA9IG1ldGEudmFsaWRhdGlvblxyXG5HID0gbWV0YS5ydWxlX2dyaWRcclxuIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
@@ -668,7 +830,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University · The estimates summarise published polls; they are not a forecast.</p>
+<p>Romanian Polling Indicator (ROPI) · Mircea Comșa, Babeș-Bolyai University<br>The estimates summarise published polls; they are not a forecast.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
