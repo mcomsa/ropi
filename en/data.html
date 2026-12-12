@@ -68,7 +68,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <link href="./_shared/favicon.svg" rel="icon" type="image/svg+xml">
-<script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -77,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b68ac8798f4e0c96293ce837456bd415.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4084cb157db295e4d8daa07b0f841c5f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -110,6 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mcomsa.github.io/ropi/en/data.html">
 <link rel="alternate" hreflang="ro" href="https://mcomsa.github.io/ropi/ro/data.html">
 <link rel="alternate" hreflang="en" href="https://mcomsa.github.io/ropi/en/data.html">
 <link rel="alternate" hreflang="x-default" href="https://mcomsa.github.io/ropi/en/data.html">
@@ -126,7 +126,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <span class="navbar-title">ROPI</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigation menu" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -182,15 +182,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content"><noscript><p class="noscript-note">The estimates and charts on this page need JavaScript. The poll register was updated on 16 November 2026 and the latest estimate is for 1 November 2026; the data are in the CSV files on the <a href="data.html">Data</a> page.</p></noscript><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
 
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {date <span class="im">as</span> fdate} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {date <span class="im">as</span> fdate} <span class="im">from</span> <span class="st">"./_shared/ropi.js"</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="st">"en"</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"_shared/data/meta.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span></code></pre></div>
 <div class="cell-output cell-output-display hidden">
 <div>
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -219,11 +219,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-data-behind-the-charts" class="level1">
 <h1>The data behind the charts</h1>
-<p>Every number on the site comes from the files below, in CSV format (comma separator, decimal point, UTF-8 encoding). Party shares are percentages (0–100), and differences and errors are in percentage points; <code>coverage90</code>, <code>share_better</code> and the probabilities are proportions from 0 to 1.</p>
+<p>The charts and tables use the CSV files below (comma separator, decimal point, UTF-8 encoding) and the summaries in <code>meta.json</code>. The files are in long format (one row per poll and party, or per date and party); a missing poll–party combination means the value is missing, not zero. Party shares are percentages (0–100), and differences and errors are in percentage points; <code>coverage90</code>, <code>share_better</code> and the probabilities are proportions from 0 to 1.</p>
 </section>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="24" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 23;"><span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;Poll register updated on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">filter</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">last_poll</span>)<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest estimate: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">date</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Site built on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="24" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 23;"><span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="meta-row"&gt;&lt;span&gt;Poll register updated on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest poll, fieldwork ended &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">filter</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">last_poll</span>)<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">last_poll</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Latest estimate: &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">current</span><span class="op">.</span><span class="at">date</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Site built on &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="expression">
 
@@ -239,8 +239,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="_shared/data/house_effects.csv"><code>house_effects.csv</code></a> <span class="desc">House effects, by term, pollster and party. Columns: <code>term</code>, <code>company</code> (“Other” groups the pollsters with few polls and the polls with no identified pollster), <code>party</code>, <code>polls</code> (number of polls), <code>median</code>, <code>lo</code>, <code>hi</code> (in percentage points), <code>side</code> (1 when the interval is above zero, −1 when below zero, 0 when it includes zero; computed from the unrounded bounds).</span></li>
 <li><a href="_shared/data/seats_draws.csv"><code>seats_draws.csv</code></a> <span class="desc">The seats calculated for <span><span id="ojs-element-id-2"></span></span> model draws at the latest estimate (Seats page). Columns: <code>draw</code>, <code>chamber</code> (<code>CD</code> Chamber of Deputies, <code>S</code> Senate) and one column per party. The summaries, with the allocation rule, are in <code>meta.json</code>, under <code>current.seats</code>.</span></li>
 <li><a href="_shared/data/seats_validation.csv"><code>seats_validation.csv</code></a> <span class="desc">The check of the allocation rule on the 2016, 2020 and 2024 elections. Columns: <code>year</code>, <code>chamber</code>, <code>party</code>, <code>actual</code> (seats won), <code>pred</code> (seats calculated from the shares over votes cast in Romania), <code>err</code> (calculated minus won).</span></li>
-<li><a href="_shared/data/eval_election.csv"><code>eval_election.csv</code></a> <span class="desc">Comparison with the 2020 and 2024 election results. Columns: <code>election</code>, <code>estimator</code> (method), <code>n_parties</code> (number of evaluated categories, OTHER included), <code>mae</code> (mean absolute error), <code>rank</code> (the method’s rank by the unrounded error), <code>coverage90</code> (proportion of categories whose result lies in the <span><span id="ojs-element-id-3"></span>%</span> credible interval; ROPI only).</span></li>
-<li><a href="_shared/data/eval_party.csv"><code>eval_party.csv</code></a> <span class="desc">The same comparison, by party. Columns: <code>election</code>, <code>party</code>, <code>est</code>, <code>lo</code>, <code>hi</code>, <code>result</code>, <code>err</code> (estimate minus result), <code>covered</code> (TRUE when the result lies in the interval).</span></li>
+<li><a href="_shared/data/eval_election.csv"><code>eval_election.csv</code></a> <span class="desc">Comparison with the 2020 and 2024 election results. Columns: <code>election</code>, <code>date</code> (the day of the evaluated estimate, that of the last poll before the election), <code>estimator</code> (method), <code>n_parties</code> (number of evaluated categories, OTHER included), <code>mae</code> (mean absolute error), <code>rank</code> (the method’s rank by the unrounded error), <code>coverage90</code> (proportion of categories whose result lies in the <span><span id="ojs-element-id-3"></span>%</span> credible interval; ROPI only).</span></li>
+<li><a href="_shared/data/eval_party.csv"><code>eval_party.csv</code></a> <span class="desc">The same comparison, by party. Columns: <code>election</code>, <code>date</code> (as above), <code>party</code>, <code>est</code>, <code>lo</code>, <code>hi</code>, <code>result</code>, <code>err</code> (estimate minus result), <code>covered</code> (TRUE when the result lies in the interval).</span></li>
 <li><a href="_shared/data/validation_mae.csv"><code>validation_mae.csv</code></a> and <a href="_shared/data/validation_diff.csv"><code>validation_diff.csv</code></a> <span class="desc">Validation on later polls (by fieldwork date; <span><span id="ojs-element-id-4"></span>-day</span> window). <code>validation_mae.csv</code>: <code>method</code> and <code>mae</code> (mean absolute error). <code>validation_diff.csv</code>: <code>method</code> (the ROPI variant: <code>model</code> or <code>model_house_avail</code>), <code>benchmark</code>, <code>mean_diff</code> (the variant’s error minus the benchmark’s error: a negative value means the variant is closer), <code>lo</code>, <code>hi</code> (bootstrap interval of <span><span id="ojs-element-id-5"></span>%),</span> <code>side</code> (as for the house effects), <code>share_better</code> (proportion of polls for which the variant has a lower error).</span></li>
 <li><a href="_shared/data/meta.json"><code>meta.json</code></a> <span class="desc">Build dates, number of polls per term (<code>first_poll</code> and <code>last_poll</code> are the days fieldwork ended), the modelled pollster groups (<code>firms</code>), latest estimate. For the current term: change over four weeks (<code>change4w</code>, with its <span><span id="ojs-element-id-6"></span>%</span> credible interval), probability of an increase (<code>p_up</code>), probability that the estimate reaches <span><span id="ojs-element-id-7"></span>%</span> nationally (<code>p_threshold</code>) and the differences between pairs of parties (<code>pairs</code>, with <code>p_a_ahead</code> and <code>p_b_ahead</code>, the probabilities that the first and the second party, respectively, are ahead), all computed from the model’s posterior draws.</span></li>
 </ul>
@@ -252,7 +252,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="ropi-h" data-anchor-id="updates-and-versions">Updates and versions</h2>
 <p>The site is updated by hand, after new polls appear, with no fixed schedule. At each update the model is re-estimated with the new polls and the files above are replaced. The version is given by the date of the poll register. Earlier versions of the files can be recovered from the history of the GitHub repository that publishes the site.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="50" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 49;"><span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Current version: the poll register of &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;, with </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> t) <span class="kw">=&gt;</span> s <span class="op">+</span> t<span class="op">.</span><span class="at">polls</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs"> polls in the model; the estimates come from </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">source</span> <span class="op">===</span> <span class="st">"article"</span> <span class="op">?</span> <span class="st">"the runs used in the article"</span> <span class="op">:</span> <span class="st">"the automatic update"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="50" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 49;"><span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Current version: the poll register of &lt;b&gt;</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">&lt;/b&gt;, with </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">terms</span><span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> t) <span class="kw">=&gt;</span> s <span class="op">+</span> t<span class="op">.</span><span class="at">polls</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs"> polls in the model; the estimates come from </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">source</span> <span class="op">===</span> <span class="st">"article"</span> <span class="op">?</span> <span class="st">"the runs used in the article"</span> <span class="op">:</span> <span class="st">"the automatic update"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
@@ -263,8 +263,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="how-to-cite" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="how-to-cite">How to cite</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="56" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 55;"><span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="cite"&gt;Comșa, M. (2026). ROPI: a Bayesian tracker of Romanian parliamentary voting intentions. &lt;i&gt;Romanian Journal of Political Science&lt;/i&gt;, forthcoming (December 2026 issue).&lt;/div&gt;</span></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p&gt;When you use the data on this site, also give the date of the register version (</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">), because the files are updated.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="56" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 55;"><span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="cite"&gt;Comșa, M. (2026). ROPI: a Bayesian tracker of Romanian parliamentary voting intentions. &lt;i&gt;Romanian Journal of Political Science&lt;/i&gt;, forthcoming (December 2026 issue).&lt;/div&gt;</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;p&gt;When you use the data on this site, also give the date of the register version (</span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">data_day</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">), because the files are updated.&lt;/p&gt;`</span></span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-4" data-nodetype="expression">
 
@@ -369,7 +369,71 @@ eyJjb250ZW50cyI6WyAgeyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiaW5saW5lIjoidHJ1ZSIsInNv
 
   };
 
-  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
+  // tables wider than the column scroll inside their frame: make the frame reachable by keyboard and named (audit 4.2)
+
+  var markTables = function () {
+
+    document.querySelectorAll("main .table-wrap").forEach(function (w) {
+
+      var wide = w.scrollWidth > w.clientWidth + 1;
+
+      if (wide && !w.hasAttribute("tabindex")) {
+
+        var det = w.closest("details"), sum = det && det.querySelector("summary");
+
+        var sec = w.closest("section"), h = sec && sec.querySelector("h2, h3");
+
+        w.setAttribute("tabindex", "0");
+
+        w.setAttribute("role", "region");
+
+        w.setAttribute("aria-label", (h ? h.textContent.trim() : (lang === "en" ? "Table" : "Tabel")) + (sum ? " · " + sum.textContent.trim() : ""));
+
+      } else if (!wide && w.getAttribute("tabindex") === "0") {
+
+        w.removeAttribute("tabindex"); w.removeAttribute("role"); w.removeAttribute("aria-label");
+
+      }
+
+    });
+
+  };
+
+  new MutationObserver(function () { nameCharts(); markTables(); }).observe(document.body, {childList: true, subtree: true});
+
+  document.addEventListener("toggle", markTables, true);
+
+  // when an external library does not load (CDN blocked), Quarto shows "OJS Runtime Error" boxes: one localized note instead (audit D6)
+
+  var loadErrors = function () {
+
+    var boxes = [...document.querySelectorAll("main .callout-important")].filter(function (c) {
+
+      var cap = c.querySelector(".callout-caption-container"); return cap && /^OJS .*Error$/i.test(cap.textContent.trim()); });
+
+    if (!boxes.length) return;
+
+    if (!document.querySelector(".ropi-load-error")) {
+
+      var n = document.createElement("p"); n.className = "ropi-load-error"; n.setAttribute("role", "status");
+
+      n.innerHTML = lang === "en"
+
+        ? "Part of this page could not be loaded (an external library did not respond). Please reload the page; the data are also in the files on the <a href=\"data.html\">Data</a> page."
+
+        : "O parte a paginii nu s-a putut încărca (o bibliotecă externă nu a răspuns). Reîncărcați pagina; datele sunt și în fișierele de pe pagina <a href=\"data.html\">Date</a>.";
+
+      boxes[0].before(n);
+
+    }
+
+    boxes.forEach(function (c) { c.style.display = "none"; });
+
+  };
+
+  new MutationObserver(loadErrors).observe(document.body, {childList: true, subtree: true});
+
+  window.addEventListener("resize", markTables);
 
 })();
 
@@ -388,68 +452,6 @@ window._ojs.runtime.interpretFromScriptTags();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/mcomsa\.github\.io\/ropi\/en\/");

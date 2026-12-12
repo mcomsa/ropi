@@ -175,6 +175,7 @@ export function chartBlock(chart, { lang, id, title, desc, cols, rows, note }) {
   if (svg) {
     svg.removeAttribute("aria-label");
     svg.setAttribute("role", "img");
+    svg.querySelectorAll("[aria-label]").forEach(g => g.removeAttribute("aria-label"));   // Plot labels its inner groups (x-grid, rule…): not for a role="img" chart (audit 4.2)
     svg.setAttribute("aria-labelledby", t.id);
     svg.setAttribute("aria-describedby", d.id);
   }

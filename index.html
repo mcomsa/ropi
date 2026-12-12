@@ -2,6 +2,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROPI · Romanian Polling Indicator</title>
 <link rel="alternate" hreflang="ro" href="https://mcomsa.github.io/ropi/ro/"><link rel="alternate" hreflang="en" href="https://mcomsa.github.io/ropi/en/"><link rel="alternate" hreflang="x-default" href="https://mcomsa.github.io/ropi/">
-<script>var l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();
-location.replace(/(^|,)ro/.test(l)?"ro/":"en/");</script>
+<script>var L=navigator.languages||[navigator.language||""],t="en";
+for(var i=0;i<L.length;i++){var c=String(L[i]).toLowerCase().slice(0,2);if(c==="ro"||c==="en"){t=c;break;}}location.replace(t+"/");</script>
 </head><body><p><a href="ro/" hreflang="ro" lang="ro">Română</a> · <a href="en/" hreflang="en" lang="en">English</a></p></body></html>

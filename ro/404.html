@@ -32,7 +32,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="/ropi/ro/site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="/ropi/ro/site_libs/quarto-nav/headroom.min.js"></script>
 <link href="/ropi/ro/./_shared/favicon.svg" rel="icon" type="image/svg+xml">
-<script src="/ropi/ro/site_libs/clipboard/clipboard.min.js"></script>
 <script src="/ropi/ro/site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="/ropi/ro/site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="/ropi/ro/site_libs/quarto-html/popper.min.js"></script>
@@ -41,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="/ropi/ro/site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="/ropi/ro/site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="/ropi/ro/site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="/ropi/ro/site_libs/bootstrap/bootstrap-b68ac8798f4e0c96293ce837456bd415.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="/ropi/ro/site_libs/bootstrap/bootstrap-4084cb157db295e4d8daa07b0f841c5f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -85,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">ROPI</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Meniu de navigare" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -238,7 +237,71 @@ ul.task-list li input[type="checkbox"] {
 
   };
 
-  new MutationObserver(nameCharts).observe(document.body, {childList: true, subtree: true});
+  // tables wider than the column scroll inside their frame: make the frame reachable by keyboard and named (audit 4.2)
+
+  var markTables = function () {
+
+    document.querySelectorAll("main .table-wrap").forEach(function (w) {
+
+      var wide = w.scrollWidth > w.clientWidth + 1;
+
+      if (wide && !w.hasAttribute("tabindex")) {
+
+        var det = w.closest("details"), sum = det && det.querySelector("summary");
+
+        var sec = w.closest("section"), h = sec && sec.querySelector("h2, h3");
+
+        w.setAttribute("tabindex", "0");
+
+        w.setAttribute("role", "region");
+
+        w.setAttribute("aria-label", (h ? h.textContent.trim() : (lang === "en" ? "Table" : "Tabel")) + (sum ? " · " + sum.textContent.trim() : ""));
+
+      } else if (!wide && w.getAttribute("tabindex") === "0") {
+
+        w.removeAttribute("tabindex"); w.removeAttribute("role"); w.removeAttribute("aria-label");
+
+      }
+
+    });
+
+  };
+
+  new MutationObserver(function () { nameCharts(); markTables(); }).observe(document.body, {childList: true, subtree: true});
+
+  document.addEventListener("toggle", markTables, true);
+
+  // when an external library does not load (CDN blocked), Quarto shows "OJS Runtime Error" boxes: one localized note instead (audit D6)
+
+  var loadErrors = function () {
+
+    var boxes = [...document.querySelectorAll("main .callout-important")].filter(function (c) {
+
+      var cap = c.querySelector(".callout-caption-container"); return cap && /^OJS .*Error$/i.test(cap.textContent.trim()); });
+
+    if (!boxes.length) return;
+
+    if (!document.querySelector(".ropi-load-error")) {
+
+      var n = document.createElement("p"); n.className = "ropi-load-error"; n.setAttribute("role", "status");
+
+      n.innerHTML = lang === "en"
+
+        ? "Part of this page could not be loaded (an external library did not respond). Please reload the page; the data are also in the files on the <a href=\"data.html\">Data</a> page."
+
+        : "O parte a paginii nu s-a putut încărca (o bibliotecă externă nu a răspuns). Reîncărcați pagina; datele sunt și în fișierele de pe pagina <a href=\"data.html\">Date</a>.";
+
+      boxes[0].before(n);
+
+    }
+
+    boxes.forEach(function (c) { c.style.display = "none"; });
+
+  };
+
+  new MutationObserver(loadErrors).observe(document.body, {childList: true, subtree: true});
+
+  window.addEventListener("resize", markTables);
 
 })();
 
@@ -246,68 +309,6 @@ ul.task-list li input[type="checkbox"] {
 
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/mcomsa\.github\.io\/ropi\/ro\/");
