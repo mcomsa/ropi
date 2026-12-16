@@ -662,7 +662,17 @@
           "p_majority": 0
         }
       ]
-    }
+    },
+    "early": {
+      "n_polls": 50,
+      "n_firms": 12,
+      "min_polls": 5,
+      "min_firms": 2,
+      "show": false
+    },
+    "no_model": false,
+    "label": "2024-2028",
+    "election": "2024-12-01"
   },
   "terms": [
     {

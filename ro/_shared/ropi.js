@@ -206,6 +206,22 @@ export function chartBlock(chart, { lang, id, title, desc, cols, rows, note }) {
 export function emptyState(text) {
   const p = document.createElement("p"); p.className = "empty-state"; p.textContent = text; return p;
 }
+// The note at the start of a term (X-019): while the current term has few polls (cur.early.show), or none at all
+// (cur.no_model: the page shows the election result, there is no estimate yet). Nothing otherwise.
+export function termNote(cur, lang) {
+  const ro = lang === "ro", none = document.createTextNode("");
+  if (!cur?.label || !cur?.election || !(cur.no_model || cur.early?.show)) return none;
+  const lab = cur.label.replace("-", "–"), when = date(cur.election, lang);
+  const one = (n, sg, pl) => ro ? (n === 1 ? `1 ${sg}` : nr(n, pl)) : `${n} ${n === 1 ? sg : pl}`;
+  const txt = cur.no_model
+    ? (ro ? `Nu a apărut încă niciun sondaj în legislatura ${lab}. Pagina arată rezultatul alegerilor din ${when}; estimarea pornește de la primul sondaj.`
+          : `No poll has been published yet in the ${lab} term. The page shows the result of the election of ${when}; the estimate starts with the first poll.`)
+    : (ro ? `Legislatura ${lab} a început la alegerile din ${when}. Estimarea se bazează încă în principal pe rezultatul alegerilor: ${one(cur.early.n_polls, "sondaj", "sondaje")} de la ${one(cur.early.n_firms, "institut", "institute")} până acum.`
+          : `The ${lab} term began with the election of ${when}. The estimate still rests mainly on the election result: ${one(cur.early.n_polls, "poll", "polls")} from ${one(cur.early.n_firms, "pollster", "pollsters")} so far.`);
+  const div = document.createElement("div"); div.className = "ropi-note"; div.textContent = txt;
+  return div;
+}
+
 // Line patterns, so the lines differ by more than colour (Codex S45); assigned in the order of the parties shown.
 const DASH = [null, "9,4", "2,3", "12,4,2,4", "5,5", "1,3", "16,4", "6,2,2,2"];
 
@@ -235,8 +251,9 @@ export function mode(m, lang) { return MODES[lang][m] ?? m ?? ""; }
 
 // Horizontal chart of the latest estimates: dot = median, bar = interval,
 // tick = result of the election that opened the term (none for a party that entered later).
-export function estimatesChart(Plot, rows, { lang, width, elLabel, tipLabel, interval = 90, title, id = "estimates" }) {
-  const data = rows.map(r => ({ ...r, election: r.election ?? null, lab: label(r.party, lang), col: color(r.party) }));
+export function estimatesChart(Plot, rows, { lang, width, elLabel, tipLabel, interval = 90, title, id = "estimates", bare = false }) {
+  // bare (a term without polls, X-019): only the election result as a dot, no interval and no second mark
+  const data = rows.map(r => ({ ...r, election: bare ? null : (r.election ?? null), lab: label(r.party, lang), col: color(r.party) }));
   const order = data.map(d => d.lab);
   const narrow = width < 560, F = fs(narrow);
   const T = lang === "ro"
@@ -250,7 +267,10 @@ export function estimatesChart(Plot, rows, { lang, width, elLabel, tipLabel, int
   const elec = data.filter(d => d.election != null);
   const halo = { stroke: "white", strokeWidth: 3, paintOrder: "stroke" };
   const ro = lang === "ro";
-  const desc = (ro
+  const desc = bare
+    ? (ro ? `Puncte pentru ${data.length} categorii: rezultatul alegerilor (${el}). ` : `Dots for ${data.length} categories: the election result (${el}). `) +
+      data.map(d => `${d.lab} ${pct(d.median, lang)}%`).join("; ") + "."
+    : (ro
     ? `Puncte și bare orizontale pentru ${data.length} categorii: estimarea (mediana) și intervalul de credibilitate de ${interval}%${elec.length ? `; o linie verticală marchează rezultatul (${el})` : ""}. `
     : `Dots and horizontal bars for ${data.length} categories: the estimate (median) and the ${interval}% credible interval${elec.length ? `; a vertical line marks the result (${el})` : ""}. `) +
     data.map(d => `${d.lab} ${pct(d.median, lang)}% (${pct(d.lo, lang)}–${pct(d.hi, lang)})${d.election != null ? (ro ? `, rezultat ${pct(d.election, lang)}%` : `, result ${pct(d.election, lang)}%`) : ""}`).join("; ") + ".";
@@ -261,18 +281,21 @@ export function estimatesChart(Plot, rows, { lang, width, elLabel, tipLabel, int
     y: { domain: order, label: null, tickSize: 0, padding: 0 },
     style: { fontSize: `${F.small}px` },
     marks: [
-      Plot.ruleY(data, { y: "lab", x1: "lo", x2: "hi", stroke: "col", strokeWidth: 14, strokeOpacity: 0.22, strokeLinecap: "round" }),
+      bare ? null : Plot.ruleY(data, { y: "lab", x1: "lo", x2: "hi", stroke: "col", strokeWidth: 14, strokeOpacity: 0.22, strokeLinecap: "round" }),
       Plot.tickX(elec, { y: "lab", x: "election", stroke: "#1b2333", strokeWidth: 2, insetTop: rowH / 2 - 10, insetBottom: rowH / 2 - 10 }),
       Plot.dot(data, { y: "lab", x: "median", fill: "col", r: 7, stroke: "white", strokeWidth: 1.5 }),
       Plot.text(data, { y: "lab", x: "median", text: d => pct(d.median, lang), dy: -off, fontWeight: 700, fontSize: F.big, fill: "#1b2333", ...halo }),
       Plot.text(elec, { y: "lab", x: "election", text: d => pct(d.election, lang), dy: off, fontSize: F.small, fill: "#5b6475", ...halo }),
       Plot.tip(data, Plot.pointerY({
         y: "lab", x: "median", fontSize: F.small,
-        title: d => `${label(d.party, lang)}\n${T.est}: ${pct(d.median, lang)}%\n${T.int}: ${pct(d.lo, lang)}–${pct(d.hi, lang)}` +
-                    (d.election != null ? `\n${el}: ${pct(d.election, lang)}%` : "")
+        title: d => bare ? `${label(d.party, lang)}\n${el}: ${pct(d.median, lang)}%`
+                         : `${label(d.party, lang)}\n${T.est}: ${pct(d.median, lang)}%\n${T.int}: ${pct(d.lo, lang)}–${pct(d.hi, lang)}` +
+                           (d.election != null ? `\n${el}: ${pct(d.election, lang)}%` : "")
       }))
-    ]
+    ].filter(Boolean)
   }), lang);
+  if (bare) return chartBlock(svg, { lang, id, title: title ?? T.x, desc,
+    cols: [{ label: ro ? "Partid" : "Party" }, { label: `${el} (%)`, num: true }], rows: data.map(d => [d.lab, pct(d.median, lang)]) });
   return chartBlock(svg, { lang, id, title: title ?? T.x, desc,
     cols: [{ label: ro ? "Partid" : "Party" }, { label: `${T.est} (%)`, num: true }, { label: T.int, num: true },
            ...(elec.length ? [{ label: `${el} (%)`, num: true }] : [])],
