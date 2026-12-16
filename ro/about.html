@@ -76,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4084cb157db295e4d8daa07b0f841c5f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d0ec2de357a8f071f10117cd39fd14bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -140,6 +140,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Legislaturi</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./shocks.html"> 
+<span class="menu-text">Șocuri</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./seats.html"> 
 <span class="menu-text">Mandate</span></a>
   </li>  
@@ -182,7 +186,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content"><noscript><p class="noscript-note">Estimările și graficele acestei pagini au nevoie de JavaScript. Registrul de sondaje e actualizat pe 16 noiembrie 2026, iar ultima estimare e din 1 noiembrie 2026; datele sunt în fișierele CSV de pe pagina <a href="data.html">Date</a>.</p></noscript><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content"><noscript><p class="noscript-note">Estimările și graficele acestei pagini au nevoie de JavaScript. Registrul de sondaje e actualizat pe 11 decembrie 2026, iar ultima estimare e din 7 decembrie 2026; datele sunt în fișierele CSV de pe pagina <a href="data.html">Date</a>.</p></noscript><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -234,7 +238,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>ROPI pornește de la <a href="https://pollingindicator.com/">Irish Polling Indicator</a>, modelul descris de Tom Louwerse (Universitatea din Leiden) într-un articol din 2016 și întreținut acum de Stefan Müller (University College Dublin). Modelul ROPI urmează specificația din 2016, dar diferă de ea în trei puncte: calculează precizia fiecărui sondaj din răspunsurile valide, nu din eșantionul publicat (articolul din 2016 nu precizează ce bază folosește); pornește seria fiecărui partid de la rezultatul alegerilor care deschid legislatura; folosește alte distribuții a priori pentru trei parametri. În plus, ROPI are reguli pentru partidele care apar și dispar în timpul legislaturii. Aceste opțiuni țin de condițiile din România: puține sondaje, partide noi și institute care nu spun mereu câți respondenți au dat un răspuns valid. Modelul și evaluarea sunt descrise pe paginile <a href="./method.html">Metodă</a> și <a href="./evaluation.html">Evaluare</a> și în articolul care prezintă ROPI, în curs de apariție în <em>Romanian Journal of Political Science</em> (numărul din decembrie 2026).</p>
+<p>ROPI pornește de la <a href="https://pollingindicator.com/">Irish Polling Indicator</a>, modelul descris de Tom Louwerse (Universitatea din Leiden) într-un articol din 2016 și întreținut acum de Stefan Müller (University College Dublin). Modelul ROPI urmează specificația din 2016, dar diferă de ea în patru puncte: calculează precizia fiecărui sondaj din răspunsurile valide, nu din eșantionul publicat (articolul din 2016 nu precizează ce bază folosește); pune o limită de jos erorii unui sondaj, oricât de mare ar fi eșantionul; pornește seria fiecărui partid de la rezultatul alegerilor care deschid legislatura; folosește alte distribuții a priori pentru trei parametri. În plus, ROPI are reguli pentru partidele care apar și dispar în timpul legislaturii. Aceste opțiuni țin de condițiile din România: puține sondaje, partide noi și institute care nu spun mereu câți respondenți au dat un răspuns valid. Modelul și evaluarea sunt descrise pe paginile <a href="./method.html">Metodă</a> și <a href="./evaluation.html">Evaluare</a> și în articolul care prezintă ROPI, în curs de apariție în <em>Romanian Journal of Political Science</em> (numărul din decembrie 2026).</p>
+<section id="articolul" class="level2 ropi-h">
+<h2 class="ropi-h" data-anchor-id="articolul">Articolul</h2>
+<p>ROPI e prezentat în articolul de mai jos. Datele, modelul și evaluarea sunt descrise acolo și în suplimentul articolului.</p>
+<div class="cite">
+<p>Comșa, M. (2026). ROPI: a Bayesian tracker of Romanian parliamentary voting intentions. <em>Romanian Journal of Political Science</em>, în curs de apariție (numărul din decembrie 2026).</p>
+</div>
+<p>Cum se citează datele de pe site: pagina <a href="./data.html">Date</a>.</p>
+</section>
 <section id="autor" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="autor">Autor</h2>
 <p><strong>Mircea Comșa</strong>, Departamentul de Sociologie, Universitatea Babeș-Bolyai, Cluj-Napoca.</p>
@@ -248,7 +260,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="ropi-h" data-anchor-id="detalii-tehnice">Detalii tehnice</h2>
 <p>Modelul e scris în limbajul Stan și estimat cu CmdStan, rulat din R (pachetul cmdstanr). Site-ul e construit cu Quarto și Observable Plot; graficele se calculează în browser din <a href="./data.html">fișierele de date</a>.</p>
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="48" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 47;"><span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;Site generat pe </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">. Estimările provin din </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">source</span> <span class="op">===</span> <span class="st">"article"</span> <span class="op">?</span> <span class="st">"rulările folosite în articol"</span> <span class="op">:</span> <span class="st">"actualizarea automată"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="58" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 57;"><span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="chart-source"&gt;Site generat pe </span><span class="sc">${</span><span class="fu">fdate</span>(meta<span class="op">.</span><span class="at">built</span><span class="op">,</span> L)<span class="sc">}</span><span class="vs">. Estimările provin din </span><span class="sc">${</span>meta<span class="op">.</span><span class="at">source</span> <span class="op">===</span> <span class="st">"article"</span> <span class="op">?</span> <span class="st">"rulările folosite în articol"</span> <span class="op">:</span> <span class="st">"actualizarea automată"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
@@ -259,8 +271,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="întrebări-frecvente" class="level2 ropi-h">
 <h2 class="ropi-h" data-anchor-id="întrebări-frecvente">Întrebări frecvente</h2>
 <p><strong>De ce diferă ROPI de ultimul sondaj publicat?</strong> ROPI combină toate sondajele publicate, ține cont de vechimea lor și scoate diferențele sistematice dintre institutele de sondare. Un singur sondaj se poate abate de la celelalte din întâmplare sau pentru că institutul dă constant mai mult ori mai puțin unui partid.</p>
+<div class="ropi-note">
 <p><strong>Este o prognoză a alegerilor?</strong> Nu. ROPI rezumă sondajele din registrul proiectului, la data actualizării lui. Estimarea pentru ultima zi a seriei poate folosi și sondaje publicate după acea zi, iar estimările pentru zilele trecute se pot modifica la o actualizare. Intervalele descriu incertitudinea despre nivelul pe care l-ar măsura institutul mediu, nu despre rezultatul votului. La alegerile din 2020 și 2024 au cuprins rezultatul mult mai rar decât în <span><span id="ojs-element-id-1"></span>%</span> din cazuri (pagina <a href="./evaluation.html">Evaluare</a>).</p>
-<p><strong>Cât de des se actualizează?</strong> Manual, după ce apar sondaje noi; nu există un calendar fix. Data registrului de sondaje e în subsolul fiecărei pagini, iar data ultimei estimări, pe prima pagină și pe pagina <a href="./data.html">Date</a>.</p>
+</div>
+<p><strong>Cât de des se actualizează?</strong> După ce apar sondaje noi; nu există un calendar fix. Estimările se refac automat, iar autorul le verifică înainte de publicare. Data registrului de sondaje e în subsolul fiecărei pagini, iar data ultimei estimări, pe prima pagină și pe pagina <a href="./data.html">Date</a>.</p>
 <p><strong>De ce un partid apare la „Alții”?</strong> La începutul fiecărei legislaturi sunt urmărite separat doar partidele intrate în Parlament. Un partid nou primește serie proprie după ce apare destul de des în sondaje, cu o susținere medie peste un prag. Regulile sunt pe pagina <a href="./method.html">Metodă</a>.</p>
 <p><strong>De ce se schimbă și estimările din săptămânile trecute?</strong> Modelul folosește toate sondajele, inclusiv pe cele de după o anumită zi, ca să estimeze nivelul din acea zi. Un sondaj nou poate deci revizui ușor și estimările recente.</p>
 <p><strong>Cum pot semnala un sondaj lipsă sau o greșeală?</strong> Scrieți la adresa de mai sus.</p>

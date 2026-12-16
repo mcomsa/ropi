@@ -1,0 +1,32 @@
+term,j,date,length_days,days_in_data,category,event,event_ro,median,q5,q95,rhat,ess_bulk
+2016-2020,1,2017-01-31,7,7,protest,OUG 13 protests begin,Încep protestele față de OUG 13,0.363,0.049,0.931,1.0022,4041
+2016-2020,2,2017-06-21,7,7,government,PM Grindeanu dismissed,"Guvernul Grindeanu, demis prin moțiune",0.593,0.154,0.959,1.0026,5610
+2016-2020,3,2018-01-15,7,7,government,PM Tudose resigns,Demisia premierului Tudose,0.558,0.125,0.95,1.0027,5421
+2016-2020,4,2018-08-10,7,7,protest,10 August diaspora protest,Protestul diasporei din 10 august,0.582,0.149,0.957,1.0001,5077
+2016-2020,5,2018-10-06,7,7,referendum,Family definition referendum,Referendumul pentru definiția familiei,0.542,0.133,0.949,1.0013,5776
+2016-2020,6,2019-05-26,7,7,referendum,Justice referendum + EP elections,Referendumul pe justiție și alegerile europarlamentare,0.554,0.127,0.953,1.0013,5610
+2016-2020,7,2019-10-10,7,7,government,Dancila government falls,Căderea guvernului Dăncilă,0.47,0.118,0.938,1.0005,3883
+2016-2020,8,2019-11-10,7,7,election,Presidential election round 1 2019,"Prezidențiale 2019, turul 1",0.525,0.103,0.957,1.001,4818
+2016-2020,9,2019-11-24,7,7,election,Presidential election round 2 2019,"Prezidențiale 2019, turul 2",0.566,0.15,0.951,1.0019,5887
+2016-2020,10,2020-02-26,7,7,health,First COVID-19 case in Romania,Primul caz de COVID-19 în România,0.619,0.182,0.96,1.0006,5811
+2016-2020,11,2020-03-16,14,14,health,COVID-19 state of emergency,Starea de urgență (COVID-19),0.674,0.25,0.967,1.0003,5909
+2020-2024,1,2021-04-01,7,7,health,COVID third wave peak,Vârful valului al treilea de COVID,0.35,0.065,0.912,1.0003,8271
+2020-2024,2,2021-09-01,7,7,government,Coalition crisis begins,Începe criza coaliției,0.601,0.164,0.964,1.0012,13844
+2020-2024,3,2021-10-05,7,7,government,Citu government falls,Căderea guvernului Cîțu,0.621,0.164,0.966,1,14529
+2020-2024,4,2021-11-25,7,7,government,New PSD-PNL coalition formed,Noua coaliție PSD-PNL,0.642,0.198,0.963,1,16629
+2020-2024,5,2022-02-24,7,7,international,Russia invades Ukraine,Rusia invadează Ucraina,0.577,0.15,0.957,1.0003,14071
+2020-2024,6,2022-10-20,7,7,economic,Anti-poverty protests,Protestele împotriva sărăciei,0.629,0.175,0.964,1.0009,16939
+2020-2024,7,2023-05-29,3,3,government,PM rotation PNL to PSD,"Rotația premierilor, de la PNL la PSD",0.584,0.136,0.961,1.002,15310
+2020-2024,8,2023-06-01,7,7,protest,Education strikes,Greva din educație,0.642,0.194,0.966,0.9997,16076
+2020-2024,9,2024-06-09,7,7,election,Local and EP elections 2024,Alegerile locale și europarlamentare din 2024,0.594,0.142,0.96,1.0004,16413
+2020-2024,10,2024-11-24,7,7,election,Presidential election round 1 shock,"Prezidențiale 2024, turul 1",0.076,0.013,0.388,1.0004,4070
+2020-2024,11,2024-12-01,7,2,election,Parliamentary elections 2024,Alegerile parlamentare din 2024,0.499,0.051,0.949,1.0009,18412
+2024-2028,1,2024-12-06,7,7,institutional,Presidential election annulled,Anularea alegerilor prezidențiale,0.029,0.007,0.261,1.005,1173
+2024-2028,2,2025-05-04,7,7,election,"Presidential election re-run, round 1","Prezidențiale reluate, turul 1",0.374,0.04,0.93,1.0012,4342
+2024-2028,3,2025-05-18,7,7,election,"Presidential election re-run, round 2","Prezidențiale reluate, turul 2",0.388,0.04,0.928,1.0012,4111
+2024-2028,4,2025-06-23,7,7,government,Bolojan government sworn in,Învestirea guvernului Bolojan,0.634,0.183,0.959,0.9997,5984
+2024-2028,5,2025-08-01,7,7,economic,Fiscal package: VAT rises to 21%,Pachetul fiscal: TVA crește la 21%,0.613,0.179,0.967,1.0022,6984
+2024-2028,6,2025-12-07,7,7,election,Bucharest mayor by-election,Alegerile parțiale pentru Primăria Capitalei,0.589,0.148,0.958,1.0025,6062
+2024-2028,7,2026-04-23,7,7,government,PSD leaves the Bolojan government,PSD iese din guvernul Bolojan,0.453,0.08,0.934,1.002,5505
+2024-2028,8,2026-05-05,7,7,government,Bolojan government falls,Căderea guvernului Bolojan,0.518,0.104,0.942,1.0007,5009
+2024-2028,9,2026-10-20,7,7,government,Niculescu government sworn in,Învestirea guvernului Niculescu,0.581,0.127,0.961,1.0013,7305

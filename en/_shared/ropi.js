@@ -14,7 +14,7 @@ export const PARTIES = {
   UDMR:  { color: "#00843D", ro: "Uniunea Democrată Maghiară din România", en: "Democratic Alliance of Hungarians in Romania" },
   SOSRO: { color: "#022A7F", ro: "S.O.S. România",                 en: "S.O.S. Romania", short: "SOS" },
   POT:   { color: "#7B3294", ro: "Partidul Oamenilor Tineri", en: "Party of Young People" },
-  SENS:  { color: "#6FA52F", ro: "Partidul Sănătate, Educație, Natură, Sustenabilitate", en: "Health, Education, Nature, Sustainability Party" },
+  SENS:  { color: "#F0107A", ro: "Partidul Sănătate, Educație, Natură, Sustenabilitate", en: "Health, Education, Nature, Sustainability Party" },
   REPER: { color: "#C40075", ro: "Partidul Reînnoim Proiectul European al României", en: "Renewing Romania's European Project" },
   PUSL:  { color: "#3F6FB5", ro: "Partidul Umanist Social Liberal", en: "Social Liberal Humanist Party" },
   PMP:   { color: "#8A9A00", ro: "Partidul Mișcarea Populară",      en: "People's Movement Party" },
@@ -370,4 +370,59 @@ export function pollsTable(html, polls, { lang, parties, n = 10 }) {
 <tbody>${rows.map(r => html`<tr><td><b>${firm(r.firm)}</b></td><td class="nowrap">${period(r.fieldstart, r.fieldend, lang)}</td>
 <td class="num hide-sm">${r.n ? r.n.toLocaleString(lang === "ro" ? "ro-RO" : "en-GB") : "–"}</td><td class="hide-sm">${mode(r.mode, lang)}</td>
 ${cols.map(p => html`<td class="num">${r.shares[p] == null ? "–" : pct(r.shares[p], lang, Object.values(r.shares).some(v => v != null && !Number.isInteger(v)) ? 1 : 0)}</td>`)}</tr>`)}</tbody></table></div>`;
+}
+
+// Chart of the two models (main and with shocks) for one term, daily values: main = solid line and band, with shocks = dashed
+// line (same colour) and a lighter band; the events of the term are dotted vertical lines, named in a tooltip (marker at the top).
+export function shockChart(Plot, d3, rows, events, { lang, width, parties, height = 480, interval = 90, title, id = "shocks" }) {
+  const ro = lang === "ro";
+  const t = rows.filter(d => parties.includes(d.party));
+  if (!rows.length) return emptyState(ro ? "Modelul cu șocuri nu are încă rezultate pentru această legislatură." : "The shock model has no results yet for this term.");
+  if (!t.length) return emptyState(ro ? "Alegeți cel puțin un partid." : "Choose at least one party.");
+  const narrow = width < 560, F = fs(narrow), h = narrow ? 360 : height;
+  const shownP = parties.filter(q => t.some(d => d.party === q));
+  const ymax = Math.max(5, d3.max(t, d => d.hi) + 2);
+  const [t0, t1] = d3.extent(t, d => d.date);
+  const span = (t1 - t0) / (30.44 * 864e5);
+  const step = [1, 2, 3, 4, 6, 12, 24, 48].find(s => span / s <= Math.max(2, Math.floor(width / 90))) ?? 60;
+  const fmtTick = d => step >= 12 ? String(d.getUTCFullYear()) : date(d, lang, narrow ? { month: "short", year: "2-digit" } : { month: "short", year: "numeric" });
+  const tickVals = step >= 12 ? d3.utcYears(d3.utcYear.ceil(t0), t1).filter(d => d.getUTCFullYear() % (step / 12) === 0)
+                              : d3.utcMonths(d3.utcMonth.ceil(t0), t1).filter(d => d.getUTCMonth() % step === 0);
+  const mName = m => m === "main" ? (ro ? "model principal" : "main model") : (ro ? "model cu șocuri" : "shock model");
+  const byDate = d3.groups(t, d => +d.date).map(([k, rs]) => ({ date: new Date(k), rows: rs }));
+  const ev = events.map(e => ({ date: e.date, name: ro ? e.event_ro : e.event, y: ymax }));
+  const ends = (m, q) => t.filter(d => d.model === m && d.party === q);
+  const svg = polishTips(Plot.plot({
+    width, height: h, marginLeft: 38, marginRight: 14, marginTop: 20,
+    x: { type: "utc", tickFormat: fmtTick, ticks: tickVals, label: null },
+    y: { label: "%", grid: true, domain: [0, ymax], insetBottom: 5 },
+    style: { fontSize: `${F.small}px` },
+    marks: [
+      Plot.ruleX(ev, { x: "date", stroke: "#1b2333", strokeOpacity: 0.45, strokeDasharray: "1,3", strokeWidth: 1.4 }),
+      Plot.areaY(t.filter(d => d.model === "main"), { x: "date", y1: "lo", y2: "hi", z: d => d.party, fill: d => color(d.party), fillOpacity: 0.14 }),
+      Plot.areaY(t.filter(d => d.model === "shocks"), { x: "date", y1: "lo", y2: "hi", z: d => d.party, fill: d => color(d.party), fillOpacity: 0.07 }),
+      ...shownP.map(q => Plot.lineY(ends("main", q), { x: "date", y: "median", stroke: color(q), strokeWidth: 2.4 })),
+      ...shownP.map(q => Plot.lineY(ends("shocks", q), { x: "date", y: "median", stroke: color(q), strokeWidth: 2.2, strokeDasharray: "7,4" })),
+      Plot.dot(ev, { x: "date", y: "y", symbol: "triangle", rotate: 180, r: 5, fill: "#1b2333", fillOpacity: 0.75, dy: -6 }),
+      Plot.tip(ev, Plot.pointer({ x: "date", y: "y", title: d => `${date(d.date, lang)}\n${d.name}`, fontSize: F.small, maxRadius: 24 })),
+      Plot.ruleX(byDate, Plot.pointerX({ x: "date", stroke: "#8a93a6", strokeDasharray: "3,3", maxRadius: 18 })),
+      Plot.tip(byDate, Plot.pointerX({ x: "date", frameAnchor: "bottom", preferredAnchor: "bottom-left", fontSize: F.small, maxRadius: 18,
+        title: g => [date(g.date, lang)].concat(shownP.map(q => {
+          const a = g.rows.find(r => r.party === q && r.model === "main"), b = g.rows.find(r => r.party === q && r.model === "shocks");
+          return a && b ? `${label(q, lang)}  ${pct(a.median, lang)}% | ${pct(b.median, lang)}%` : null;
+        }).filter(Boolean)).join("\n") }))
+    ]
+  }), lang);
+  const last = d3.max(t, d => d.date);
+  const endTxt = shownP.map(q => { const a = byDate.find(g => +g.date === +last)?.rows; const x = a?.find(r => r.party === q && r.model === "main"), y = a?.find(r => r.party === q && r.model === "shocks");
+    return x && y ? `${label(q, lang)} ${pct(x.median, lang)}% / ${pct(y.median, lang)}%` : null; }).filter(Boolean).join("; ");
+  const desc = ro
+    ? `Grafic cu linii: estimarea zilnică a modelului principal (linie plină) și a modelului cu șocuri (linie întreruptă) pentru ${list(shownP.map(q => label(q, lang)), lang)}, de la ${date(t0, lang)} la ${date(t1, lang)}, cu benzile intervalului de ${interval}% și ${nr(ev.length, "evenimente")} marcate prin linii verticale punctate. La ${date(last, lang)} (principal / cu șocuri): ${endTxt}.`
+    : `Line chart: the daily estimate of the main model (solid line) and of the shock model (dashed line) for ${list(shownP.map(q => label(q, lang)), lang)}, from ${date(t0, lang)} to ${date(t1, lang)}, with ${interval}% interval bands and ${ev.length} events marked by dotted vertical lines. On ${date(last, lang)} (main / shocks): ${endTxt}.`;
+  // chart data: the last dates first, one column per party and model
+  const cols = [{ label: ro ? "Data" : "Date" }, ...shownP.flatMap(q => ["main", "shocks"].map(m => ({ label: `${label(q, lang)} (${mName(m)})`, num: true })))];
+  const tr = [...byDate].sort((a, b) => b.date - a.date).map(g => [date(g.date, lang, { day: "numeric", month: "short", year: "numeric" }),
+    ...shownP.flatMap(q => ["main", "shocks"].map(m => { const r = g.rows.find(x => x.party === q && x.model === m); return r ? `${pct(r.median, lang)} (${pct(r.lo, lang)}–${pct(r.hi, lang)})` : "–"; }))]);
+  return chartBlock(svg, { lang, id, title: title ?? (ro ? "Modelul principal și modelul cu șocuri" : "Main model and shock model"), desc, cols, rows: tr,
+    note: ro ? `Estimarea (mediana) și, în paranteză, intervalul de credibilitate de ${interval}%, în procente, pentru fiecare zi.` : `The estimate (median) and, in brackets, the ${interval}% credible interval, in per cent, for each day.` });
 }
